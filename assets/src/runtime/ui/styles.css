@@ -1,0 +1,1529 @@
+/*
+ * The scanner interface, in full.
+ *
+ * One stylesheet, injected as a <style> element into one shadow root. That is
+ * the whole styling strategy and it is deliberate: adoptedStyleSheets would buy
+ * a shared constructable sheet across many roots, and there is exactly one
+ * root, so it would buy nothing and cost a build step. A production build
+ * minifies this file on its way into the bundle (scripts/build.js), so the
+ * comments below cost an administrator nothing.
+ *
+ * Three rules in here are release-critical rather than cosmetic.
+ *
+ * Nothing uses a viewport unit. `100vw` includes the classic scrollbar gutter,
+ * so a panel sized against it is wider than the page it is diagnosing - the
+ * very mistake this plugin exists to find. Widths come from opposing insets.
+ *
+ * Nothing in the visualization layer accepts pointer events, so the overlay
+ * cannot appear in a hit test of the site underneath it and no element ever has
+ * to be hidden for a frame to see past it.
+ *
+ * Every animation runs from a start state to the element's ordinary state, and
+ * none of them uses `forwards`. Turning animation off therefore leaves the
+ * interface exactly as it would have ended up, which is why the reduced-motion
+ * block at the foot of this file can be three declarations rather than a second
+ * design.
+ *
+ * Meaning is never carried by colour alone: severity, confidence and every
+ * measurement are words or numbers first, shapes second, and colour third.
+ */
+
+:host {
+	all: initial;
+
+	/*
+	 * ------------------------------------------------------------- surfaces
+	 *
+	 * Deep navy rather than neutral black. The panel sits over somebody's
+	 * website, and a warm or pure-grey chrome reads as part of the site; a
+	 * cold, slightly blue near-black reads as an instrument laid on top of it.
+	 */
+	--khfd-surface: #0d1017;
+	--khfd-surface-raised: #141a24;
+	--khfd-surface-soft: #1b2231;
+	--khfd-surface-sunken: #090c12;
+	--khfd-border: #232c3d;
+	--khfd-border-strong: #34405a;
+
+	/*
+	 * Three text tiers, and all three clear 5:1 against the surface they are
+	 * used on. "Muted" is for supporting prose and "subtle" for labels; neither
+	 * is permission for grey text nobody can read.
+	 */
+	--khfd-text: #eaeef6;
+	--khfd-text-muted: #aab6cc;
+	--khfd-text-subtle: #94a0b6;
+
+	/*
+	 * ------------------------------------------------------------- accents
+	 *
+	 * One cyan, used for four things and nothing else: the product mark, the
+	 * primary action, the focus ring, and the element a finding is about. Every
+	 * other colour in here is a severity or a state, so cyan always means
+	 * "Frontend Doctor is pointing at this".
+	 */
+	--khfd-accent: #3fd8f0;
+	--khfd-accent-strong: #7ae8ff;
+	--khfd-accent-soft: rgba(63, 216, 240, 0.14);
+	--khfd-accent-line: rgba(63, 216, 240, 0.45);
+	--khfd-accent-ink: #04141b;
+
+	/* Severity, and the one state colour that is not a severity. */
+	--khfd-critical: #ff8080;
+	--khfd-critical-soft: rgba(255, 128, 128, 0.14);
+	--khfd-warning: #ffb454;
+	--khfd-warning-soft: rgba(255, 180, 84, 0.14);
+	--khfd-notice: #9db4ff;
+	--khfd-notice-soft: rgba(157, 180, 255, 0.14);
+	--khfd-clean: #5bd9a4;
+
+	/* What a selector is written in. Distinct from every severity. */
+	--khfd-evidence: #8fe3b4;
+
+	/* -------------------------------------------------------------- shape */
+	--khfd-radius-sm: 4px;
+	--khfd-radius-md: 7px;
+	--khfd-radius-lg: 12px;
+
+	--khfd-shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.4);
+	--khfd-shadow-raised: 0 16px 48px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.35);
+
+	/* -------------------------------------------------------------- space */
+	--khfd-space-1: 2px;
+	--khfd-space-2: 4px;
+	--khfd-space-3: 6px;
+	--khfd-space-4: 8px;
+	--khfd-space-5: 12px;
+	--khfd-space-6: 16px;
+	--khfd-space-7: 20px;
+
+	/* --------------------------------------------------------------- type */
+	--khfd-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+	--khfd-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+	--khfd-size-micro: 11px;
+	--khfd-size-meta: 12px;
+	--khfd-size-body: 13px;
+	--khfd-size-title: 15px;
+	--khfd-size-product: 15px;
+
+	/* ------------------------------------------------------------- motion */
+	--khfd-motion-fast: 120ms;
+	--khfd-motion-standard: 180ms;
+	--khfd-motion-emphasis: 280ms;
+	--khfd-ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+* {
+	box-sizing: border-box;
+}
+
+[hidden] {
+	display: none !important;
+}
+
+.khfd-layer {
+	position: fixed;
+	inset: 0;
+	pointer-events: none;
+	z-index: 1;
+}
+
+/* ------------------------------------------------------------------ panel */
+
+.khfd-panel {
+	position: fixed;
+	inset: auto 16px 16px auto;
+	width: 380px;
+	max-height: calc(100% - 32px);
+	display: flex;
+	flex-direction: column;
+	pointer-events: auto;
+	z-index: 2;
+	overflow: hidden;
+	background: var(--khfd-surface);
+	color: var(--khfd-text);
+	border: 1px solid var(--khfd-border-strong);
+	border-radius: var(--khfd-radius-lg);
+	box-shadow: var(--khfd-shadow-raised);
+	font-family: var(--khfd-font);
+	font-size: var(--khfd-size-body);
+	line-height: 1.5;
+	text-align: start;
+	/*
+	 * A first mount arrives; a rescan inside the same mount does not, because
+	 * the panel has not gone anywhere. 180ms, once.
+	 */
+	animation: khfd-panel-in var(--khfd-motion-standard) var(--khfd-ease);
+}
+
+@keyframes khfd-panel-in {
+	from {
+		opacity: 0;
+		transform: translateY(6px);
+	}
+}
+
+/*
+ * Show Elements moves the panel out of the way when what it drew is underneath
+ * it and cannot be scrolled clear - a floating widget in the same corner, most
+ * often. Insets only: the panel never changes size, so nothing reflows and the
+ * page it is diagnosing is untouched either way.
+ */
+.khfd-panel[data-side="start"] {
+	inset: auto auto 16px 16px;
+}
+
+/*
+ * 48px rather than 16px at the top: every page this mounts on belongs to a
+ * signed-in administrator, so there is a 32px admin bar there - 46px at
+ * WordPress's own mobile breakpoint - and a panel that lands on it has covered
+ * the only navigation the page has.
+ */
+.khfd-panel[data-side="top"] {
+	inset: 48px 16px auto auto;
+}
+
+.khfd-panel[data-side="top-start"] {
+	inset: 48px auto auto 16px;
+}
+
+.khfd-panel:focus {
+	outline: none;
+}
+
+.khfd-panel:focus-visible {
+	outline: 2px solid var(--khfd-accent);
+	outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------- head */
+
+.khfd-head {
+	display: flex;
+	align-items: center;
+	gap: var(--khfd-space-4);
+	padding: var(--khfd-space-5) var(--khfd-space-5) var(--khfd-space-5) var(--khfd-space-6);
+	border-bottom: 1px solid var(--khfd-border);
+	/* The one place the Kinetic accent is decorative, and it is two pixels. */
+	background: linear-gradient(180deg, var(--khfd-accent-soft) 0, transparent 40px);
+}
+
+/*
+ * The product mark, which is also the scan indicator: three bars that a cyan
+ * sweep crosses while the Doctors are working and rests on when they are done.
+ * It is not a progress bar - it reports that the scan is running, which the
+ * runtime knows, and never how far along it is, which it does not.
+ */
+.khfd-mark {
+	position: relative;
+	flex: 0 0 auto;
+	width: 22px;
+	height: 22px;
+	overflow: hidden;
+	border-radius: var(--khfd-radius-sm);
+	background: var(--khfd-surface-soft);
+	box-shadow: inset 0 0 0 1px var(--khfd-border-strong);
+}
+
+.khfd-mark::before {
+	content: "";
+	position: absolute;
+	inset: 6px 5px;
+	border-top: 2px solid var(--khfd-text-subtle);
+	border-bottom: 2px solid var(--khfd-text-subtle);
+}
+
+.khfd-mark::after {
+	content: "";
+	position: absolute;
+	inset: 4px auto 4px 4px;
+	width: 2px;
+	border-radius: 1px;
+	background: var(--khfd-accent);
+	box-shadow: 0 0 6px var(--khfd-accent);
+}
+
+.khfd-panel[data-scan="checking"] .khfd-mark::after {
+	animation: khfd-sweep 1s var(--khfd-ease) infinite;
+}
+
+@keyframes khfd-sweep {
+	from {
+		transform: translateX(0);
+	}
+
+	to {
+		transform: translateX(10px);
+	}
+}
+
+.khfd-title {
+	flex: 1 1 auto;
+	min-width: 0;
+	margin: 0;
+	font-size: var(--khfd-size-product);
+	font-weight: 600;
+	line-height: 1.3;
+	letter-spacing: -0.005em;
+}
+
+.khfd-close {
+	flex: 0 0 auto;
+	width: 28px;
+	height: 28px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0;
+	border: 1px solid transparent;
+	border-radius: var(--khfd-radius-sm);
+	background: transparent;
+	color: var(--khfd-text-muted);
+	font: inherit;
+	font-size: 17px;
+	line-height: 1;
+	cursor: pointer;
+	transition: background var(--khfd-motion-fast) linear, color var(--khfd-motion-fast) linear;
+}
+
+.khfd-close:hover {
+	background: var(--khfd-surface-soft);
+	color: var(--khfd-text);
+}
+
+/* ---------------------------------------------------------------- buttons */
+
+.khfd-button {
+	flex: 0 0 auto;
+	min-height: 28px;
+	padding: var(--khfd-space-2) var(--khfd-space-5);
+	border: 1px solid var(--khfd-border-strong);
+	border-radius: var(--khfd-radius-sm);
+	background: var(--khfd-surface-soft);
+	color: var(--khfd-text);
+	font: inherit;
+	font-size: var(--khfd-size-meta);
+	font-weight: 600;
+	line-height: 1.4;
+	cursor: pointer;
+	transition: background var(--khfd-motion-fast) linear, border-color var(--khfd-motion-fast) linear;
+}
+
+.khfd-button:hover {
+	background: #232c3d;
+	border-color: #414f6d;
+}
+
+.khfd-button--primary {
+	background: var(--khfd-accent);
+	border-color: var(--khfd-accent);
+	color: var(--khfd-accent-ink);
+}
+
+.khfd-button--primary:hover {
+	background: var(--khfd-accent-strong);
+	border-color: var(--khfd-accent-strong);
+}
+
+/*
+ * Pressed is the drawing-is-on state, so it reads as on: filled, and carrying a
+ * ring that the unpressed button does not have. Not colour alone - the ring and
+ * the fill both change.
+ */
+.khfd-button[aria-pressed="true"] {
+	background: var(--khfd-accent-strong);
+	border-color: var(--khfd-accent-strong);
+	color: var(--khfd-accent-ink);
+	box-shadow: 0 0 0 3px var(--khfd-accent-soft);
+}
+
+.khfd-button[aria-disabled="true"] {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+.khfd-close:focus-visible,
+.khfd-button:focus-visible,
+.khfd-details-toggle:focus-visible,
+.khfd-copy-manual:focus-visible {
+	outline: 2px solid var(--khfd-accent);
+	outline-offset: 2px;
+	border-radius: var(--khfd-radius-sm);
+}
+
+/*
+ * The primary action is already cyan, so a cyan ring around it is a ring nobody
+ * can see. It takes the near-white instead, which is the highest contrast this
+ * palette has against both the button and the surface behind it.
+ */
+.khfd-button--primary:focus-visible,
+.khfd-button[aria-pressed="true"]:focus-visible {
+	outline-color: var(--khfd-text);
+}
+
+/* ------------------------------------------------------------ status band */
+
+.khfd-statusbar {
+	display: flex;
+	align-items: baseline;
+	gap: var(--khfd-space-5);
+	padding: var(--khfd-space-4) var(--khfd-space-6);
+	border-bottom: 1px solid var(--khfd-border);
+	background: var(--khfd-surface-raised);
+}
+
+.khfd-status {
+	flex: 1 1 auto;
+	min-width: 0;
+	margin: 0;
+	color: var(--khfd-text);
+	font-weight: 500;
+}
+
+/*
+ * The scan's own state, as a word and as a colour - and the word is what the
+ * live region reads out, so the colour is never the only carrier.
+ */
+.khfd-panel[data-scan="checking"] .khfd-status {
+	color: var(--khfd-accent);
+}
+
+.khfd-panel[data-scan="issues"] .khfd-status {
+	color: var(--khfd-warning);
+}
+
+.khfd-panel[data-scan="stale"] .khfd-status {
+	color: #ffd79a;
+}
+
+.khfd-panel[data-scan="failed"] .khfd-status,
+.khfd-panel[data-scan="incomplete"] .khfd-status {
+	color: var(--khfd-critical);
+}
+
+/* What the scan was measured against, which every measurement in it depends on. */
+.khfd-viewport {
+	flex: 0 0 auto;
+	color: var(--khfd-text-subtle);
+	font-family: var(--khfd-mono);
+	font-size: var(--khfd-size-micro);
+	white-space: nowrap;
+}
+
+.khfd-announce {
+	margin: 0;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* -------------------------------------------------------------- stale banner */
+
+.khfd-stale {
+	padding: var(--khfd-space-5) var(--khfd-space-6);
+	border-bottom: 1px solid #5a4520;
+	background: #241c0f;
+	color: #ffd79a;
+}
+
+.khfd-stale__title {
+	margin: 0 0 var(--khfd-space-1);
+	font-weight: 600;
+}
+
+.khfd-stale__detail {
+	margin: 0 0 var(--khfd-space-4);
+	color: #e6c48f;
+	font-size: var(--khfd-size-meta);
+}
+
+.khfd-body {
+	flex: 1 1 auto;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	padding: 0 0 var(--khfd-space-5);
+}
+
+.khfd-mono {
+	font-family: var(--khfd-mono);
+	font-size: var(--khfd-size-meta);
+	overflow-wrap: anywhere;
+}
+
+/* ------------------------------------------------------------- doctor list */
+
+.khfd-doctors {
+	margin: 0;
+	padding: var(--khfd-space-5) var(--khfd-space-6);
+	border-bottom: 1px solid var(--khfd-border);
+	list-style: none;
+}
+
+.khfd-doctor {
+	display: flex;
+	align-items: center;
+	gap: var(--khfd-space-4);
+	padding: var(--khfd-space-2) 0;
+}
+
+/*
+ * The state mark. Five states, five shapes - a ring, a sweep, a tick, a
+ * diamond, a cross - because "which of these five found something" has to be
+ * answerable at a glance by somebody who cannot tell amber from green.
+ */
+.khfd-doctor__mark {
+	position: relative;
+	flex: 0 0 auto;
+	width: 12px;
+	height: 12px;
+}
+
+.khfd-doctor__mark::before,
+.khfd-doctor__mark::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+}
+
+/* Waiting: a hollow ring. */
+.khfd-doctor__mark::before {
+	border: 1.5px solid var(--khfd-text-subtle);
+	border-radius: 50%;
+}
+
+/* Checking: the ring gains one bright quadrant, and turns. */
+.khfd-doctor[data-state="running"] .khfd-doctor__mark::before {
+	border-color: var(--khfd-border-strong);
+	border-top-color: var(--khfd-accent);
+	animation: khfd-turn 800ms linear infinite;
+}
+
+@keyframes khfd-turn {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+/* Complete and clean: a tick. */
+.khfd-doctor[data-state="complete"][data-issues="0"] .khfd-doctor__mark::before {
+	border: 0;
+}
+
+.khfd-doctor[data-state="complete"][data-issues="0"] .khfd-doctor__mark::after {
+	inset: 0 1px 2px 2px;
+	border: 2px solid var(--khfd-clean);
+	border-top: 0;
+	border-right: 0;
+	transform: rotate(-45deg) scale(0.86);
+	animation: khfd-mark-in var(--khfd-motion-standard) var(--khfd-ease);
+}
+
+/* Complete with findings: a filled diamond. */
+.khfd-doctor[data-state="complete"][data-issues="1"] .khfd-doctor__mark::before {
+	border: 0;
+	border-radius: 2px;
+	background: var(--khfd-warning);
+	transform: rotate(45deg) scale(0.76);
+	animation: khfd-mark-in var(--khfd-motion-standard) var(--khfd-ease);
+}
+
+/* Incomplete: a ring half filled in. */
+.khfd-doctor[data-state="partial"] .khfd-doctor__mark::before {
+	border-color: var(--khfd-critical);
+	background: linear-gradient(90deg, var(--khfd-critical) 50%, transparent 50%);
+}
+
+/* Failed: a cross. */
+.khfd-doctor[data-state="failed"] .khfd-doctor__mark::before,
+.khfd-doctor[data-state="failed"] .khfd-doctor__mark::after {
+	inset: 5px -1px;
+	height: 2px;
+	border: 0;
+	border-radius: 1px;
+	background: var(--khfd-critical);
+}
+
+.khfd-doctor[data-state="failed"] .khfd-doctor__mark::before {
+	transform: rotate(45deg);
+}
+
+.khfd-doctor[data-state="failed"] .khfd-doctor__mark::after {
+	transform: rotate(-45deg);
+}
+
+/* Not available: a dash. */
+.khfd-doctor[data-state="skipped"] .khfd-doctor__mark::before {
+	inset: 5px 1px;
+	height: 2px;
+	border: 0;
+	border-radius: 1px;
+	background: var(--khfd-text-subtle);
+	opacity: 0.6;
+}
+
+@keyframes khfd-mark-in {
+	from {
+		opacity: 0;
+	}
+}
+
+.khfd-doctor__name {
+	flex: 1 1 auto;
+	min-width: 0;
+	color: var(--khfd-text-muted);
+}
+
+.khfd-doctor__state {
+	flex: 0 0 auto;
+	font-size: var(--khfd-size-meta);
+	color: var(--khfd-text-subtle);
+	text-align: end;
+}
+
+.khfd-doctor[data-state="complete"][data-issues="1"] .khfd-doctor__name,
+.khfd-doctor[data-state="complete"][data-issues="1"] .khfd-doctor__state {
+	color: var(--khfd-text);
+	font-weight: 600;
+}
+
+.khfd-doctor[data-state="running"] .khfd-doctor__state {
+	color: var(--khfd-accent);
+}
+
+.khfd-doctor[data-state="failed"] .khfd-doctor__state,
+.khfd-doctor[data-state="partial"] .khfd-doctor__state {
+	color: var(--khfd-critical);
+	font-weight: 600;
+}
+
+.khfd-doctor[data-state="skipped"] .khfd-doctor__name {
+	color: var(--khfd-text-subtle);
+}
+
+/* ---------------------------------------------------------------- findings */
+
+.khfd-findings {
+	margin: 0;
+	padding: 0 var(--khfd-space-6);
+	list-style: none;
+}
+
+.khfd-finding {
+	position: relative;
+	margin: var(--khfd-space-5) 0 0;
+	padding: var(--khfd-space-5);
+	border: 1px solid var(--khfd-border);
+	border-radius: var(--khfd-radius-md);
+	background: var(--khfd-surface-raised);
+	box-shadow: var(--khfd-shadow-soft);
+	/*
+	 * Cards arrive in the order the arbiter put them in, briefly staggered so
+	 * the eye is led down the list rather than handed all of it at once. The
+	 * stagger tops out after six cards: a page with twelve findings should not
+	 * take twice as long to become readable as a page with six.
+	 */
+	animation: khfd-card-in var(--khfd-motion-standard) var(--khfd-ease) backwards;
+}
+
+.khfd-finding:nth-child(2) {
+	animation-delay: 30ms;
+}
+
+.khfd-finding:nth-child(3) {
+	animation-delay: 60ms;
+}
+
+.khfd-finding:nth-child(4) {
+	animation-delay: 90ms;
+}
+
+.khfd-finding:nth-child(5) {
+	animation-delay: 120ms;
+}
+
+.khfd-finding:nth-child(n + 6) {
+	animation-delay: 150ms;
+}
+
+@keyframes khfd-card-in {
+	from {
+		opacity: 0;
+		transform: translateY(6px);
+	}
+}
+
+/* The severity rail. Three pixels of colour, and never the only sign of it. */
+.khfd-finding::before {
+	content: "";
+	position: absolute;
+	inset: -1px auto -1px -1px;
+	width: 3px;
+	border-radius: var(--khfd-radius-md) 0 0 var(--khfd-radius-md);
+}
+
+.khfd-panel[dir="rtl"] .khfd-finding::before {
+	inset: -1px -1px -1px auto;
+	border-radius: 0 var(--khfd-radius-md) var(--khfd-radius-md) 0;
+}
+
+.khfd-finding[data-severity="critical"]::before {
+	background: var(--khfd-critical);
+}
+
+.khfd-finding[data-severity="warning"]::before {
+	background: var(--khfd-warning);
+}
+
+.khfd-finding[data-severity="notice"]::before {
+	background: var(--khfd-notice);
+}
+
+/*
+ * Severity above the title, title below it. A reader scanning down the panel
+ * meets how serious it is, then what it is - which is the order they asked the
+ * question in.
+ */
+.khfd-finding__labels {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--khfd-space-3) var(--khfd-space-5);
+	margin: 0 0 var(--khfd-space-4);
+}
+
+.khfd-finding__title {
+	margin: 0 0 var(--khfd-space-4);
+	font-size: var(--khfd-size-title);
+	font-weight: 600;
+	line-height: 1.32;
+	letter-spacing: -0.005em;
+}
+
+/*
+ * --------------------------------------------------------- severity chip
+ *
+ * A filled, capped, uppercase label. Its whole job is to be the loudest thing
+ * in the card after the title.
+ */
+.khfd-severity {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--khfd-space-3);
+	padding: 2px var(--khfd-space-4) 2px 0;
+	overflow: hidden;
+	border: 1px solid currentColor;
+	border-radius: var(--khfd-radius-sm);
+	font-size: var(--khfd-size-micro);
+	font-weight: 700;
+	line-height: 1.5;
+	letter-spacing: 0.07em;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+/* A rail rather than a tick, so it echoes the rail down the side of the card. */
+.khfd-severity::before {
+	content: "";
+	align-self: stretch;
+	width: 3px;
+	background: currentColor;
+}
+
+.khfd-severity--critical {
+	background: var(--khfd-critical-soft);
+	color: var(--khfd-critical);
+}
+
+.khfd-severity--warning {
+	background: var(--khfd-warning-soft);
+	color: var(--khfd-warning);
+}
+
+.khfd-severity--notice {
+	background: var(--khfd-notice-soft);
+	color: var(--khfd-notice);
+}
+
+/*
+ * ------------------------------------------------------- confidence read-out
+ *
+ * Deliberately not a chip. Severity is how bad it is; confidence is how sure
+ * the evidence is, and the two must never look like two of the same thing
+ * (§ the product's own rule, and the reason this is a meter and not a pill).
+ *
+ * The meter has three steps because the vocabulary has three - Confirmed,
+ * Likely, Context - so it shows a scale the engine already keeps rather than
+ * inventing one. The word is always there; the meter only repeats it.
+ */
+.khfd-confidence {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--khfd-space-3);
+	min-width: 0;
+	color: var(--khfd-text-muted);
+	font-size: var(--khfd-size-meta);
+	font-weight: 500;
+}
+
+.khfd-confidence__meter {
+	display: inline-flex;
+	flex: 0 0 auto;
+	gap: 2px;
+}
+
+.khfd-confidence__meter i {
+	width: 9px;
+	height: 3px;
+	border-radius: 1px;
+	/*
+	 * An unlit step still has to be visible as an empty slot, or the meter
+	 * reads as fewer steps than it has. 3.3:1 against the card and 3.0:1
+	 * against the well it sits in, which is what a meaningful non-text mark
+	 * owes the person looking at it.
+	 */
+	background: #5c6b91;
+}
+
+.khfd-confidence[data-level="confirmed"] .khfd-confidence__meter i,
+.khfd-confidence[data-level="likely"] .khfd-confidence__meter i:nth-child(-n + 2),
+.khfd-confidence[data-level="context"] .khfd-confidence__meter i:first-child {
+	background: var(--khfd-text-muted);
+}
+
+/*
+ * ------------------------------------------------------------ explanation
+ */
+.khfd-finding__text {
+	margin: 0 0 var(--khfd-space-5);
+	color: var(--khfd-text-muted);
+	line-height: 1.55;
+}
+
+/*
+ * --------------------------------------------------------- the element row
+ *
+ * What the finding is about, given a surface of its own. The label and the
+ * confidence share the first line; the selector gets the whole of the second,
+ * because a page builder's selector is long and wrapping it under a label
+ * leaves it in a 180px column.
+ */
+.khfd-contributor {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: center;
+	gap: var(--khfd-space-2) var(--khfd-space-4);
+	margin: 0 0 var(--khfd-space-5);
+	padding: var(--khfd-space-4) var(--khfd-space-5);
+	border: 1px solid var(--khfd-border);
+	border-inline-start: 2px solid var(--khfd-accent-line);
+	border-radius: var(--khfd-radius-sm);
+	background: var(--khfd-surface-soft);
+}
+
+.khfd-contributor__label {
+	min-width: 0;
+	color: var(--khfd-text-subtle);
+	font-size: var(--khfd-size-micro);
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+.khfd-finding__element {
+	grid-column: 1 / -1;
+	color: var(--khfd-evidence);
+}
+
+.khfd-contributor--none {
+	display: block;
+	color: var(--khfd-text-muted);
+	font-style: italic;
+}
+
+/* ---------------------------------------------------------------- actions */
+
+.khfd-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--khfd-space-4);
+	margin: 0;
+}
+
+.khfd-finding__message {
+	margin: var(--khfd-space-4) 0 0;
+	padding: var(--khfd-space-3) var(--khfd-space-4);
+	border-radius: var(--khfd-radius-sm);
+	background: #241c0f;
+	color: #ffd79a;
+	font-size: var(--khfd-size-meta);
+}
+
+.khfd-copy-manual {
+	display: block;
+	width: 100%;
+	min-height: 120px;
+	margin: var(--khfd-space-4) 0 0;
+	padding: var(--khfd-space-4);
+	border: 1px solid var(--khfd-border-strong);
+	border-radius: var(--khfd-radius-sm);
+	background: var(--khfd-surface-sunken);
+	color: var(--khfd-text);
+	resize: vertical;
+}
+
+/* ------------------------------------------------------- technical details */
+
+.khfd-details-toggle {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	width: 100%;
+	margin: var(--khfd-space-5) 0 0;
+	padding: var(--khfd-space-3) var(--khfd-space-4);
+	border: 1px solid var(--khfd-border);
+	border-radius: var(--khfd-radius-sm);
+	background: transparent;
+	color: var(--khfd-text-muted);
+	font: inherit;
+	font-size: var(--khfd-size-meta);
+	font-weight: 600;
+	text-align: start;
+	cursor: pointer;
+	transition: background var(--khfd-motion-fast) linear, color var(--khfd-motion-fast) linear;
+}
+
+.khfd-details-toggle:hover {
+	background: var(--khfd-surface-soft);
+	color: var(--khfd-text);
+}
+
+.khfd-details-toggle::after {
+	content: "";
+	flex: 0 0 auto;
+	width: 6px;
+	height: 6px;
+	margin-inline-start: var(--khfd-space-4);
+	border: 1.5px solid currentColor;
+	border-top: 0;
+	border-inline-start: 0;
+	transform: translateY(-2px) rotate(45deg);
+	transition: transform var(--khfd-motion-fast) var(--khfd-ease);
+}
+
+.khfd-details-toggle[aria-expanded="true"] {
+	color: var(--khfd-text);
+	border-color: var(--khfd-border-strong);
+	border-end-start-radius: 0;
+	border-end-end-radius: 0;
+}
+
+.khfd-details-toggle[aria-expanded="true"]::after {
+	transform: translateY(1px) rotate(-135deg);
+}
+
+.khfd-details {
+	padding: var(--khfd-space-2) var(--khfd-space-5) var(--khfd-space-4);
+	border: 1px solid var(--khfd-border-strong);
+	border-top: 0;
+	border-end-start-radius: var(--khfd-radius-sm);
+	border-end-end-radius: var(--khfd-radius-sm);
+	background: var(--khfd-surface);
+	animation: khfd-details-in var(--khfd-motion-fast) var(--khfd-ease);
+}
+
+@keyframes khfd-details-in {
+	from {
+		opacity: 0;
+	}
+}
+
+.khfd-section {
+	padding: var(--khfd-space-5) 0 0;
+}
+
+.khfd-section + .khfd-section {
+	margin-top: var(--khfd-space-5);
+	border-top: 1px solid var(--khfd-border);
+}
+
+/*
+ * Not cyan, although it looked well here. An open Technical Details has six or
+ * eight of these, and cyan spent on eight headings is cyan that has stopped
+ * meaning "Frontend Doctor is pointing at this". The dividers already separate
+ * the sections; the headings only have to name them, and the brightest things
+ * in the panel should go on being the evidence.
+ */
+.khfd-section__title {
+	margin: 0 0 var(--khfd-space-4);
+	font-size: var(--khfd-size-micro);
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--khfd-text-subtle);
+}
+
+.khfd-section__text {
+	margin: 0 0 var(--khfd-space-3);
+	color: var(--khfd-text-muted);
+	line-height: 1.5;
+}
+
+.khfd-section__text:last-child {
+	margin-bottom: 0;
+}
+
+/* The closing "measured at" line is provenance, not evidence. */
+.khfd-section--measured {
+	color: var(--khfd-text-subtle);
+}
+
+.khfd-section--measured .khfd-section__text {
+	color: var(--khfd-text-subtle);
+	font-size: var(--khfd-size-micro);
+}
+
+/*
+ * Label and value, in two columns that stay two columns. The label column is
+ * as wide as it needs to be and no wider, so a one-word label does not push its
+ * value into the middle of the card.
+ */
+.khfd-rows {
+	display: grid;
+	grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+	gap: var(--khfd-space-3) var(--khfd-space-5);
+	margin: 0;
+}
+
+.khfd-rows__label {
+	color: var(--khfd-text-subtle);
+	font-size: var(--khfd-size-meta);
+}
+
+.khfd-rows__value {
+	margin: 0;
+	color: var(--khfd-text);
+}
+
+.khfd-rows__value.khfd-mono {
+	color: var(--khfd-evidence);
+}
+
+/*
+ * A quoted declaration is evidence the browser gave us, so it is set on a
+ * surface of its own rather than in the middle of a paragraph.
+ */
+.khfd-code-list,
+.khfd-others {
+	margin: var(--khfd-space-2) 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.khfd-code-list li {
+	margin: 0 0 var(--khfd-space-2);
+}
+
+.khfd-code-list code {
+	display: block;
+	padding: var(--khfd-space-2) var(--khfd-space-4);
+	border: 1px solid var(--khfd-border);
+	border-radius: var(--khfd-radius-sm);
+	background: var(--khfd-surface-sunken);
+	color: var(--khfd-evidence);
+}
+
+.khfd-others__item {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: center;
+	gap: var(--khfd-space-2) var(--khfd-space-4);
+	margin: 0 0 var(--khfd-space-4);
+	padding: var(--khfd-space-4);
+	border: 1px solid var(--khfd-border);
+	border-radius: var(--khfd-radius-sm);
+	background: var(--khfd-surface-soft);
+}
+
+.khfd-others__label {
+	min-width: 0;
+	color: var(--khfd-evidence);
+}
+
+.khfd-others__text {
+	grid-column: 1 / -1;
+	color: var(--khfd-text-muted);
+	font-size: var(--khfd-size-meta);
+}
+
+/* ------------------------------------------------------- empty and closing */
+
+.khfd-note {
+	margin: var(--khfd-space-5) var(--khfd-space-6) 0;
+	padding-top: var(--khfd-space-5);
+	border-top: 1px solid var(--khfd-border);
+	color: var(--khfd-text-subtle);
+	font-size: var(--khfd-size-micro);
+	line-height: 1.5;
+}
+
+.khfd-empty {
+	padding: var(--khfd-space-6) var(--khfd-space-6) 0;
+}
+
+.khfd-empty:empty {
+	padding: 0;
+}
+
+.khfd-empty p {
+	margin: 0 0 var(--khfd-space-4);
+	color: var(--khfd-text-muted);
+}
+
+/*
+ * A clean result gets a mark and a heading, and nothing that congratulates
+ * anybody: the scanner knows what it measured, which is not the same as the
+ * page being well.
+ */
+.khfd-empty .khfd-empty__title {
+	position: relative;
+	padding-inline-start: 22px;
+	color: var(--khfd-text);
+	font-size: var(--khfd-size-title);
+	font-weight: 600;
+	line-height: 1.35;
+}
+
+.khfd-empty .khfd-empty__title::before {
+	content: "";
+	position: absolute;
+	inset-inline-start: 1px;
+	top: 4px;
+	width: 12px;
+	height: 7px;
+	border: 2px solid var(--khfd-clean);
+	border-top: 0;
+	border-inline-end: 0;
+	transform: rotate(-45deg);
+}
+
+.khfd-copy-buffer {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 1px;
+	height: 1px;
+	opacity: 0;
+	pointer-events: none;
+}
+
+/* ----------------------------------------------------------------- overlay */
+
+/*
+ * Marks stack in the order they have to be read: the sampled points sit under
+ * the outlines, and every label sits over everything, because a label that a
+ * sampling grid has been drawn across is not a label.
+ */
+.khfd-highlight {
+	position: fixed;
+	z-index: 3;
+	pointer-events: none;
+	border: 2px solid var(--khfd-accent);
+	border-radius: 2px;
+	background: rgba(63, 216, 240, 0.1);
+	box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45), 0 0 12px rgba(63, 216, 240, 0.25);
+	transition: opacity var(--khfd-motion-fast) linear;
+	animation: khfd-box-in var(--khfd-motion-emphasis) var(--khfd-ease);
+}
+
+/*
+ * The box arrives from very slightly outside itself. Two pixels and 280ms: the
+ * eye is told where to look, and nothing is still moving by the time it gets
+ * there.
+ */
+@keyframes khfd-box-in {
+	from {
+		opacity: 0;
+		box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45), 0 0 0 6px rgba(63, 216, 240, 0);
+		clip-path: inset(-8px);
+	}
+
+	60% {
+		opacity: 1;
+		box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45), 0 0 0 5px rgba(63, 216, 240, 0.22);
+	}
+}
+
+/*
+ * The related element. Dashed rather than solid, amber rather than cyan, and
+ * arriving a beat later - so "this element, and then this other one acting on
+ * it" is a sequence rather than two boxes that appeared together.
+ */
+.khfd-highlight--secondary {
+	border-style: dashed;
+	border-color: var(--khfd-warning);
+	background: rgba(255, 180, 84, 0.08);
+	box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45);
+	animation: khfd-box-in-late var(--khfd-motion-emphasis) var(--khfd-ease) backwards;
+	animation-delay: 90ms;
+}
+
+@keyframes khfd-box-in-late {
+	from {
+		opacity: 0;
+	}
+}
+
+.khfd-highlight__label {
+	position: absolute;
+	top: 0;
+	left: 0;
+	max-width: 100%;
+	padding: 1px var(--khfd-space-3);
+	border-radius: 0 0 var(--khfd-radius-sm) 0;
+	background: var(--khfd-accent);
+	color: var(--khfd-accent-ink);
+	font-family: var(--khfd-font);
+	font-size: var(--khfd-size-micro);
+	font-weight: 700;
+	letter-spacing: 0.01em;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+/*
+ * Three kinds of box, three corners: the element's own label top-left, what is
+ * constraining it bottom-left, a blocker bottom-right. A sticky element and the
+ * box holding it start within a few pixels of each other, so two labels both
+ * pinned to the top-left are two labels on top of each other - and the holder
+ * is usually the wider box, so its far corner is often off screen or behind
+ * the panel. The near bottom corner is the one that is reliably there.
+ */
+.khfd-highlight--secondary .khfd-highlight__label {
+	top: auto;
+	bottom: 0;
+	background: var(--khfd-warning);
+	color: #1a1300;
+	border-radius: 0 var(--khfd-radius-sm) 0 0;
+}
+
+/*
+ * A blocker usually sits exactly over the control it blocks, so its label goes
+ * to the opposite corner rather than on top of the control's own.
+ */
+.khfd-highlight--blocker .khfd-highlight__label {
+	top: auto;
+	right: 0;
+	bottom: 0;
+	left: auto;
+	border-radius: var(--khfd-radius-sm) 0 0 0;
+}
+
+/*
+ * A box with no room in it puts its label beside itself instead: the element's
+ * at its top edge, whatever is acting on it at its bottom edge, on whichever
+ * side of the box there is space. A 44px chat launcher covering a 44px
+ * back-to-top button is two outlines, a hatched overlap and a measurement in
+ * under two thousand square pixels, and three labels stacked in the middle of
+ * that is three labels nobody can read.
+ */
+.khfd-highlight--tight .khfd-highlight__label {
+	right: 100%;
+	bottom: auto;
+	left: auto;
+	max-width: none;
+	margin-inline-end: 3px;
+	border-radius: var(--khfd-radius-sm);
+}
+
+.khfd-highlight--tight.khfd-highlight--blocker .khfd-highlight__label {
+	top: auto;
+	bottom: -1px;
+}
+
+.khfd-highlight--tight.khfd-highlight--flip .khfd-highlight__label {
+	right: auto;
+	left: 100%;
+	margin-inline-end: 0;
+	margin-inline-start: 3px;
+}
+
+/*
+ * Where a sampled click landed on something else. Round, so it reads as a point
+ * rather than a third box; small, because on a 180px button there are
+ * twenty-seven of them and the control has to stay visible underneath.
+ */
+.khfd-point {
+	position: fixed;
+	z-index: 2;
+	width: 7px;
+	height: 7px;
+	margin: -3.5px 0 0 -3.5px;
+	pointer-events: none;
+	border: 1px solid rgba(0, 0, 0, 0.75);
+	border-radius: 50%;
+	background: var(--khfd-warning);
+	box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.55);
+	animation: khfd-point-in var(--khfd-motion-standard) var(--khfd-ease) backwards;
+}
+
+/*
+ * The one point the scan re-tests when Show Elements is pressed, and the one
+ * its sentence is about. A ring around it, so the grid has a centre.
+ */
+.khfd-point--probe {
+	width: 11px;
+	height: 11px;
+	margin: -5.5px 0 0 -5.5px;
+	border-width: 2px;
+	box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.7), 0 0 0 4px rgba(255, 180, 84, 0.3);
+}
+
+/*
+ * The points come in as a short sweep rather than all at once, which is how
+ * they were taken. Six steps, then the rest together: a control with sixty
+ * sample points still finishes in a fifth of a second.
+ */
+.khfd-point:nth-of-type(6n + 2) {
+	animation-delay: 40ms;
+}
+
+.khfd-point:nth-of-type(6n + 3) {
+	animation-delay: 80ms;
+}
+
+.khfd-point:nth-of-type(6n + 4) {
+	animation-delay: 120ms;
+}
+
+.khfd-point:nth-of-type(6n + 5) {
+	animation-delay: 160ms;
+}
+
+.khfd-point:nth-of-type(6n) {
+	animation-delay: 200ms;
+}
+
+@keyframes khfd-point-in {
+	from {
+		opacity: 0;
+	}
+}
+
+/*
+ * Where one floating component takes the clicks meant for another. Hatched,
+ * with a dotted outline, so it reads as an area rather than as a third box.
+ */
+.khfd-region {
+	position: fixed;
+	z-index: 4;
+	pointer-events: none;
+	outline: 2px dotted #05080d;
+	background: repeating-linear-gradient(45deg, rgba(255, 180, 84, 0.62) 0 4px, rgba(255, 180, 84, 0.14) 4px 8px);
+	animation: khfd-box-in-late var(--khfd-motion-emphasis) var(--khfd-ease) backwards;
+	animation-delay: 140ms;
+}
+
+.khfd-region__label {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	padding: 1px var(--khfd-space-3);
+	border-radius: var(--khfd-radius-sm);
+	background: #05080d;
+	color: #fff;
+	font-family: var(--khfd-font);
+	font-size: var(--khfd-size-micro);
+	font-weight: 700;
+	white-space: nowrap;
+	transform: translate(-50%, -50%);
+}
+
+.khfd-edge {
+	position: fixed;
+	top: 0;
+	bottom: 0;
+	z-index: 4;
+	width: 0;
+	pointer-events: none;
+	border-left: 2px dashed var(--khfd-warning);
+	animation: khfd-box-in-late var(--khfd-motion-standard) var(--khfd-ease) backwards;
+	animation-delay: 90ms;
+}
+
+.khfd-edge--right {
+	transform: translateX(-100%);
+}
+
+.khfd-edge__label {
+	position: absolute;
+	top: 52px;
+	padding: 1px var(--khfd-space-3);
+	border-radius: var(--khfd-radius-sm);
+	background: var(--khfd-warning);
+	color: #1a1300;
+	font-family: var(--khfd-font);
+	font-size: var(--khfd-size-micro);
+	font-weight: 700;
+	white-space: nowrap;
+}
+
+.khfd-edge--right .khfd-edge__label {
+	right: var(--khfd-space-2);
+}
+
+.khfd-edge--left .khfd-edge__label {
+	left: var(--khfd-space-2);
+}
+
+.khfd-segment {
+	position: fixed;
+	z-index: 2;
+	pointer-events: none;
+	outline: 1px solid var(--khfd-warning);
+	background: repeating-linear-gradient(135deg, rgba(255, 180, 84, 0.5) 0 6px, rgba(255, 180, 84, 0.12) 6px 12px);
+	animation: khfd-box-in-late var(--khfd-motion-emphasis) var(--khfd-ease) backwards;
+	animation-delay: 90ms;
+}
+
+.khfd-badge {
+	position: fixed;
+	z-index: 5;
+	pointer-events: none;
+	padding: 2px var(--khfd-space-4);
+	border-radius: var(--khfd-radius-sm);
+	background: var(--khfd-warning);
+	color: #1a1300;
+	box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+	font-family: var(--khfd-mono);
+	font-size: var(--khfd-size-meta);
+	font-weight: 700;
+	white-space: nowrap;
+	animation: khfd-badge-in var(--khfd-motion-emphasis) var(--khfd-ease) backwards;
+	animation-delay: 140ms;
+}
+
+@keyframes khfd-badge-in {
+	from {
+		opacity: 0;
+		transform: translateY(3px);
+	}
+}
+
+.khfd-badge--marker {
+	background: var(--khfd-accent);
+	color: var(--khfd-accent-ink);
+}
+
+/* ------------------------------------------------------------- responsive */
+
+/*
+ * The panel keeps its width down to 768px, because at that width there is still
+ * a page behind it worth seeing. Below it, the page is the panel's width, so
+ * the panel takes the bottom of the screen and gives the rest back.
+ */
+@media (max-width: 600px) {
+	.khfd-panel,
+	.khfd-panel[data-side="start"],
+	.khfd-panel[data-side="top"],
+	.khfd-panel[data-side="top-start"] {
+		inset: auto 8px 8px 8px;
+		width: auto;
+		max-height: 72%;
+	}
+
+	.khfd-head {
+		padding: var(--khfd-space-4) var(--khfd-space-4) var(--khfd-space-4) var(--khfd-space-5);
+	}
+
+	.khfd-statusbar {
+		flex-wrap: wrap;
+		gap: 0 var(--khfd-space-4);
+		padding: var(--khfd-space-3) var(--khfd-space-5);
+	}
+
+	.khfd-doctors {
+		padding: var(--khfd-space-4) var(--khfd-space-5);
+	}
+
+	.khfd-findings {
+		padding: 0 var(--khfd-space-5);
+	}
+
+	.khfd-note {
+		margin-inline: var(--khfd-space-5);
+	}
+
+	.khfd-empty {
+		padding-inline: var(--khfd-space-5);
+	}
+
+	/*
+	 * Two actions side by side in 340px is two 160px buttons, and a translated
+	 * "Show Elements" is longer than the English one. They get a row each.
+	 */
+	.khfd-actions {
+		gap: var(--khfd-space-3);
+	}
+
+	.khfd-actions .khfd-button {
+		flex: 1 1 140px;
+	}
+}
+
+/* ------------------------------------------------------- forced colours */
+
+@media (forced-colors: active) {
+	.khfd-highlight,
+	.khfd-edge,
+	.khfd-segment,
+	.khfd-badge,
+	.khfd-edge__label,
+	.khfd-point,
+	.khfd-region,
+	.khfd-region__label,
+	.khfd-highlight__label {
+		forced-color-adjust: none;
+	}
+
+	.khfd-severity,
+	.khfd-contributor,
+	.khfd-others__item,
+	.khfd-code-list code,
+	.khfd-details-toggle,
+	.khfd-details {
+		border-color: CanvasText;
+	}
+
+	/*
+	 * The meter and the state marks are drawn in background colours, which a
+	 * forced-colours mode replaces wholesale. Their outlines are what survives,
+	 * and the word beside each of them is what carries the meaning anyway.
+	 */
+	.khfd-confidence__meter i,
+	.khfd-doctor__mark::before,
+	.khfd-doctor__mark::after {
+		forced-color-adjust: none;
+	}
+}
+
+/* -------------------------------------------------------- reduced motion */
+
+/*
+ * Every animation in this file runs *to* the element's ordinary state, so
+ * switching them all off leaves exactly the interface the animation would have
+ * produced - the same boxes, the same labels, the same points, the same marks,
+ * arriving at once instead of over a quarter of a second. Nothing is hidden
+ * behind a transition and nothing waits for one.
+ */
+@media (prefers-reduced-motion: reduce) {
+	.khfd-panel *,
+	.khfd-panel,
+	.khfd-layer * {
+		animation: none !important;
+		transition: none !important;
+	}
+}

@@ -1,0 +1,14 @@
+{
+	"name": "kinetichub-frontend-doctor",
+	"version": "1.0.0",
+	"description": "Rebuilds the two compiled bundles in assets/js from the sources in assets/src. See “Rebuilding the compiled JavaScript” in readme.txt.",
+	"license": "GPL-2.0-or-later",
+	"private": true,
+	"scripts": {
+		"build": "node scripts/build.js --production",
+		"build:dev": "node scripts/build.js"
+	},
+	"devDependencies": {
+		"esbuild": "^0.25.0"
+	}
+}

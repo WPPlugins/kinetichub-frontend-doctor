@@ -1,0 +1,985 @@
+/**
+ * Dashboard styles.
+ *
+ * This screen used to borrow wp-admin's greys, its cards and its measure, on
+ * the argument that a page inside the admin which ignores the admin reads as
+ * an advert. The argument was sound and the result was not: a 46rem column of
+ * white cards with half a screen of empty grey beside it, which read as a page
+ * that had failed to finish loading. The approved design is a dark instrument
+ * panel across the full content column, and that is what this is.
+ *
+ * What it still borrows from wp-admin is everything that is not colour: the
+ * type stack, the focus ring, the breakpoints, the notice slot, and the rule
+ * that the screen ends where the admin's content column ends. The canvas is
+ * claimed through one body class, added by the same code that already knows
+ * the current screen is ours.
+ *
+ * Every drawing on the page is inline SVG from one sprite. There is no icon
+ * font and no remote anything. The one image the screen requests is the
+ * product mark beside the title, which is the approved neon render and can
+ * only be a bitmap; it is 6.7 KB, and the browser fetches one of its two
+ * densities, never both.
+ *
+ * Nothing here is a number. The plugin stores no options, keeps no history and
+ * counts nothing, so there is no statistic that could honestly be shown.
+ */
+
+/* --------------------------------------------------------------- tokens */
+
+.khfd-wrap {
+	/* Surfaces, darkest first. */
+	--khfd-canvas: #0a1b2d;
+	--khfd-canvas-deep: #061320;
+	--khfd-surface: #16304a;
+	--khfd-surface-low: #102539;
+	--khfd-surface-sunk: #0c1f33;
+
+	/* Edges. */
+	--khfd-line: #1f3c5a;
+	--khfd-line-soft: #17314c;
+
+	/* Ink. */
+	--khfd-ink: #ffffff;
+	--khfd-body: #a8c4de;
+	--khfd-muted: #7c9cbd;
+
+	/* Signal: the cyan is the product, and it is spent on the product. */
+	--khfd-cyan: #4fd8f7;
+	--khfd-cyan-soft: #7ceeff;
+	--khfd-blue: #2b8cff;
+	--khfd-blue-deep: #0b52f0;
+	--khfd-warn: #ef5c57;
+
+	--khfd-radius: 12px;
+	--khfd-radius-lg: 16px;
+}
+
+/* --------------------------------------------------------------- canvas */
+
+/*
+ * The admin's content column, painted. #wpfooter is a sibling of #wpcontent
+ * rather than a child, so WordPress's own footer credit keeps its own colours
+ * and stays readable.
+ */
+body.khfd-screen #wpcontent {
+	min-height: calc(100vh - 32px);
+	background-color: #0a1b2d;
+	background-image: linear-gradient(180deg, #0c2137 0%, #0a1b2d 38%, #071523 100%);
+}
+
+body.khfd-screen #wpbody-content {
+	padding-bottom: 56px;
+}
+
+.khfd-wrap {
+	max-width: none;
+	margin: 0 20px 0 0;
+	padding: 20px 0 0;
+	color: var(--khfd-body);
+}
+
+/* WordPress moves admin notices to this marker rather than into the hero. */
+.khfd-wrap .wp-header-end {
+	margin: 0;
+}
+
+/* The sprite. Zero-sized rather than display:none, which can stop a <use>
+ * elsewhere on the page resolving at all. */
+.khfd-sprite {
+	position: absolute;
+	width: 0;
+	height: 0;
+	overflow: hidden;
+}
+
+/* Every glyph on the screen is the same drawing at the same weight. */
+.khfd-cta__glyph,
+.khfd-cta__arrow,
+.khfd-trait__glyph,
+.khfd-module__glyph,
+.khfd-step__glyph,
+.khfd-link__glyph,
+.khfd-link__external {
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.8;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+/* ----------------------------------------------------------------- hero */
+
+.khfd-hero {
+	position: relative;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
+	gap: 28px;
+	align-items: center;
+	overflow: hidden;
+	margin: 0 0 16px;
+	padding: 36px 40px;
+	border: 1px solid #1b3a63;
+	border-radius: var(--khfd-radius-lg);
+	background-color: #08182c;
+	background-image:
+		radial-gradient(620px 400px at 64% 48%, rgba(35, 138, 240, 0.5), rgba(35, 138, 240, 0) 62%),
+		radial-gradient(900px 520px at 80% 42%, rgba(24, 96, 190, 0.34), rgba(24, 96, 190, 0) 66%),
+		radial-gradient(520px 300px at 4% 0%, rgba(26, 92, 176, 0.3), rgba(26, 92, 176, 0) 64%),
+		linear-gradient(118deg, #123056 0%, #0a1f3c 46%, #050f1e 100%);
+}
+
+.khfd-hero__copy {
+	min-width: 0;
+}
+
+.khfd-lockup {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	margin: 0 0 14px;
+}
+
+.khfd-lockup__mark {
+	flex: 0 0 auto;
+	width: 64px;
+
+	/* The mark is the approved render trimmed to its own edges, so it is not
+	   square. Its height comes from the ratio the width and height attributes
+	   declare, which is the ratio the file actually has. */
+	height: auto;
+}
+
+.khfd-wrap .khfd-hero__title {
+	margin: 0;
+	padding: 0;
+	font-size: 40px;
+	font-weight: 700;
+	line-height: 1.08;
+	letter-spacing: -0.015em;
+}
+
+.khfd-hero__title-line {
+	display: block;
+	color: var(--khfd-ink);
+}
+
+.khfd-hero__title-line--signal {
+	color: var(--khfd-cyan);
+}
+
+.khfd-hero__lede {
+	max-width: 32em;
+	margin: 0 0 22px;
+	color: #bfd7ee;
+	font-size: 16px;
+	line-height: 1.5;
+}
+
+.khfd-hero__actions {
+	margin: 0;
+}
+
+/* The one primary action on the screen. */
+.khfd-cta {
+	display: inline-flex;
+	align-items: center;
+	gap: 12px;
+	padding: 14px 24px;
+	border-radius: 10px;
+	background-image: linear-gradient(120deg, var(--khfd-blue) 0%, var(--khfd-blue-deep) 100%);
+	box-shadow: 0 10px 26px rgba(11, 82, 240, 0.34);
+	color: #fff;
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1.2;
+	text-decoration: none;
+	transition: box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.khfd-wrap .khfd-cta:hover,
+.khfd-wrap .khfd-cta:focus {
+	color: #fff;
+	box-shadow: 0 14px 32px rgba(11, 82, 240, 0.46);
+	transform: translateY(-1px);
+}
+
+.khfd-wrap .khfd-cta:focus-visible {
+	outline: 2px solid var(--khfd-cyan-soft);
+	outline-offset: 3px;
+}
+
+.khfd-cta__glyph {
+	width: 22px;
+	height: 22px;
+}
+
+.khfd-cta__arrow {
+	width: 20px;
+	height: 20px;
+	margin-left: 2px;
+}
+
+.khfd-hero__hint {
+	max-width: 36em;
+	margin: 18px 0 0;
+	color: #93b3d3;
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+/* ---------------------------------------------------------- the drawing */
+
+.khfd-hero__figure {
+	min-width: 0;
+}
+
+.khfd-scene {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.khfd-scene text {
+	font-family: inherit;
+}
+
+.khfd-scene__radar {
+	fill: none;
+	stroke: rgba(122, 226, 252, 0.3);
+	stroke-width: 1.3;
+}
+
+.khfd-scene__chrome {
+	fill: #0a1e35;
+	stroke: #2d6fb4;
+	stroke-width: 1.8;
+}
+
+.khfd-scene__rule {
+	stroke: #1d4a78;
+	stroke-width: 1.4;
+}
+
+.khfd-scene__light--a {
+	fill: #ef6b5e;
+}
+
+.khfd-scene__light--b {
+	fill: #efb44b;
+}
+
+.khfd-scene__light--c {
+	fill: #4fc36b;
+}
+
+.khfd-scene__bar {
+	fill: #15304e;
+}
+
+.khfd-scene__url {
+	fill: #9cbada;
+	font-size: 14px;
+}
+
+.khfd-scene__skeleton rect {
+	fill: #1b3a5c;
+}
+
+.khfd-scene__plate {
+	fill: #1a3856;
+	stroke: none;
+}
+
+.khfd-scene__plate path,
+.khfd-scene__plate circle {
+	fill: #2b567f;
+}
+
+/* The element a check is talking about. */
+.khfd-scene__target {
+	fill: none;
+	stroke: var(--khfd-cyan);
+	stroke-width: 2;
+	stroke-dasharray: 7 5;
+}
+
+/* And the element sitting on top of it. */
+.khfd-scene__blocker {
+	fill: none;
+	stroke: var(--khfd-warn);
+	stroke-width: 2;
+	stroke-dasharray: 7 5;
+}
+
+.khfd-scene__blocker-fill {
+	fill: rgba(239, 92, 87, 0.16);
+}
+
+.khfd-scene__halo {
+	fill: rgba(79, 216, 247, 0.2);
+}
+
+.khfd-scene__halo--warn {
+	fill: rgba(239, 92, 87, 0.24);
+}
+
+.khfd-scene__pin {
+	fill: var(--khfd-warn);
+}
+
+.khfd-scene__core {
+	fill: #eafaff;
+}
+
+.khfd-scene__ring {
+	fill: none;
+	stroke: var(--khfd-cyan);
+	stroke-width: 2.6;
+}
+
+.khfd-scene__leader {
+	fill: none;
+	stroke: var(--khfd-cyan);
+	stroke-width: 1.6;
+}
+
+.khfd-scene__leader--warn {
+	stroke: var(--khfd-warn);
+}
+
+.khfd-scene__card {
+	fill: #0e2136;
+	stroke: var(--khfd-cyan);
+	stroke-width: 1.6;
+}
+
+.khfd-scene__card--warn {
+	fill: #241522;
+	stroke: var(--khfd-warn);
+}
+
+.khfd-scene__card-title {
+	fill: var(--khfd-cyan);
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.khfd-scene__card-title--warn {
+	fill: #ff7b73;
+}
+
+.khfd-scene__card-line {
+	fill: #dbe8f6;
+	font-size: 14px;
+}
+
+/* -------------------------------------------------------- what is true */
+
+.khfd-traits {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	margin: 0 0 32px;
+	padding: 4px 0;
+	border: 1px solid var(--khfd-line-soft);
+	border-radius: var(--khfd-radius);
+	background: var(--khfd-surface-sunk);
+	list-style: none;
+}
+
+.khfd-trait {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	grid-template-areas:
+		"glyph name"
+		"glyph what";
+	align-items: center;
+	gap: 0 14px;
+	margin: 0;
+	padding: 16px 20px;
+	border-left: 1px solid var(--khfd-line-soft);
+}
+
+.khfd-trait:first-child {
+	border-left: 0;
+}
+
+.khfd-trait__glyph {
+	grid-area: glyph;
+	width: 26px;
+	height: 26px;
+	color: var(--khfd-cyan);
+}
+
+.khfd-trait__name {
+	grid-area: name;
+	color: var(--khfd-ink);
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.35;
+}
+
+.khfd-trait__what {
+	grid-area: what;
+	color: var(--khfd-muted);
+	font-size: 13px;
+	line-height: 1.4;
+}
+
+/* ------------------------------------------------------------- headings */
+
+.khfd-section-head {
+	margin: 0 0 16px;
+}
+
+.khfd-wrap .khfd-eyebrow {
+	margin: 0 0 6px;
+	color: var(--khfd-cyan);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.16em;
+	line-height: 1.2;
+	text-transform: uppercase;
+}
+
+.khfd-wrap .khfd-section-title {
+	margin: 0;
+	padding: 0;
+	color: var(--khfd-ink);
+	font-size: 26px;
+	font-weight: 700;
+	line-height: 1.2;
+	letter-spacing: -0.01em;
+}
+
+.khfd-wrap .khfd-section-lede {
+	max-width: 52em;
+	margin: 8px 0 0;
+	color: var(--khfd-muted);
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+/* --------------------------------------------------------- check cards */
+
+.khfd-modules {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 16px;
+	margin: 0 0 32px;
+	padding: 0;
+	list-style: none;
+}
+
+.khfd-module {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	grid-template-areas:
+		"tile name"
+		"tile what"
+		"tile status";
+	align-content: start;
+	gap: 0 18px;
+	margin: 0;
+	padding: 22px;
+	border: 1px solid var(--khfd-line);
+	border-radius: var(--khfd-radius);
+	background-image: linear-gradient(158deg, var(--khfd-surface) 0%, var(--khfd-surface-low) 100%);
+}
+
+.khfd-module__tile {
+	display: flex;
+	grid-area: tile;
+	align-items: center;
+	justify-content: center;
+	align-self: start;
+	width: 54px;
+	height: 54px;
+	border-radius: 14px;
+	background-image: linear-gradient(145deg, #2177d4 0%, #0e3d72 100%);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.khfd-module__glyph {
+	width: 27px;
+	height: 27px;
+	color: #d9f4ff;
+}
+
+.khfd-module__name {
+	grid-area: name;
+	margin-bottom: 6px;
+	color: var(--khfd-ink);
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.khfd-module__what {
+	grid-area: what;
+	color: var(--khfd-body);
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+/* A check with nothing behind it would say so here. All five have. */
+.khfd-module__status {
+	grid-area: status;
+	margin-top: 10px;
+	color: var(--khfd-muted);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+.khfd-module[data-available="0"] {
+	background-image: none;
+	background-color: var(--khfd-surface-sunk);
+}
+
+.khfd-module[data-available="0"] .khfd-module__name {
+	color: var(--khfd-muted);
+}
+
+.khfd-module[data-available="0"] .khfd-module__tile {
+	background-image: none;
+	background-color: #1a3350;
+}
+
+/* The sixth cell: the product's line, not a sixth check. */
+.khfd-brand {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	overflow: hidden;
+	margin: 0;
+	padding: 22px 26px;
+	border: 1px solid #1b3a63;
+	border-radius: var(--khfd-radius);
+	background-image: linear-gradient(120deg, #0f2c50 0%, #0a1d38 52%, #071527 100%);
+}
+
+/*
+ * The wave from the approved brand card: a sheaf of parallel curves, masked
+ * so that it fades out before it reaches the words rather than being drawn
+ * underneath them.
+ */
+.khfd-brand__wave {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	fill: none;
+	stroke: rgba(107, 226, 253, 0.72);
+	stroke-width: 1.1;
+	-webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0) 14%, rgb(0, 0, 0) 56%);
+	mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0) 14%, rgb(0, 0, 0) 56%);
+}
+
+.khfd-brand__wave path:nth-child(even) {
+	stroke: rgba(56, 152, 255, 0.78);
+}
+
+.khfd-brand__eyebrow {
+	position: relative;
+	color: var(--khfd-cyan);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+}
+
+.khfd-brand__line {
+	position: relative;
+	max-width: 9em;
+	margin-top: 10px;
+	color: var(--khfd-ink);
+	font-size: 20px;
+	font-weight: 700;
+	line-height: 1.22;
+}
+
+.khfd-brand__rule {
+	position: relative;
+	width: 42px;
+	height: 3px;
+	margin-top: 14px;
+	border-radius: 2px;
+	background: var(--khfd-cyan);
+}
+
+/* --------------------------------------------------------- how it works */
+
+.khfd-process {
+	margin: 0 0 32px;
+	padding: 26px;
+	border: 1px solid var(--khfd-line-soft);
+	border-radius: var(--khfd-radius);
+	background: var(--khfd-surface-sunk);
+}
+
+.khfd-process__head {
+	margin-bottom: 20px;
+}
+
+.khfd-process__arrow {
+	margin: 0 2px;
+	color: var(--khfd-cyan);
+	font-weight: 400;
+}
+
+.khfd-steps {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 16px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.khfd-step {
+	position: relative;
+	display: grid;
+	grid-template-columns: auto auto minmax(0, 1fr);
+	grid-template-areas:
+		"number glyph name"
+		"number glyph what";
+	align-items: center;
+	gap: 0 14px;
+	margin: 0;
+	padding: 18px 20px;
+	border: 1px solid var(--khfd-line-soft);
+	border-radius: var(--khfd-radius);
+	background: var(--khfd-surface-low);
+}
+
+/*
+ * The arrow between the steps, which is the product's own sentence:
+ * Detect, Explain, Highlight. Decoration, so it is not in the markup.
+ */
+.khfd-step:not(:last-child)::after {
+	position: absolute;
+	top: 50%;
+	right: -16px;
+	width: 16px;
+	color: var(--khfd-blue);
+	content: "\2192";
+	font-size: 17px;
+	line-height: 1;
+	text-align: center;
+	transform: translateY(-50%);
+}
+
+.khfd-step__number {
+	display: flex;
+	grid-area: number;
+	align-items: center;
+	justify-content: center;
+	width: 30px;
+	height: 30px;
+	border-radius: 50%;
+	background: #1866c4;
+	color: #fff;
+	font-size: 13px;
+	font-weight: 700;
+}
+
+.khfd-step__glyph {
+	grid-area: glyph;
+	width: 26px;
+	height: 26px;
+	color: var(--khfd-cyan);
+}
+
+.khfd-step__name {
+	grid-area: name;
+	margin-bottom: 3px;
+	color: var(--khfd-ink);
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.khfd-step__what {
+	grid-area: what;
+	color: var(--khfd-body);
+	font-size: 13px;
+	line-height: 1.45;
+}
+
+/* ------------------------------------------------------------ resources */
+
+.khfd-resources {
+	margin: 0 0 28px;
+}
+
+.khfd-links {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 380px));
+	gap: 16px;
+	margin: 12px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.khfd-links__item {
+	margin: 0;
+}
+
+.khfd-link {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	grid-template-areas:
+		"glyph name"
+		"glyph what"
+		"glyph state";
+	align-content: start;
+	gap: 0 16px;
+	height: 100%;
+	padding: 18px 20px;
+	border: 1px solid var(--khfd-line-soft);
+	border-radius: var(--khfd-radius);
+	background: var(--khfd-surface-low);
+	box-sizing: border-box;
+	text-decoration: none;
+}
+
+.khfd-wrap a.khfd-link {
+	color: var(--khfd-body);
+	transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.khfd-wrap a.khfd-link:hover,
+.khfd-wrap a.khfd-link:focus {
+	border-color: var(--khfd-cyan);
+	background: var(--khfd-surface);
+	color: var(--khfd-body);
+}
+
+.khfd-wrap a.khfd-link:focus-visible {
+	outline: 2px solid var(--khfd-cyan-soft);
+	outline-offset: 2px;
+}
+
+.khfd-link__glyph {
+	grid-area: glyph;
+	align-self: start;
+	width: 24px;
+	height: 24px;
+	margin-top: 1px;
+	color: var(--khfd-cyan);
+}
+
+.khfd-link__name {
+	grid-area: name;
+	color: var(--khfd-ink);
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.khfd-link__external {
+	width: 14px;
+	height: 14px;
+	margin-left: 5px;
+	color: var(--khfd-cyan);
+	vertical-align: -2px;
+}
+
+.khfd-link__what {
+	grid-area: what;
+	margin-top: 4px;
+	color: var(--khfd-muted);
+	font-size: 13px;
+	line-height: 1.45;
+}
+
+/* A destination that does not exist yet is not offered as one. */
+.khfd-link--pending {
+	border-style: dashed;
+	background: transparent;
+}
+
+.khfd-link--pending .khfd-link__name,
+.khfd-link--pending .khfd-link__glyph {
+	color: var(--khfd-muted);
+}
+
+.khfd-link__state {
+	grid-area: state;
+	margin-top: 8px;
+	color: #8aa8c6;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+/* ---------------------------------------------------------------- notes */
+
+.khfd-notes {
+	max-width: 68em;
+}
+
+.khfd-wrap .khfd-note {
+	margin: 0 0 10px;
+	color: #86a5c4;
+	font-size: 13px;
+	line-height: 1.55;
+}
+
+/* ----------------------------------------------------------- responsive */
+
+/* The drawing needs room to be a drawing. Below this it goes under the copy. */
+@media (max-width: 1280px) {
+	.khfd-hero {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 24px;
+		padding: 32px;
+	}
+
+	.khfd-hero__figure {
+		max-width: 760px;
+	}
+
+	.khfd-modules {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 1100px) {
+	.khfd-traits {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.khfd-trait:nth-child(odd) {
+		border-left: 0;
+	}
+
+	.khfd-trait:nth-child(n + 3) {
+		border-top: 1px solid var(--khfd-line-soft);
+	}
+}
+
+@media (max-width: 960px) {
+	.khfd-steps {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	/* Stacked, the arrow between two steps points down rather than across. */
+	.khfd-step:not(:last-child)::after {
+		top: auto;
+		right: auto;
+		bottom: -16px;
+		left: 50%;
+		width: 16px;
+		content: "\2193";
+		transform: translateX(-50%);
+	}
+}
+
+@media (max-width: 782px) {
+	.khfd-wrap {
+		margin-right: 12px;
+		padding-top: 12px;
+	}
+
+	.khfd-hero {
+		padding: 24px 20px;
+		border-radius: var(--khfd-radius);
+	}
+
+	.khfd-lockup {
+		gap: 12px;
+	}
+
+	.khfd-lockup__mark {
+		width: 48px;
+	}
+
+	.khfd-wrap .khfd-hero__title {
+		font-size: 28px;
+	}
+
+	.khfd-hero__lede {
+		font-size: 15px;
+	}
+
+	.khfd-cta {
+		width: 100%;
+		max-width: 340px;
+		justify-content: center;
+		box-sizing: border-box;
+	}
+
+	.khfd-wrap .khfd-section-title {
+		font-size: 21px;
+	}
+
+	.khfd-modules,
+	.khfd-links {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.khfd-traits {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.khfd-trait {
+		border-top: 1px solid var(--khfd-line-soft);
+		border-left: 0;
+	}
+
+	.khfd-trait:first-child {
+		border-top: 0;
+	}
+
+	.khfd-module {
+		padding: 18px;
+	}
+
+	.khfd-process {
+		padding: 20px 18px;
+	}
+
+	.khfd-brand__line {
+		max-width: none;
+	}
+}
+
+/* --------------------------------------------------------- preferences */
+
+@media (prefers-reduced-motion: reduce) {
+	.khfd-cta,
+	.khfd-wrap a.khfd-link {
+		transition: none;
+	}
+
+	.khfd-wrap .khfd-cta:hover,
+	.khfd-wrap .khfd-cta:focus {
+		transform: none;
+	}
+}
+
+/*
+ * Windows high contrast throws every colour away, including the ones that were
+ * carrying the edges of a card. These put the edges back as borders, which is
+ * the one thing forced-colors keeps.
+ */
+@media (forced-colors: active) {
+	.khfd-hero,
+	.khfd-module,
+	.khfd-brand,
+	.khfd-trait,
+	.khfd-step,
+	.khfd-link,
+	.khfd-cta {
+		border: 1px solid;
+	}
+
+	.khfd-module__tile,
+	.khfd-step__number {
+		border: 1px solid;
+	}
+}

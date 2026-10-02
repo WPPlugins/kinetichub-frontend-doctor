@@ -1,0 +1,6 @@
+/*!
+ * KineticHub Frontend Doctor 1.0.0 - launcher
+ * https://getkinetichub.com/
+ * Licensed GPLv2 or later.
+ */
+(()=>{var d="wp-admin-bar-khfd-scan",l="#khfd-scan",o=null,i=null;function n(){return window.KHFD_BOOT||{}}function s(){if(!o){let t=n().runtime;o=t?import(t):Promise.reject(new Error("khfd: no runtime url"))}return o}function c(){let t=document.getElementById(d);return t?t.querySelector("a"):null}function u(t){i||(t&&t.setAttribute("aria-expanded","true"),s().then(e=>{i=e.mount({boot:n(),trigger:t,onClose:()=>{i=null,t&&(t.setAttribute("aria-expanded","false"),t.focus())}})}).catch(e=>{if(t){t.setAttribute("aria-expanded","false"),t.setAttribute("data-khfd-error","1");let a=n().i18n&&n().i18n.failed;a&&t.setAttribute("title",a)}window.setTimeout(()=>{throw e})}))}function r(){let t=c();t&&(t.setAttribute("aria-haspopup","dialog"),t.setAttribute("aria-expanded","false"),t.addEventListener("click",e=>{e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button===1||(e.preventDefault(),u(t))})),window.location.hash===l&&(window.history&&window.history.replaceState&&window.history.replaceState(null,"",window.location.pathname+window.location.search),u(t))}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",r,{once:!0}):r();})();

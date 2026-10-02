@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-hidden="true" focusable="false">
+<!--
+	KineticHub Frontend Doctor - the product mark.
+
+	A simplification of the approved symbol, not a copy of it. The approved
+	source is a 1254px neon render: a browser frame, a pulse and a crosshair,
+	each carrying a glow three or four pixels wide. Reduced to the 16px this
+	file is asked for in the Tools menu, that glow is the whole image and the
+	three shapes inside it are gone. So the same composition is redrawn in flat
+	strokes - the frame with its three dots, the pulse crossing the body, the
+	crosshair over the lower-right corner - at a weight that still reads when
+	the whole drawing is sixteen pixels across.
+
+	Two colours, because a gradient at 16px is a smudge. The structure is blue;
+	the signal - the pulse and the crosshair, which are the two things the
+	product actually does - is cyan.
+
+	The browser's dark body is drawn first and is not masked, so the gap the
+	crosshair opens is the product's own navy rather than a hole showing
+	whatever is behind the mark. Only the strokes are masked, which is what
+	gives the crosshair its clearance from the frame and stops the pulse dead
+	where it meets it - both as the approved symbol has them.
+-->
+<defs>
+<mask id="khfd-mark-cut">
+<rect width="48" height="48" fill="#fff"/>
+<circle cx="32" cy="31.5" r="12.7" fill="#000"/>
+</mask>
+</defs>
+<rect x="3.5" y="5.5" width="28" height="26" rx="4.8" fill="#0b1c30"/>
+<g mask="url(#khfd-mark-cut)">
+<rect x="3.5" y="5.5" width="28" height="26" rx="4.8" fill="none" stroke="#3fa9f5" stroke-width="3"/>
+<path d="M3.5 14.8h28" stroke="#2f7fc8" stroke-width="2.2"/>
+<g fill="#5fe3fb">
+<circle cx="8.6" cy="10.1" r="1.5"/>
+<circle cx="13" cy="10.1" r="1.5"/>
+<circle cx="17.4" cy="10.1" r="1.5"/>
+</g>
+<path d="M1.2 23.5h6.4l2.9-6.8 3.6 13.8 3.1-9.4 2.3 2.4h2.4" fill="none" stroke="#7ceeff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<circle cx="32" cy="31.5" r="10" fill="none" stroke="#5fe3fb" stroke-width="3"/>
+<circle cx="32" cy="31.5" r="3.4" fill="#bff4ff"/>
+<g stroke="#5fe3fb" stroke-width="3" stroke-linecap="round">
+<path d="M32 17v2.7"/>
+<path d="M32 43.3V46"/>
+<path d="M17.5 31.5h2.7"/>
+<path d="M43.8 31.5h2.7"/>
+</g>
+</svg>
