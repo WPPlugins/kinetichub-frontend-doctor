@@ -86,10 +86,17 @@ export function createGeometry( instruments, axes ) {
 		const element = document.documentElement;
 		const width = element.clientWidth;
 		const height = element.clientHeight;
+		// The window as media queries see it. Usually innerWidth; but a phone
+		// browser widens its layout viewport (innerWidth) to a page's
+		// overflowing content, and then it is the initial containing block.
+		// Undefined when neither matches (a fractional zoom).
+		const media = ( feature, values ) => values.find( ( value ) => window.matchMedia && window.matchMedia( '(' + feature + ':' + value + 'px)' ).matches );
 
 		return {
 			width,
 			height,
+			mediaWidth: media( 'width', [ window.innerWidth, width ] ),
+			mediaHeight: media( 'height', [ window.innerHeight, height ] ),
 			innerWidth: window.innerWidth,
 			innerHeight: window.innerHeight,
 			scrollbarGutterX: Math.max( 0, window.innerWidth - width ),

@@ -1,10 +1,27 @@
 /**
- * Builds the two bundles.
+ * Builds the seven bundles.
  *
  *   assets/js/khfd-launcher.js   what an administrator's browser carries while
  *                                they are just looking at their site
  *   assets/js/khfd-runtime.js    the diagnostic engine, fetched by the
  *                                launcher's dynamic import on the first click
+ *   assets/js/khfd-inspector.js  Inspect element, fetched by the runtime's
+ *                                dynamic import the first time that mode is
+ *                                chosen; it imports nothing from the runtime
+ *                                and is handed the runtime's services instead
+ *   assets/js/khfd-attribution.js  Where the CSS comes from, fetched by the
+ *                                Inspector's dynamic import the first time
+ *                                somebody asks "Where is this CSS set?"
+ *   assets/js/khfd-interaction.js  How components interact, fetched by the
+ *                                Inspector (after the attribution bundle,
+ *                                whose engine it borrows) the first time
+ *                                somebody asks "How do components interact here?"
+ *   assets/js/khfd-compare.js    Compare, fetched by the runtime the first
+ *                                time somebody presses Compare (1.1.0 M4e),
+ *                                or when a tab kept a Before (M4f)
+ *   assets/js/khfd-verify.js     Verify a fix (1.1.0 M4f), fetched by Compare
+ *                                when that purpose is chosen; handed the
+ *                                comparison core rather than copying it
  *
  * They share no code, which is the property that makes the idle footprint
  * argument a fact rather than an intention. The launcher knows one URL and one
@@ -79,7 +96,7 @@ function version() {
 const production = process.argv.includes( '--production' );
 
 /**
- * The attribution banner both bundles carry.
+ * The attribution banner every bundle carries.
  *
  * legalComments is `none`, which strips every comment esbuild finds; this puts
  * one accurate notice back rather than none at all.
@@ -109,6 +126,43 @@ const targets = [
 		entry: 'assets/src/runtime/index.js',
 		out: 'assets/js/khfd-runtime.js',
 		format: 'esm',
+	},
+	{
+		name: 'inspector',
+		entry: 'assets/src/inspector/index.js',
+		out: 'assets/js/khfd-inspector.js',
+		format: 'esm',
+	},
+	{
+		name: 'attribution',
+		entry: 'assets/src/attribution/index.js',
+		out: 'assets/js/khfd-attribution.js',
+		format: 'esm',
+		// Its sentences carry typographic punctuation, kept as UTF-8 rather
+		// than escape sequences: a module fetched by import() is always
+		// decoded as UTF-8.
+		charset: 'utf8',
+	},
+	{
+		name: 'interaction',
+		entry: 'assets/src/interaction/index.js',
+		out: 'assets/js/khfd-interaction.js',
+		format: 'esm',
+		charset: 'utf8',
+	},
+	{
+		name: 'compare',
+		entry: 'assets/src/compare/index.js',
+		out: 'assets/js/khfd-compare.js',
+		format: 'esm',
+		charset: 'utf8',
+	},
+	{
+		name: 'verify',
+		entry: 'assets/src/compare/verify.js',
+		out: 'assets/js/khfd-verify.js',
+		format: 'esm',
+		charset: 'utf8',
 	},
 ];
 
@@ -174,6 +228,7 @@ async function build( target, isProduction, outfile ) {
 		legalComments: 'none',
 		banner: { js: banner( target.name ) },
 		loader: { '.css': 'text' },
+		charset: target.charset || 'ascii',
 		define: { __KHFD_DEV__: isProduction ? 'false' : 'true' },
 		logLevel: 'warning',
 	} );

@@ -54,7 +54,7 @@ require KHFD_PATH . 'includes/views/icons.php';
 			</div>
 
 			<p class="khfd-hero__lede">
-				<?php esc_html_e( 'Find what is breaking your WordPress frontend - and see the exact element involved.', 'kinetichub-frontend-doctor' ); ?>
+				<?php esc_html_e( 'A page that scrolls sideways on mobile, a sticky header that will not stick, a button nobody can click: find the exact element behind it, on the page itself.', 'kinetichub-frontend-doctor' ); ?>
 			</p>
 
 			<p class="khfd-hero__actions">
@@ -65,9 +65,19 @@ require KHFD_PATH . 'includes/views/icons.php';
 				</a>
 			</p>
 
-			<p class="khfd-hero__hint">
-				<?php esc_html_e( 'To check any other page, open it on the frontend and choose Scan This Page in the admin bar.', 'kinetichub-frontend-doctor' ); ?>
-			</p>
+			<?php
+			/*
+			 * The first run, in three steps. The plugin stores nothing, so it
+			 * cannot know whether this is anybody's first visit: the steps are
+			 * simply always here, under the one button that starts a scan.
+			 */
+			?>
+			<p class="khfd-hero__hint" id="khfd-start-title"><?php esc_html_e( 'To check any other page:', 'kinetichub-frontend-doctor' ); ?></p>
+			<ol class="khfd-start" aria-labelledby="khfd-start-title">
+				<li><?php esc_html_e( 'Open the page on your site while signed in.', 'kinetichub-frontend-doctor' ); ?></li>
+				<li><?php esc_html_e( 'Choose Scan This Page in the admin bar. On a phone it is the Frontend Doctor icon.', 'kinetichub-frontend-doctor' ); ?></li>
+				<li><?php esc_html_e( 'Use Show Elements to see a problem on the page, and Copy Report to share the whole scan.', 'kinetichub-frontend-doctor' ); ?></li>
+			</ol>
 
 		</div>
 
@@ -180,7 +190,7 @@ require KHFD_PATH . 'includes/views/icons.php';
 	<div class="khfd-section-head">
 		<p class="khfd-eyebrow"><?php esc_html_e( 'Checks', 'kinetichub-frontend-doctor' ); ?></p>
 		<h2 class="khfd-section-title"><?php esc_html_e( 'Frontend Checks', 'kinetichub-frontend-doctor' ); ?></h2>
-		<p class="khfd-section-lede"><?php esc_html_e( 'Five targeted diagnostics. Each one names the element involved and says what is acting on it.', 'kinetichub-frontend-doctor' ); ?></p>
+		<p class="khfd-section-lede"><?php esc_html_e( 'Start from what you see. Each check names the element involved and says what is acting on it.', 'kinetichub-frontend-doctor' ); ?></p>
 	</div>
 
 	<?php
@@ -202,7 +212,8 @@ require KHFD_PATH . 'includes/views/icons.php';
 				<span class="khfd-module__tile">
 					<svg class="khfd-module__glyph" aria-hidden="true" focusable="false"><use href="#khfd-i-<?php echo esc_attr( $khfd_module['motif'] ); ?>" /></svg>
 				</span>
-				<span class="khfd-module__name"><?php echo esc_html( $khfd_module['name'] ); ?></span>
+				<span class="khfd-module__doctor"><?php echo esc_html( $khfd_module['name'] ); ?></span>
+				<span class="khfd-module__name"><?php echo esc_html( $khfd_module['symptom'] ); ?></span>
 				<span class="khfd-module__what"><?php echo esc_html( $khfd_module['what'] ); ?></span>
 				<?php if ( ! $khfd_module['available'] ) : ?>
 					<span class="khfd-module__status"><?php echo esc_html( $khfd_module['status'] ); ?></span>

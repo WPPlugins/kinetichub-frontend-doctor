@@ -1,0 +1,110 @@
+/*
+ * Compare: Screen widths and Verify a fix.
+ *
+ * Loaded with its bundle into the panel's shadow root, after the panel's own
+ * stylesheet, so it uses the same tokens and classes and adds only the
+ * section around them. A row is a finding card (its edge is the finding's
+ * severity); its status is the first line, in words, and nothing here is
+ * drawn in the "clean" colour - no status means fixed.
+ */
+
+.khfd-cmp {
+	padding: var(--khfd-space-5) var(--khfd-space-6);
+}
+
+.khfd-cmp__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--khfd-space-3);
+}
+
+.khfd-cmp h3 {
+	margin: 0;
+	font-size: var(--khfd-size-title);
+	outline: none;
+}
+
+.khfd-cmp p {
+	margin: var(--khfd-space-3) 0 0;
+	color: var(--khfd-text-muted);
+	font-size: var(--khfd-size-meta);
+	overflow-wrap: anywhere;
+}
+
+.khfd-cmp .khfd-cmp__guide,
+.khfd-cmp .khfd-cmp__notice {
+	padding: var(--khfd-space-3) var(--khfd-space-4);
+	border-left: 3px solid var(--khfd-accent-line);
+	background: var(--khfd-surface-soft);
+	color: var(--khfd-text);
+}
+
+.khfd-cmp .khfd-cmp__notice {
+	border-left-color: var(--khfd-warning);
+}
+
+.khfd-cmp ul,
+.khfd-cmp ol {
+	margin: var(--khfd-space-4) 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* A long comparison: rows out of view are not laid out until scrolled to. */
+.khfd-cmp__rows > li {
+	content-visibility: auto;
+	contain-intrinsic-size: auto 160px;
+}
+
+.khfd-cmp .khfd-actions,
+.khfd-cmp dl {
+	margin-top: var(--khfd-space-4);
+}
+
+.khfd-cmp__notes li {
+	margin-top: var(--khfd-space-2);
+	padding: 2px var(--khfd-space-3);
+	border: 1px solid var(--khfd-warning);
+	border-radius: var(--khfd-radius-sm);
+	font-size: var(--khfd-size-micro);
+}
+
+.khfd-cmp .khfd-cmp__status {
+	margin: 0;
+	color: var(--khfd-text);
+	font-weight: 600;
+}
+
+.khfd-cmp .khfd-cmp__counts,
+.khfd-cmp .khfd-cmp__why {
+	color: var(--khfd-text);
+}
+
+/* A positional match is the weaker one: its line says so in the warning colour. */
+.khfd-cmp [data-match="position"] .khfd-details p:first-child,
+.khfd-cmp [data-match="key"] .khfd-details p:first-child {
+	color: var(--khfd-warning);
+}
+
+.khfd-cmp .khfd-details p {
+	margin-top: var(--khfd-space-2);
+}
+
+/* The purpose: the panel's segmented control, without the mode icons. */
+.khfd-cmp .khfd-cmp__purpose {
+	margin: var(--khfd-space-4) 0 0;
+}
+
+.khfd-cmp__purpose .khfd-mode::before {
+	content: none;
+}
+
+.khfd-cmp [role="checkbox"]::before {
+	content: "\2610\00a0";
+}
+
+.khfd-cmp [role="checkbox"][aria-checked="true"]::before {
+	content: "\2611\00a0";
+}

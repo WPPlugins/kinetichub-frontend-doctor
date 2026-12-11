@@ -28,16 +28,42 @@
 const BADGE_GAP = 8;
 
 /**
- * Below this, a box has no room inside it for a label.
+ * Below this, a box has no corner to spare for a label.
  *
- * A chat launcher is 44px square and a back-to-top button is smaller, so a
- * floating collision is routinely two labelled boxes and a hatched region
- * inside two thousand square pixels. Under these measurements the labels go
- * outside the box instead of on top of it and of each other. Presentation
- * only: what is measured, and what the label says, are the same either way.
+ * A label inside a button, a link or a 44px chat launcher sits on the very
+ * text it is pointing at, and a floating collision is routinely two labelled
+ * boxes and a hatched region inside two thousand square pixels. Under these
+ * measurements the label goes outside its box - above it, below it or beside
+ * it, wherever the screen has room - and only a box too big to need that, or
+ * one with no room around it, keeps its label inside. Presentation only: what
+ * is measured, and what the label says, are the same either way.
  */
-const TIGHT_WIDTH = 150;
-const TIGHT_HEIGHT = 40;
+const ROOMY_WIDTH = 240;
+const ROOMY_HEIGHT = 96;
+
+/** The height of one line of label, with its ring. */
+const LINE = 18;
+
+/**
+ * Where the WordPress admin bar ends on the screen, or 0 when it is not there.
+ *
+ * Measurement labels are not placed over it. On a phone the page's html starts
+ * right below the bar, so "just above the element" is the toolbar, and a
+ * number printed across its icons reads as part of the toolbar.
+ *
+ * @return {number} The bar's bottom edge in viewport pixels.
+ */
+function chromeBottom() {
+	const bar = document.getElementById( 'wpadminbar' );
+
+	if ( ! bar ) {
+		return 0;
+	}
+
+	const rect = bar.getBoundingClientRect();
+
+	return rect.height > 0 && rect.bottom > 0 ? rect.bottom : 0;
+}
 
 /** How much room a label needs beside a box before it is put there. */
 const LABEL_ROOM = 120;
@@ -71,7 +97,7 @@ export function createOverlay( host, lifecycle ) {
 	function viewportBox() {
 		const root = document.documentElement;
 
-		return { width: root.clientWidth, height: root.clientHeight, scrollX: window.scrollX };
+		return { width: root.clientWidth, height: root.clientHeight, scrollX: window.scrollX, bar: chromeBottom() };
 	}
 
 	/**
@@ -213,6 +239,8 @@ export function createOverlay( host, lifecycle ) {
 			tag.textContent = label;
 			box.appendChild( tag );
 
+			const lines = label.split( '\n' ).length * LINE;
+
 			return add( box, () => live( element ), ( target, rect, viewport ) => {
 				place( target, rect );
 
@@ -220,18 +248,32 @@ export function createOverlay( host, lifecycle ) {
 					return;
 				}
 
-				// Too small to hold its own label, and somewhere to put it
-				// instead. A heading the width of the page is shorter than a
-				// chat launcher and has no room on either side of it, so it
-				// keeps its label inside: outside is only better when outside
-				// is on the screen. Both are read from the live rectangle, so a
-				// widget that grows as the page scrolls takes its label back.
-				const startRoom = rect.left >= LABEL_ROOM;
-				const endRoom = viewport.width - rect.right >= LABEL_ROOM;
-				const tight = rect.width < TIGHT_WIDTH || rect.height < TIGHT_HEIGHT;
+				// Where the label goes, read from the live rectangle so a widget
+				// that grows as the page scrolls takes its label back. A box
+				// with a corner to spare keeps it inside. Otherwise outside:
+				// the element's own label above it, the label of whatever acts
+				// on it below - so the two never stack on one control - then
+				// beside it, then the other way; inside only when the screen
+				// has no room around it at all (a heading the width of the
+				// page, right under the admin bar).
+				const up = rect.top - viewport.bar >= lines;
+				const down = viewport.height - rect.bottom >= lines;
+				const start = rect.left >= LABEL_ROOM;
+				const end = viewport.width - rect.right >= LABEL_ROOM;
+				const beside = ( start || end ) && 'side';
+				const roomy = rect.width >= ROOMY_WIDTH && rect.height >= ROOMY_HEIGHT;
+				const at = roomy ? '' : 'primary' === ( kind || 'primary' ) ? ( up && 'above' ) || ( down && 'below' ) || beside : ( down && 'below' ) || beside || ( up && 'above' );
 
-				target.classList.toggle( 'khfd-highlight--tight', tight && ( startRoom || endRoom ) );
-				target.classList.toggle( 'khfd-highlight--flip', ! startRoom && endRoom );
+				if ( at ) {
+					target.setAttribute( 'data-label', at );
+				} else {
+					target.removeAttribute( 'data-label' );
+				}
+
+				target.classList.toggle( 'khfd-highlight--flip', ! start && end );
+				// Above or below, a box in the right half of the screen hangs
+				// its label from its right edge, so a long one stays on screen.
+				target.classList.toggle( 'khfd-highlight--end', rect.left + rect.width / 2 > viewport.width / 2 );
 			} );
 		},
 
@@ -270,19 +312,31 @@ export function createOverlay( host, lifecycle ) {
 
 					const width = marker.offsetWidth;
 					const height = marker.offsetHeight;
+					const ceiling = chromeBottom() + BADGE_GAP;
 
-					// Just outside the element's top edge where there is room,
-					// just outside its bottom edge where there is not, and only
-					// inside it when neither fits. The top-left corner inside
-					// the box already belongs to the element's own label, and a
+					// Just outside the element's top edge where there is room
+					// below the admin bar, just outside its bottom edge where
+					// there is not, and only inside it when neither fits - then
+					// in the top-right corner, because the top-left corner
+					// already belongs to the element's own label, and a
 					// measurement printed across a label is neither.
 					const above = rect.top - height - BADGE_GAP;
 					const below = rect.bottom + BADGE_GAP;
-					const top = above >= BADGE_GAP ? above : below + height <= box.height - BADGE_GAP ? below : rect.top + BADGE_GAP;
+					let top = above;
+					let left = rect.left;
+
+					if ( above < ceiling ) {
+						if ( below + height <= box.height - BADGE_GAP ) {
+							top = below;
+						} else {
+							top = Math.max( rect.top + BADGE_GAP, ceiling );
+							left = Math.min( rect.right, box.width ) - width - BADGE_GAP;
+						}
+					}
 
 					return {
-						left: Math.min( Math.max( rect.left, BADGE_GAP ), Math.max( BADGE_GAP, box.width - width - BADGE_GAP ) ),
-						top: Math.min( Math.max( top, BADGE_GAP ), Math.max( BADGE_GAP, box.height - height - BADGE_GAP ) ),
+						left: Math.min( Math.max( left, BADGE_GAP ), Math.max( BADGE_GAP, box.width - width - BADGE_GAP ) ),
+						top: Math.min( Math.max( top, ceiling ), Math.max( ceiling, box.height - height - BADGE_GAP ) ),
 					};
 				},
 				( target, position ) => {

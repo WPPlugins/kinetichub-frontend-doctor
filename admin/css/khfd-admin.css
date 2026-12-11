@@ -227,6 +227,41 @@ body.khfd-screen #wpbody-content {
 	line-height: 1.5;
 }
 
+/* The first-run steps: numbered, quiet, one line each where they fit. */
+.khfd-wrap .khfd-start {
+	max-width: 36em;
+	margin: 6px 0 0;
+	padding: 0;
+	color: #93b3d3;
+	font-size: 13px;
+	line-height: 1.5;
+	list-style: none;
+	counter-reset: khfd-start;
+}
+
+.khfd-wrap .khfd-start li {
+	position: relative;
+	margin: 0 0 4px;
+	padding-inline-start: 26px;
+	counter-increment: khfd-start;
+}
+
+.khfd-wrap .khfd-start li::before {
+	content: counter(khfd-start);
+	position: absolute;
+	inset-inline-start: 0;
+	top: 2px;
+	width: 18px;
+	height: 18px;
+	border: 1px solid #2f5f8f;
+	border-radius: 50%;
+	color: var(--khfd-cyan);
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 16px;
+	text-align: center;
+}
+
 /* ---------------------------------------------------------- the drawing */
 
 .khfd-hero__figure {
@@ -474,6 +509,7 @@ body.khfd-screen #wpbody-content {
 	display: grid;
 	grid-template-columns: auto minmax(0, 1fr);
 	grid-template-areas:
+		"tile doctor"
 		"tile name"
 		"tile what"
 		"tile status";
@@ -503,6 +539,21 @@ body.khfd-screen #wpbody-content {
 	width: 27px;
 	height: 27px;
 	color: #d9f4ff;
+}
+
+/*
+ * The symptom is the card's headline; the Doctor's name is the small label
+ * above it, in the eyebrow style the screen's section labels use.
+ */
+.khfd-module__doctor {
+	grid-area: doctor;
+	margin-bottom: 4px;
+	color: var(--khfd-cyan);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	line-height: 1.3;
+	text-transform: uppercase;
 }
 
 .khfd-module__name {

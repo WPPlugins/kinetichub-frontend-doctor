@@ -17,11 +17,24 @@ import { assert } from '../core/assert.js';
 export const STRINGS = {
 	// --------------------------------------------------------------- panel
 	'panel.title': 'KineticHub Frontend Doctor',
+	'panel.titleShort': 'Frontend Doctor',
+	'panel.minimise': 'Minimise panel',
+	'panel.minimised': 'Panel minimised. Nothing in it was lost.',
+	'panel.restored': 'Panel restored.',
 	'panel.close': 'Close Frontend Doctor',
 	'panel.rescan': 'Rescan',
 	'panel.checks': 'Checks',
 	'panel.findings': 'Findings',
 	'panel.adminNote': 'You are viewing this page as a logged-in administrator. The rendering can differ from what a visitor sees.',
+	'panel.copyReport': 'Copy Report',
+	'panel.reportHint': 'The whole scan as Markdown, for a ticket or an AI assistant. Nothing is sent anywhere.',
+	'mode.label': 'Mode',
+	'mode.scan': 'Scan page',
+	'mode.inspect': 'Inspect element',
+	'mode.failed': 'Inspect element could not load. Scan page still works.',
+	'mode.move': 'Move panel',
+	'compare.open': 'Compare',
+	'compare.failed': 'Compare could not load. Scan page still works.',
 
 	// ------------------------------------------------------ status (announced)
 	'status.waiting': 'Preparing the scan…',
@@ -38,6 +51,11 @@ export const STRINGS = {
 	'doctor.click': 'Click Doctor',
 	'doctor.floating': 'Floating UI Inspector',
 	'doctor.anchor': 'Anchor Doctor',
+	'symptom.viewport': 'Sideways or locked scrolling',
+	'symptom.sticky': 'Sticky elements not sticking',
+	'symptom.click': 'Unclickable buttons and links',
+	'symptom.floating': 'Overlapping floating widgets',
+	'symptom.anchor': 'Jump links that miss',
 
 	'state.waiting': 'Waiting',
 	'state.checking': 'Checking',
@@ -49,12 +67,15 @@ export const STRINGS = {
 
 	// -------------------------------------------------------------- results
 	'empty.noIssuesTitle': 'No issues detected in this scan.',
-	'empty.noIssuesText': 'Frontend Doctor did not find a reportable issue for the current page and viewport.',
+	'empty.noIssuesText': 'Frontend Doctor found nothing to report on this page at the current width.',
 	'empty.ranChecks': 'Checks that ran: %s.',
 	'empty.notRun': 'Not available in this version: %s.',
 	'empty.incomplete': 'Some checks could not run on this page, so this scan cannot say whether the page has issues.',
 	'empty.failed': 'The scan could not run on this page. Nothing was checked.',
 	'empty.noChecks': 'No checks are available.',
+	'empty.nextTitle': 'A scan measures the page as it is right now:',
+	'empty.nextWidth': 'Other screen widths can break differently. Resize the window, or open this page on a phone, and scan again.',
+	'empty.nextState': 'Menus, pop-ups and cart drawers are only checked while open. Open one, then Rescan.',
 
 	'stale.viewport': 'Viewport changed — Rescan recommended.',
 	'stale.viewportDetail': 'These results were measured at %1$s wide. The viewport is now %2$s wide.',
@@ -75,6 +96,7 @@ export const STRINGS = {
 	'card.details': 'Technical details',
 
 	'show.shown': 'Showing %1$s. It extends %2$s past the %3$s edge of the viewport.',
+	'show.lockShown': 'Showing %1$s, where scrolling is turned off. %2$s of the page is below the screen.',
 	'show.hidden': 'Highlight removed.',
 	'show.staleTarget': 'Element changed since this scan. Rescan recommended.',
 	'show.notRendered': 'This element is no longer displayed. Rescan recommended.',
@@ -88,7 +110,7 @@ export const STRINGS = {
 	'viz.edge': 'Viewport edge',
 
 	// ---------------------------------------------------------------- rules
-	'viewport.scroll.title': 'Horizontal overflow detected',
+	'viewport.scroll.title': 'Page scrolls sideways',
 	'viewport.scroll.explanation': 'Something on this page is wider than the screen, so the page can be scrolled sideways by %s.',
 	'viewport.clipped.title': 'Content cut off at the edge of the screen',
 	'viewport.clipped.explanation': 'Part of this page extends past the edge of the screen and is cut off, so visitors cannot see or reach it.',
@@ -96,30 +118,32 @@ export const STRINGS = {
 	'viewport.attribution.element': 'Frontend Doctor found a likely element involved.',
 	'viewport.attribution.partial': 'Frontend Doctor found a likely element involved, but something else may also be adding width.',
 	'viewport.attribution.none': 'Frontend Doctor could not identify the element involved.',
+	'viewport.lock.title': 'Page cannot be scrolled',
+	'viewport.lock.explanation': 'Scrolling is turned off on this page, so %s of it below the screen cannot be reached. No open dialog or menu was found that would explain it.',
 
-	'sticky.noInset.title': 'Sticky element has no sticky offset',
+	'sticky.noInset.title': 'Sticky element will not stick: no offset is set',
 	'sticky.noInset.explanation':
 		'This element is set to stick, but no offset tells the browser where to hold it. Without a top, bottom, left or right offset there is no point at which it can stop.',
-	'sticky.constraint.title': 'Sticky element is held by another scrolling area',
+	'sticky.constraint.title': 'Sticky element will not stick: another scrolling area holds it',
 	'sticky.constraint.explanation':
 		'This element is set to stick, but it follows %s rather than the page. That area does not scroll at the moment, so the element cannot move while the page does.',
 	'sticky.noTravel.title': 'Sticky element has no room to move',
 	'sticky.noTravel.explanation': 'This element is set to stick, but the area that holds it only leaves it %s to move, which is too little to notice.',
 	'sticky.noTravel.explanationZero': 'This element is set to stick, but the area that holds it leaves no room for it to move at all.',
 
-	'click.title.button': 'Button is blocked by another element',
-	'click.title.link': 'Link is blocked by another element',
-	'click.title.field': 'Form field is blocked by another element',
-	'click.title.control': 'Control is blocked by another element',
+	'click.title.button': 'Button cannot be clicked: another element covers it',
+	'click.title.link': 'Link cannot be clicked: another element covers it',
+	'click.title.field': 'Form field cannot be clicked: another element covers it',
+	'click.title.control': 'Control cannot be clicked: another element covers it',
 	'click.blocked.explanation': 'Another element sits on top of this control, so clicks on it land on %s instead.',
 	'click.blocked.explanationInvisible': 'An invisible element sits on top of this control, so clicks on it land on %s instead, even though the control looks clickable.',
 	'click.blocked.explanationMany': 'Other elements sit on top of this control, so clicks on it land on them instead, mostly on %s.',
 	'click.blocked.others': 'Other controls blocked the same way: %s.',
-	'click.noPointer.title': 'Control does not receive clicks',
+	'click.noPointer.title': 'Clicks pass through this control',
 	'click.noPointer.explanation': 'The browser does not send clicks to this control, so they pass through to %s. This may be intentional.',
 	'click.noPointer.others': 'Other controls affected the same way: %s.',
 
-	'floating.title': 'Floating elements overlap',
+	'floating.title': 'Floating element covered by another one',
 	'floating.explanation': 'Two floating elements overlap here. %1$s sits on top of %2$s and takes about %3$s of it, so clicks on that part land on %1$s.',
 	'floating.explanationAll': 'Two floating elements overlap here. %1$s sits on top of %2$s and covers all of it, so no click reaches it.',
 	'floating.explanationInvisible': 'Two floating elements overlap here. An invisible one, %1$s, sits on top of %2$s and takes about %3$s of it, so clicks there land on it even though %2$s looks clickable.',
@@ -133,21 +157,21 @@ export const STRINGS = {
 	'anchor.unresolved.evidence': 'Other links in the same list do go to %s places on this page.',
 	'anchor.unresolved.links': '%s links on the page point here.',
 
-	'recommend.minWidth': 'Review the minimum width applied to this element at the current breakpoint.',
-	'recommend.width': 'Review the width applied to this element at the current breakpoint. It is wider than the space its container provides.',
-	'recommend.viewportWidth': 'Check whether this element is sized to the full window width (100vw). That width includes the scrollbar, so it is wider than the page.',
-	'recommend.flexShrink': 'Review why this item is not allowed to shrink inside its row at the current breakpoint.',
-	'recommend.transform': 'Check whether this translated element is intended to extend beyond the viewport.',
-	'recommend.position': 'Review the horizontal position of this element at the current breakpoint.',
-	'recommend.margin': 'Review the negative horizontal margin on this element.',
-	'recommend.nowrap': 'Check whether this text is allowed to wrap at the current breakpoint.',
-	'recommend.text': 'Check whether this element contains a long word, link or piece of code that cannot wrap.',
-	'recommend.table': 'Review how this table behaves on narrow screens.',
-	'recommend.media': 'Review the width of this media element at the current breakpoint.',
+	'recommend.minWidth': 'This element has a minimum width wider than the space available at this screen width. Find the rule that sets it (browser developer tools, Styles panel) and check whether it needs to apply on small screens.',
+	'recommend.width': 'This element is wider than the container it sits in. Find the rule that sets its width and check whether it should be limited to its container on small screens.',
+	'recommend.viewportWidth': 'This element is as wide as the browser window (100vw), which includes the scrollbar, so it is wider than the page. Check whether it needs the window width or only the width of its container.',
+	'recommend.flexShrink': 'This item is not allowed to shrink inside its row (flex-shrink: 0). Check whether it must keep this width at this screen size, or whether the row should be allowed to wrap.',
+	'recommend.transform': 'This element is moved past the edge by a transform. If it is a menu or panel that slides in, check that its closed state does not widen the page.',
+	'recommend.position': 'This element is positioned past the edge. Check its left or right offset at this screen width.',
+	'recommend.margin': 'A negative side margin pulls this element past the edge. Check whether the margin matches the padding of the container it is meant to break out of.',
+	'recommend.nowrap': 'This text is not allowed to wrap. Check whether it must stay on one line at this screen width.',
+	'recommend.text': 'A long word, address or piece of code in this element cannot break, so it pushes past the edge. Check whether long words may break, or whether the text can be shorter.',
+	'recommend.table': 'This table is wider than the screen. Check whether it can scroll inside its own wrapper instead of widening the page, or show fewer columns on small screens.',
+	'recommend.media': 'This image, video or embed is wider than the screen. Check that it is allowed to shrink to the width available.',
 	'recommend.inspect': 'Inspect what this element contains: something inside it does not shrink to the available width.',
 	'recommend.unattributed': 'Look for ::before or ::after pseudo-elements, or text that cannot wrap, near the edge of the page.',
 	'recommend.stickyInset': 'Add the offset that matches the direction this element is meant to stick in.',
-	'recommend.stickyScrollContext': 'Review whether this container is meant to be the area this element sticks within.',
+	'recommend.stickyScrollContext': 'The container named here hides or scrolls its overflow, which makes it the area this element sticks within, and it cannot scroll. Check why it sets overflow, and whether it is meant to.',
 	'recommend.stickyRoom': 'Check whether the area that holds this element needs more room for it to move through.',
 	'recommend.stickySize': 'Check whether this element needs to be this large relative to the area it sticks within.',
 	'recommend.clickOverlay': 'Review whether this element is meant to cover the control at the current viewport.',
@@ -158,6 +182,8 @@ export const STRINGS = {
 	'recommend.floatingFrame': 'Check how much of the screen this embedded frame takes up at this viewport, including parts of it that look empty.',
 	'recommend.anchorSpacing': 'Review the anchor spacing or the header’s relationship to this section at this viewport.',
 	'recommend.anchorNative': 'Check whether this link is meant to use native in-page navigation or is handled by JavaScript.',
+	'recommend.stickyAncestor': 'The box holding this element is barely bigger than the element, so it has no room to move. Applying sticky positioning to an ancestor with room to move may resolve this: one was measured, see Something to try.',
+	'recommend.scrollLock': 'Check what turns scrolling off while no popup or menu is open. It is usually a class or inline style that popup, menu or lightbox code added when it opened and did not remove when it closed.',
 
 	// ---------------------------------------------------- technical details
 	'tech.page': 'Page',
@@ -191,7 +217,37 @@ export const STRINGS = {
 	'tech.why': 'Why this matters',
 	'tech.why.scroll': 'A page that scrolls sideways moves content out of place on phones and makes the layout feel broken.',
 	'tech.why.clipped': 'Content past the edge of the screen cannot be seen or reached. The overflow is hidden, not fixed: the element is still wider than the page.',
+	'tech.why.lock': 'A page that cannot scroll hides everything below the screen. Popups and menus lock the page while they are open and must release it when they close; with no dialog open, nothing should be holding it.',
 	'tech.next': 'Recommended next step',
+	'tech.try': 'Something to try',
+	'try.untested': 'Derived from the measurements above; Frontend Doctor has not tested it.',
+	'try.caveat': 'Not a verified fix: Frontend Doctor changed nothing. Try it in your browser’s developer tools or on a staging copy first.',
+	'try.scope': 'This selector matched only this element on this page. Check that it does not match other elements elsewhere on the site.',
+	'try.noSelector': 'Apply it to the element named above with your theme’s own class for it: its generated selector depends on the page structure.',
+	'try.minWidth': 'If it may be narrower on small screens, keep the minimum (%s) but cap it at the space available:',
+	'try.width': 'If it should never be wider than its container, cap it:',
+	'try.viewportWidth': '100vw includes the scrollbar, %s here. If it is meant to fill its container, 100% does that without the scrollbar. A full-width section may need the theme’s full-width alignment instead:',
+	'try.flexShrink': 'If it may shrink at this screen width, allow it to:',
+	'try.media': 'Let it shrink to the width available and keep its proportions:',
+	'try.frame': 'Let it shrink to the width available:',
+	'try.nowrap': 'If this text may wrap at this screen width:',
+	'try.pre': 'Preformatted text keeps its own line breaks. Let the block scroll inside itself instead of widening the page:',
+	'try.text': 'Let long words, addresses and code break when they do not fit:',
+	'try.transform': 'If it is meant to stay off-screen until it is opened, clip %s sideways. clip, unlike hidden, does not make a scrolling area, so sticky elements inside keep working:',
+	'try.stickyInset': 'If it is meant to stick to the top of the screen:',
+	'try.stickyClip': '%s hides overflow, and that makes it a scrolling area. If it only needs to hide overflow, clip does that without making a scrolling area, so the element can stick to the page. Check that it does not need to scroll at other screen widths:',
+	'try.stickyAncestor': 'Measured: %1$s, which holds this element, would have up to %2$s to move through inside %3$s if it were sticky with the same offset. Moving the sticky positioning to it may resolve this; the inner element’s own position: sticky can then be removed:',
+	'try.stickyAdminBar': '%s is also the height of the WordPress admin bar showing now. If the offset is only there to clear the admin bar, visitors, who do not see the bar, would get a gap of that size above the element. Check the page logged out before keeping the value. WordPress sets --wp-admin--admin-bar--height only while the bar shows, so top: var(--wp-admin--admin-bar--height, 0px) follows the bar instead.',
+	'try.anchorMargin': '%2$s ends %1$s from the top of the screen at this width. A scroll margin on the target lands it below:',
+	'try.anchorAdminBar': 'Measured while logged in, with the admin bar showing. Check the value with the admin bar hidden as well.',
+	'try.clickPointer': 'It inherits pointer-events: none from %s. If the container is meant to let clicks through but this control is not, turn pointer input back on for the control:',
+	'try.clickTransparent': 'The covering element is see-through. If it has nothing clickable of its own, let clicks pass through it. Links inside it would then need pointer-events: auto:',
+	'try.invisible': 'While it is invisible it should not take clicks: in the state that sets its opacity to 0, also set visibility: hidden or pointer-events: none.',
+	'try.lockClass': 'In your browser’s developer tools, remove the class %1$s from %2$s. If the page scrolls again, that class holds the lock: find the script that adds it and check that it removes it on close.',
+	'try.lockInline': 'The lock is in the style attribute of %s, which is normally written by a script (popup, menu or lightbox code). Find the script and check that it clears the style on close.',
+	'try.lockDialog': 'A dialog on this page, %s, is closed. If it locked the page when it opened, it may not have released it when it closed.',
+	'try.lockStylesheet': 'The lock comes from a stylesheet rule on %s. In developer tools (Styles panel), find the rule and check which page state it belongs to.',
+	'try.lockModal': 'If a popup or menu is meant to be open, mark it as a dialog (role="dialog" with aria-modal="true"). Assistive technology, and Frontend Doctor, then treat the lock as intended.',
 	'tech.measured': 'Measured at %1$s × %2$s, device pixel ratio %3$s.',
 	'tech.unattributed': 'The page is wider than the viewport, but no element’s box reaches that far. The extra width may come from a ::before or ::after pseudo-element, or from text.',
 	'tech.partial': 'The elements found extend %1$s past the edge, but the page is %2$s wider than the viewport. Something else may also be adding width.',
@@ -218,6 +274,17 @@ export const STRINGS = {
 		'A sticky element is held relative to the nearest ancestor that scrolls, not to the page. When that ancestor has no scroll range, there is nothing for the element to move within, and it travels with the page instead of holding its place.',
 	'tech.why.stickyNoTravel': 'A sticky element is held inside the box it belongs to and stops at its edge. When that box is barely larger than the element, there is almost nothing to move through.',
 	'tech.currentViewport': 'Measured at the current viewport and layout. A different screen width may place this element differently.',
+	'tech.lockOn': 'Scrolling turned off on',
+	'tech.lock': 'Where scrolling is turned off',
+	'tech.lockInline': '%1$s is set in the style attribute of %2$s, usually by a script.',
+	'tech.lockClasses': 'Classes that look like an open popup or menu: %s',
+	'tech.lockClosed': 'Closed dialog on this page: %s',
+	'tech.lockHidden': 'Below the screen',
+	'tech.lockExtent': 'Page length',
+	'tech.lockVisible': 'Screen height',
+	'tech.lockModal': 'Open dialog',
+	'tech.lockNoModal': 'None found',
+	'tech.lockCurrent': 'Measured at the current viewport and page state. Opening or closing a popup or menu changes this.',
 
 	'tech.control': 'Intended control',
 	'tech.blocker': 'Receives the click',
@@ -322,6 +389,8 @@ export const STRINGS = {
 	'sticky.viz.holder': 'Held inside',
 	'sticky.viz.travel': '%s travel',
 	'sticky.viz.noTravel': 'no travel',
+	'lock.viz.element': 'Scrolling turned off',
+	'lock.viz.hidden': '%s below the screen',
 
 	'show.stickyShown': 'Showing %1$s. %2$s',
 	'show.stickyTravel': 'It has %s of room to move.',
@@ -348,6 +417,25 @@ export const STRINGS = {
 	'copy.rule': 'Rule',
 	'copy.url': 'URL',
 	'copy.doctor': 'Check',
+	'report.done': 'Report copied to the clipboard. Read it before you share it.',
+	'report.manual': 'Copying is not available here. The report is shown below: select it and copy.',
+	'report.field': 'Full report',
+	'report.title': 'Frontend Doctor report',
+	'report.page': 'Page',
+	'report.result': 'Result',
+	'report.read': 'How to read this report',
+	'report.readSeverity': 'Severity is how much the problem affects visitors: Critical, Warning or Notice.',
+	'report.readConfidence': 'Page condition is how strong the evidence is. Confirmed: measured directly in the browser. Likely: measured, with one step inferred. Context: measured, but it may be intentional or handled by a script, so review it before treating it as a fault.',
+	'report.readContributor': 'The element named as the cause has its own rating: a problem can be Confirmed while the element behind it is only Likely.',
+	'report.readMeasure': 'Sizes are CSS pixels at the viewport above. Elements are named by a CSS selector generated during the scan: the element’s id, otherwise its tag with up to three of its classes, otherwise its position in the page structure (tag:nth-of-type). An id or class selector is used only when it matched that one element on this page.',
+	'report.readScope': 'Frontend Doctor only measured the page and changed nothing. Recommended next steps are things to check. Something to try is derived from the measurements, but it has not been applied or tested.',
+	'report.checks': 'Checks',
+	'report.check': 'Check',
+	'report.looksFor': 'Looks for',
+	'report.findings': 'Findings (%s)',
+	'report.noFindings': 'No findings.',
+	'report.privacy': 'Privacy: credentials, sensitive query values and token-like address fragments were removed. The report holds measurements, CSS values and selectors, not page text, form input or cookies.',
+	'report.share': 'Read the report before sharing it outside your team: the page address, selectors and class names describe how your site is built.',
 };
 
 /**
@@ -388,17 +476,28 @@ function formatNumber( value ) {
  * @return {Object} t(), px() and number().
  */
 export function createStrings( overrides ) {
-	const table = { ...STRINGS };
+	const table = {};
 
-	if ( overrides && 'object' === typeof overrides ) {
-		for ( const key of Object.keys( STRINGS ) ) {
-			if ( 'string' === typeof overrides[ key ] && overrides[ key ] ) {
-				table[ key ] = overrides[ key ];
-			}
+	/**
+	 * Adds English sentences, each replaced by its translation when the boot
+	 * payload carries one. A lazily loaded module brings its own English this
+	 * way, so the runtime does not carry it for everybody.
+	 *
+	 * @param {Object} english Sentences by key.
+	 */
+	function extend( english ) {
+		for ( const key of Object.keys( english ) ) {
+			const translated = overrides && overrides[ key ];
+
+			table[ key ] = 'string' === typeof translated && translated ? translated : english[ key ];
 		}
 	}
 
+	extend( STRINGS );
+
 	return {
+		extend,
+
 		/**
 		 * A sentence, filled.
 		 *
@@ -416,6 +515,16 @@ export function createStrings( overrides ) {
 			}
 
 			return args.length ? format( template, args ) : template;
+		},
+
+		/**
+		 * Whether a key exists, for optional strings.
+		 *
+		 * @param {string} key String key.
+		 * @return {boolean} Whether it does.
+		 */
+		has( key ) {
+			return undefined !== table[ key ];
 		},
 
 		/**

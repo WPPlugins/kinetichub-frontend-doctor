@@ -33,6 +33,27 @@ class KHFD_Admin {
 	public function __construct() {
 		add_action( 'admin_menu', array( $this, 'add_page' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue' ) );
+		add_filter( 'plugin_action_links_' . KHFD_BASENAME, array( $this, 'action_links' ) );
+	}
+
+	/**
+	 * Puts the first step on the Plugins screen, where a new install is.
+	 *
+	 * After activation the plugin row is all a new user is looking at, and the
+	 * dashboard is two menus away under Tools. One link to it, ahead of
+	 * Deactivate; nothing is redirected and nothing is stored.
+	 *
+	 * @param array<string, string> $links The row's action links.
+	 * @return array<string, string>
+	 */
+	public function action_links( $links ) {
+		$start = sprintf(
+			'<a href="%s">%s</a>',
+			esc_url( admin_url( 'tools.php?page=' . KHFD_MENU_SLUG ) ),
+			esc_html__( 'Get started', 'kinetichub-frontend-doctor' )
+		);
+
+		return array_merge( array( 'khfd-start' => $start ), (array) $links );
 	}
 
 	/**
@@ -118,13 +139,15 @@ class KHFD_Admin {
 		return array(
 			array(
 				'name'      => __( 'Viewport Doctor', 'kinetichub-frontend-doctor' ),
+				'symptom'   => __( 'Page scrolls sideways, or will not scroll', 'kinetichub-frontend-doctor' ),
 				'motif'     => 'viewport',
-				'what'      => __( 'Finds the element that is making the page scroll sideways.', 'kinetichub-frontend-doctor' ),
+				'what'      => __( 'Finds the element that is making the page scroll sideways, and scrolling left turned off when no popup is open.', 'kinetichub-frontend-doctor' ),
 				'status'    => $available,
 				'available' => true,
 			),
 			array(
 				'name'      => __( 'Sticky Doctor', 'kinetichub-frontend-doctor' ),
+				'symptom'   => __( 'Sticky header or sidebar not sticking', 'kinetichub-frontend-doctor' ),
 				'motif'     => 'sticky',
 				'what'      => __( 'Explains why a sticky header or sidebar is not sticking.', 'kinetichub-frontend-doctor' ),
 				'status'    => $available,
@@ -132,6 +155,7 @@ class KHFD_Admin {
 			),
 			array(
 				'name'      => __( 'Click Doctor', 'kinetichub-frontend-doctor' ),
+				'symptom'   => __( 'Button or link cannot be clicked', 'kinetichub-frontend-doctor' ),
 				'motif'     => 'click',
 				'what'      => __( 'Finds what is sitting on top of a button or link and swallowing the click.', 'kinetichub-frontend-doctor' ),
 				'status'    => $available,
@@ -139,6 +163,7 @@ class KHFD_Admin {
 			),
 			array(
 				'name'      => __( 'Floating UI Inspector', 'kinetichub-frontend-doctor' ),
+				'symptom'   => __( 'Floating widgets covering each other', 'kinetichub-frontend-doctor' ),
 				'motif'     => 'floating',
 				'what'      => __( 'Finds floating buttons, bars and widgets sitting on top of each other.', 'kinetichub-frontend-doctor' ),
 				'status'    => $available,
@@ -146,6 +171,7 @@ class KHFD_Admin {
 			),
 			array(
 				'name'      => __( 'Anchor Doctor', 'kinetichub-frontend-doctor' ),
+				'symptom'   => __( 'Jump link lands under the header', 'kinetichub-frontend-doctor' ),
 				'motif'     => 'anchor',
 				'what'      => __( 'Checks in-page links and where they actually land.', 'kinetichub-frontend-doctor' ),
 				'status'    => $available,

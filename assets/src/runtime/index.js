@@ -26,15 +26,23 @@ import { createExclusion } from './services/exclusion.js';
 import { createShadowHost } from './ui/shadow-host.js';
 import { createPanel } from './ui/panel.js';
 import { createOverlay } from './ui/overlay.js';
-import { createLocator } from './ui/locate.js';
+import { createLocator, scrollIfNeeded } from './ui/locate.js';
 import { copyText } from './ui/copy-text.js';
-import { detailsText, supersededBy } from './ui/present.js';
+import { detailsText, identityText, safeUrl, sectionLines, supersededBy } from './ui/present.js';
+import { fenced, reportText } from './ui/report.js';
 import { createRegistry } from './session/registry.js';
 import { createScanSession, SESSION_STATE } from './session/scan-session.js';
 import { createScanServices } from './session/services.js';
+import { createScanContext } from './session/scan-context.js';
 import { coreDoctors } from './doctors/index.js';
 import { createStrings } from './i18n/strings.js';
 import { DEV } from './core/assert.js';
+import { siteStack } from './services/hit-test.js';
+import { nativeModal } from './services/dialogs.js';
+import { blockersOf, sample } from './doctors/click/reach.js';
+import { kindOf, pointerSource, surfacesOf, unavailable } from './doctors/click/candidates.js';
+import { blockerCss } from './doctors/click/evidence.js';
+import { quietReason } from './doctors/click/analysis.js';
 
 import css from './ui/styles.css';
 
@@ -67,6 +75,11 @@ export function mount( options = {} ) {
 	const doctors = options.doctors || coreDoctors( strings );
 
 	let closed = false;
+	let inspector = null;
+	let inspectorLoad = null;
+	let compare = null;
+	let compareLoad = null;
+	let kept = false;
 	let session = null;
 	let services = null;
 	let instruments = null;
@@ -155,10 +168,17 @@ export function mount( options = {} ) {
 		}
 
 		const started = createScanSession( { registry, services, instruments, boot } );
+		const render = ( state ) => {
+			panel.render( state );
+
+			if ( compare ) {
+				compare.update( state, started );
+			}
+		};
 
 		session = started;
-		own.own( started.subscribe( ( state ) => panel.render( state ) ) );
-		panel.render( started.state() );
+		own.own( started.subscribe( render ) );
+		render( started.state() );
 
 		scan = started.run().then( ( state ) => {
 			if ( own === scope && SESSION_STATE.COMPLETE === state.state ) {
@@ -230,19 +250,195 @@ export function mount( options = {} ) {
 		return { method: await copyText( text, host.root ), text };
 	}
 
+	/**
+	 * Copies the whole scan as Markdown.
+	 *
+	 * @return {Promise<Object>} { method, text }.
+	 */
+	async function copyReport() {
+		const text = reportText( session.state(), strings, { version: boot.version, url: window.location.href } );
+
+		return { method: await copyText( text, host.root ), text };
+	}
+
+	/**
+	 * Loads Inspect element, once, from beside this file.
+	 *
+	 * Its own bundle, fetched the first time the mode is chosen, so a scan
+	 * costs nothing more than it did. It brings the picker, the element card
+	 * and their strings; everything it measures with is handed to it from
+	 * here - the same services, the same Click Doctor sampling, the same
+	 * overlay and copy path - so there is one engine, not two.
+	 *
+	 * @return {Promise<Object>} The Inspector.
+	 */
+	function loadInspector() {
+		if ( ! inspectorLoad ) {
+			const url = new URL( 'khfd-inspector.js', import.meta.url );
+
+			// The same ?ver= as this file, so a plugin update replaces both.
+			url.search = new URL( import.meta.url ).search;
+
+			inspectorLoad = import( url.href ).then( ( module ) => {
+				inspector = module.createInspector( {
+					host,
+					panel,
+					overlay,
+					strings,
+					exclusion,
+					version: boot.version,
+					// Paths and theme roles, for Where the CSS comes from.
+					site: boot.site || {},
+					engine: {
+						lifecycle: createLifecycle,
+						// Fresh services, the scan context Click Doctor's scroll
+						// arithmetic reads, and no snapshot: everything is measured.
+						measure() {
+							const services = createScanServices( { instruments: createInstruments(), exclusion } );
+
+							return { ...services, context: createScanContext( services, boot ), snapshot: { for() {} } };
+						},
+						quietReason,
+						siteStack,
+						nativeModal,
+						sample,
+						blockersOf,
+						kindOf,
+						pointerSource,
+						surfacesOf,
+						unavailable,
+						blockerCss,
+						identityText,
+						safeUrl,
+						// The first section has no title (the selector), so its
+						// line is not indented under one (final polish).
+						details: ( sections ) => fenced( sectionLines( sections ).join( '\n' ).slice( 1 ).replace( /^ {2}/, '' ) ),
+						reveal: scrollIfNeeded,
+						copy: ( text ) => copyText( text, host.root ),
+					},
+					findings: () => ( session ? session.state().findings : [] ),
+					openFinding: ( finding ) => {
+						panel.setMode( 'scan' );
+						panel.focusFinding( finding.id );
+					},
+				} );
+				lifecycle.own( () => inspector.dispose() );
+
+				return inspector;
+			} );
+
+			inspectorLoad.catch( () => {
+				inspectorLoad = null;
+				panel.slot.textContent = strings.t( 'mode.failed' );
+			} );
+		}
+
+		return inspectorLoad;
+	}
+
+	/**
+	 * Loads Compare, once, from beside this file (1.1.0 M4e and M4f), the
+	 * first time somebody presses Compare or a kept Before is in this tab.
+	 * Like Inspect element it is handed what it works with - the session,
+	 * the copy path, the presenter, the panel's own Show and Inspect, and the
+	 * sign-in marker a kept Before is bound to - so it compares two scans and
+	 * never scans anything itself.
+	 *
+	 * @return {Promise<Object>} The comparison.
+	 */
+	function loadCompare() {
+		if ( ! compareLoad ) {
+			const url = new URL( 'khfd-compare.js', import.meta.url );
+
+			url.search = new URL( import.meta.url ).search;
+
+			compareLoad = import( url.href ).then( ( module ) => {
+				compare = module.createCompare( {
+					host,
+					panel,
+					strings,
+					version: boot.version,
+					marker: boot.marker,
+					kept,
+					engine: { safeUrl, fenced, copy: ( text ) => copyText( text, host.root ) },
+					rescan,
+					show: ( finding ) => panel.showFinding( finding.id ),
+					inspect: ( element ) =>
+						current.inspect().then( ( loaded ) => {
+							loaded.escape();
+							loaded.inspect( element, null );
+						} ),
+				} );
+				lifecycle.own( () => compare.dispose() );
+				compare.update( session.state(), session );
+
+				return compare;
+			} );
+
+			compareLoad.catch( () => {
+				compareLoad = null;
+				// Said where it was asked for; the control stays, to try again.
+				panel.compareSlot.textContent = strings.t( 'compare.failed' );
+				panel.compareSlot.appendChild( panel.compareOpen );
+			} );
+		}
+
+		return compareLoad;
+	}
+
+	/**
+	 * Follows the panel's mode switch.
+	 *
+	 * @param {string} mode 'scan' or 'inspect'.
+	 */
+	function changeMode( mode ) {
+		locator.hide();
+
+		if ( 'inspect' !== mode ) {
+			if ( inspector ) {
+				inspector.deactivate();
+			}
+
+			return;
+		}
+
+		loadInspector().then(
+			( loaded ) => ! closed && 'inspect' === panel.element.getAttribute( 'data-mode' ) && loaded.activate(),
+			() => {}
+		);
+	}
+
+	// Whether this tab kept a Before (1.1.0 M4f): the one read of storage the
+	// runtime makes, and it writes nothing.
+	try {
+		kept = !! window.sessionStorage.getItem( 'khfd-verify' );
+	} catch {
+		// Storage refused: there is nothing kept to find.
+	}
+
 	const panel = createPanel( {
 		host,
 		lifecycle,
 		strings,
 		direction: window.getComputedStyle( document.documentElement ).direction,
+		onMode: changeMode,
+		onEscape: () => !! inspector && 'inspect' === panel.element.getAttribute( 'data-mode' ) && inspector.escape(),
 		onClose: close,
 		onRescan: rescan,
 		onShow: show,
 		onHide: () => locator.hide(),
 		onCopy: copy,
+		onCopyReport: copyReport,
+		onCompare: () => loadCompare().then( ( loaded ) => loaded.open(), () => {} ),
 	} );
 
 	startSession();
+
+	// A Before this tab kept through a reload (1.1.0 M4f): Compare loads,
+	// and reopens on it when it belongs to this page.
+	if ( kept ) {
+		loadCompare().then( ( loaded ) => loaded.resume(), () => {} );
+	}
 
 	// Focus moves into the panel so that opening the scanner from the keyboard
 	// lands somewhere, and so a screen reader announces what just appeared.
@@ -253,6 +449,7 @@ export function mount( options = {} ) {
 		rescan,
 		show,
 		copy,
+		copyReport,
 		panel,
 		overlay,
 		host,
@@ -270,6 +467,24 @@ export function mount( options = {} ) {
 		/** The current session's instruments. */
 		get instruments() {
 			return instruments;
+		},
+		/** Compare, once loaded. */
+		get compare() {
+			return compare;
+		},
+		/** Loads Compare and opens it. Resolves with it. Tests await it. */
+		compareWidths() {
+			return loadCompare().then( ( loaded ) => ( loaded.open(), loaded ) );
+		},
+		/** Inspect element, once loaded. */
+		get inspector() {
+			return inspector;
+		},
+		/** Loads Inspect element and switches to it. Resolves with it. Tests await it. */
+		inspect() {
+			panel.setMode( 'inspect' );
+
+			return loadInspector();
 		},
 		/** Resolves when the current scan has finished. Tests await it. */
 		get scan() {

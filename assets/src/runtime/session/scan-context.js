@@ -73,6 +73,23 @@ export function createScanContext( services, boot ) {
 		/** Layout-relevant rounding behaviour. */
 		devicePixelRatio: window.devicePixelRatio,
 
+		/**
+		 * Page-state signals, so that two scans of one document can say when
+		 * they did not see the same state (khfd-compare.js): class names and
+		 * a count, never text.
+		 */
+		page: {
+			html: document.documentElement.className,
+			body: document.body ? document.body.className : '',
+			dialogs: document.querySelectorAll( 'dialog[open],[aria-modal="true"]' ).length,
+		},
+
+		/** The primary input, as the page's own media queries see it. */
+		input: {
+			coarse: window.matchMedia( '(pointer: coarse)' ).matches,
+			hover: window.matchMedia( '(hover: hover)' ).matches,
+		},
+
 		/** Whether the visitor has asked for less movement. */
 		reducedMotion: window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches,
 	};

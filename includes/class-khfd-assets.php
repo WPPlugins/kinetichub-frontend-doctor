@@ -107,6 +107,76 @@ class KHFD_Assets {
 			'runtime' => $this->runtime_url(),
 			'version' => KHFD_VERSION,
 			'i18n'    => $i18n,
+			'site'    => $this->site_data(),
+			'marker'  => $this->session_marker(),
 		);
+	}
+
+	/**
+	 * An opaque marker of this sign-in session (1.1.0 M4f).
+	 *
+	 * Verify a fix can keep one Before in the browser tab's sessionStorage
+	 * through a reload. A tab outlives a sign-in: WordPress's logout clears
+	 * only its own keys there, so another administrator signing in in the
+	 * same tab would otherwise be shown the first one's Before. The record is
+	 * stamped with this marker and is never restored under another one.
+	 *
+	 * It is an HMAC of the user id and the session token, keyed with the
+	 * site's auth salt and a purpose of its own, cut to 128 bits. It changes
+	 * with every sign-in, names nobody, and cannot be turned back into the id
+	 * or the token. Nothing accepts it: it is not a nonce and authenticates
+	 * nothing. No secret is generated or stored for it - wp_salt( 'auth' )
+	 * exists on every site - and nothing is written. Without a session token
+	 * (no logged-in cookie, as for an application password) it is empty, and
+	 * Before is then kept in memory only.
+	 *
+	 * @return string 32 hex characters, or ''.
+	 */
+	public function session_marker() {
+		$token = function_exists( 'wp_get_session_token' ) ? wp_get_session_token() : '';
+		$user  = get_current_user_id();
+
+		if ( '' === $token || ! $user ) {
+			return '';
+		}
+
+		return substr( hash_hmac( 'sha256', 'khfd-verify|' . $user . '|' . $token, wp_salt( 'auth' ) ), 0, 32 );
+	}
+
+	/**
+	 * Where the site keeps its files, and which theme is which.
+	 *
+	 * "Where is this CSS set?" (1.1.0 M4c) names the plugin or theme a
+	 * stylesheet belongs to from its place: plugins/<slug>/, themes/<slug>/,
+	 * wp-includes/. These are the bases it needs to read a place correctly on
+	 * a site that moved wp-content or serves it from another host, and the
+	 * theme roles it cannot see from the page. The plugins URL is sent only
+	 * when it is not inside the content URL, where WordPress keeps it by
+	 * default, so the payload stays small. Nothing here is private: every one of these
+	 * addresses is already in the page's own stylesheet links.
+	 *
+	 * @return array<string, mixed>
+	 */
+	public function site_data() {
+		$content = content_url();
+		$site    = array(
+			'content'  => $content,
+			'includes' => includes_url(),
+			'template' => get_template(),
+		);
+
+		if ( plugins_url() !== $content . '/plugins' ) {
+			$site['plugins'] = plugins_url();
+		}
+
+		if ( get_stylesheet() !== $site['template'] ) {
+			$site['stylesheet'] = get_stylesheet();
+		}
+
+		if ( wp_is_block_theme() ) {
+			$site['blockTheme'] = true;
+		}
+
+		return $site;
 	}
 }

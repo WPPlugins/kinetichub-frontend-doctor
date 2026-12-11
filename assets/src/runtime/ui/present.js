@@ -13,8 +13,19 @@
  * selector, a class name) is ever interpreted as anything but text.
  */
 
+import { DOCTOR_STATE } from '../session/registry.js';
+import { SESSION_STATE } from '../session/scan-session.js';
+import { suggestion } from './suggest.js';
+
 /** Query parameter names whose values are not copied out of the page. */
-const SENSITIVE_PARAMETER = /nonce|token|key|secret|pass|auth|session|code|sig/i;
+const SENSITIVE_PARAMETER = /nonce|token|key|secret|pass|pwd|auth|session|sid|code|sig|hash|otp|jwt|ticket|state|mail|user|login|phone/i;
+
+/**
+ * Values that are not copied out of the page whatever their name: an e-mail
+ * address, or a long opaque string with both letters and digits in it - the
+ * shape of a token, a signature or a session id under a name nobody guessed.
+ */
+const SENSITIVE_VALUE = /@|^(?=.*\d)(?=.*[a-z])[\w~.+/=%-]{24,}$/i;
 
 /**
  * The text that names an element: its verified selector, or its label.
@@ -31,7 +42,14 @@ export function identityText( identity ) {
 }
 
 /**
- * The page URL with credential-shaped query values removed.
+ * The page URL with anything credential-shaped removed.
+ *
+ * Copied text ends up in tickets, chats and AI assistants, so the address is
+ * reduced to what helps someone find the page: user name and password are
+ * dropped, a query value is replaced when its name or its shape suggests a
+ * secret or a person, and a fragment that carries parameters (an OAuth
+ * implicit-flow token arrives as #access_token=...) or looks like a token is
+ * replaced too. Path and harmless parameters such as ?page=2 stay.
  *
  * @param {string} href URL.
  * @return {string} Safe URL.
@@ -40,10 +58,19 @@ export function safeUrl( href ) {
 	try {
 		const url = new URL( href );
 
-		for ( const name of [ ...url.searchParams.keys() ] ) {
-			if ( SENSITIVE_PARAMETER.test( name ) ) {
+		url.username = '';
+		url.password = '';
+
+		for ( const name of [ ...new Set( url.searchParams.keys() ) ] ) {
+			if ( SENSITIVE_PARAMETER.test( name ) || url.searchParams.getAll( name ).some( ( value ) => SENSITIVE_VALUE.test( value ) ) ) {
 				url.searchParams.set( name, 'redacted' );
 			}
+		}
+
+		const fragment = url.hash.slice( 1 );
+
+		if ( /[=&]/.test( fragment ) || SENSITIVE_VALUE.test( fragment ) ) {
+			url.hash = 'redacted';
 		}
 
 		return url.href;
@@ -220,6 +247,63 @@ function viewportSections( finding, strings ) {
 	} );
 
 	return sections;
+}
+
+/**
+ * The technical sections for a page whose scrolling is turned off.
+ *
+ * Where the lock is, what it is made of, how much of the page it keeps out of
+ * reach, and that no open dialog was found to explain it - the inference the
+ * finding rests on, stated rather than implied.
+ *
+ * @param {Object} finding Finding.
+ * @param {Object} strings Strings.
+ * @return {Array<Object>} Sections.
+ */
+function lockSections( finding, strings ) {
+	const { t, px, number } = strings;
+	const evidence = finding.evidence;
+	const primary = finding.contributors[ 0 ];
+	const notes = [];
+
+	for ( const item of evidence.inline ) {
+		notes.push( t( 'tech.lockInline', item.property, item.on ) );
+	}
+
+	if ( evidence.classes.length ) {
+		notes.push( t( 'tech.lockClasses', evidence.classes.map( ( item ) => item.on + '.' + item.name ).join( ', ' ) ) );
+	}
+
+	if ( evidence.closedDialog ) {
+		notes.push( t( 'tech.lockClosed', identityText( evidence.closedDialog ) ) );
+	}
+
+	return [
+		{
+			key: 'lock',
+			title: t( 'tech.lock' ),
+			rows: [ { label: t( 'tech.selector' ), value: identityText( primary.identity ), mono: true } ],
+			code: primary.evidence.items.map( cssLine ),
+			paragraphs: notes,
+		},
+		{
+			key: 'page',
+			title: t( 'tech.page' ),
+			rows: [
+				{ label: t( 'tech.lockHidden' ), value: px( evidence.hidden ) },
+				{ label: t( 'tech.lockExtent' ), value: px( evidence.extent ) },
+				{ label: t( 'tech.lockVisible' ), value: px( evidence.visible ) },
+				{ label: t( 'tech.lockModal' ), value: t( 'tech.lockNoModal' ) },
+			],
+		},
+		{ key: 'why', title: t( 'tech.why' ), paragraphs: [ t( 'tech.why.lock' ) ] },
+		{ key: 'next', title: t( 'tech.next' ), paragraphs: [ finding.recommendation ] },
+		{
+			key: 'measured',
+			title: '',
+			paragraphs: [ t( 'tech.measured', px( evidence.viewport.width ), px( evidence.viewport.height ), number( evidence.devicePixelRatio ) ), t( 'tech.lockCurrent' ) ],
+		},
+	];
 }
 
 /**
@@ -781,6 +865,10 @@ export function showAnnouncement( finding, index, strings ) {
 			: strings.t( 'show.clickNoPointer', label );
 	}
 
+	if ( contributor.evidence && contributor.evidence.lock ) {
+		return strings.t( 'show.lockShown', label, strings.px( finding.evidence.hidden ) );
+	}
+
 	if ( 'sticky' === finding.doctor ) {
 		const best = finding.evidence.best;
 
@@ -822,6 +910,7 @@ export function present( finding, strings, superseded ) {
 	const floating = 'floating' === finding.doctor && !! primary && !! primary.evidence.coveredBy;
 	const anchor = 'anchor' === finding.doctor && !! primary && !! finding.evidence.viewport;
 	const obscured = anchor && 'anchor.obscured' === finding.ruleId;
+	const lock = 'viewport' === finding.doctor && !! finding.evidence && 'lock' === finding.evidence.outcome;
 
 	let who = null;
 
@@ -835,7 +924,9 @@ export function present( finding, strings, superseded ) {
 
 	let sections = [];
 
-	if ( 'viewport' === finding.doctor && finding.evidence && finding.evidence.page ) {
+	if ( lock ) {
+		sections = lockSections( finding, strings );
+	} else if ( 'viewport' === finding.doctor && finding.evidence && finding.evidence.page ) {
 		sections = viewportSections( finding, strings );
 	} else if ( sticky ) {
 		sections = stickySections( finding, strings );
@@ -849,6 +940,15 @@ export function present( finding, strings, superseded ) {
 		sections = [ { key: 'next', title: strings.t( 'tech.next' ), paragraphs: [ finding.technical, finding.recommendation ].filter( Boolean ) } ];
 	}
 
+	// Something to try goes straight after what to check, so the two read as
+	// one answer: the condition to look at, then a measured change to test.
+	const next = sections.findIndex( ( section ) => 'next' === section.key );
+	const extra = next === -1 ? null : suggestion( finding, strings );
+
+	if ( extra ) {
+		sections.splice( next + 1, 0, extra );
+	}
+
 	return {
 		title: finding.title,
 		severity: strings.t( 'severity.' + finding.severity ),
@@ -858,49 +958,133 @@ export function present( finding, strings, superseded ) {
 		// A Click finding is about a control, a Floating one about the component
 		// that is covered, and an Anchor one about a destination or a link -
 		// none of them is a culprit.
-		primaryLabel: strings.t( click ? 'tech.control' : floating ? 'tech.floatingCovered' : anchor ? ( obscured ? 'tech.anchorTarget' : 'tech.anchorLink' ) : 'card.likelyContributor' ),
+		primaryLabel: strings.t(
+			click ? 'tech.control' : floating ? 'tech.floatingCovered' : anchor ? ( obscured ? 'tech.anchorTarget' : 'tech.anchorLink' ) : lock ? 'tech.lockOn' : 'card.likelyContributor'
+		),
 		// Sticky, Click, Floating and Anchor findings are always about named
 		// elements, so there is always something to show; Viewport findings
 		// need an edge. Every Doctor's is the same action, Show Elements: what
 		// it draws is always the element and what its finding measured around it.
-		canShow: !! primary && ( sticky || click || floating || anchor || ( !! primary.evidence && !! primary.evidence.physicalEdge ) ),
+		canShow: !! primary && ( sticky || click || floating || anchor || lock || ( !! primary.evidence && !! primary.evidence.physicalEdge ) ),
 		sections,
 	};
 }
 
 /**
- * The plain-text details of one finding, for the clipboard.
+ * Which Doctors finished, could not finish, or did not run.
  *
- * @param {Object} finding Finding.
+ * @param {Object} state Session state.
+ * @return {Object} { ran, unfinished, skipped }.
+ */
+export function summarize( state ) {
+	return {
+		ran: state.doctors.filter( ( doctor ) => DOCTOR_STATE.COMPLETE === doctor.state ),
+		unfinished: state.doctors.filter( ( doctor ) => DOCTOR_STATE.FAILED === doctor.state || DOCTOR_STATE.PARTIAL === doctor.state ),
+		skipped: state.doctors.filter( ( doctor ) => DOCTOR_STATE.SKIPPED === doctor.state ),
+	};
+}
+
+/**
+ * The scan status line, shared by the panel and the full report.
+ *
+ * @param {Object} state   Session state.
+ * @param {Object} summary From summarize().
  * @param {Object} strings Strings.
- * @param {Object} meta    Plugin version, page URL, Doctor title, superseded findings.
  * @return {string} Text.
  */
-export function detailsText( finding, strings, meta ) {
+export function statusText( state, summary, strings ) {
 	const { t } = strings;
-	const view = present( finding, strings, meta.superseded );
 
-	const lines = [
-		t( 'copy.product', meta.version || '' ).trim(),
-		t( 'copy.doctor' ) + ': ' + ( meta.doctorTitle || finding.doctor ),
-		t( 'copy.finding' ) + ': ' + finding.title,
-		t( 'copy.severity' ) + ': ' + view.severity,
-		t( 'copy.pageCondition' ) + ': ' + t( 'confidence.' + finding.confidence ),
-		t( 'copy.rule' ) + ': ' + finding.ruleId,
-		t( 'copy.url' ) + ': ' + safeUrl( meta.url ),
-		'',
-		finding.explanation,
-	];
-
-	if ( view.primary ) {
-		lines.push( '', view.primaryLabel + ( view.primary.confidence ? ' (' + view.primary.confidence + ')' : '' ) + ': ' + view.primary.label );
+	if ( SESSION_STATE.CHECKING === state.state ) {
+		return t( 'status.checking' );
 	}
 
-	for ( const section of view.sections ) {
+	if ( SESSION_STATE.FAILED === state.state ) {
+		return t( 'status.failed' );
+	}
+
+	if ( SESSION_STATE.COMPLETE !== state.state ) {
+		return t( 'status.waiting' );
+	}
+
+	if ( state.stale ) {
+		return t( 'stale.viewport' );
+	}
+
+	// A scan that found three things and could not finish two checks has not
+	// completed, whatever the three things were. Saying "Scan complete" over
+	// the top of two failed rows would make the failure look like a detail.
+	if ( state.findings.length ) {
+		return summary.unfinished.length
+			? t( 'status.issuesIncomplete', strings.number( state.findings.length ) )
+			: t( 'status.issues', strings.number( state.findings.length ) );
+	}
+
+	if ( summary.unfinished.length ) {
+		return t( 'status.incomplete' );
+	}
+
+	return summary.ran.length ? t( 'status.noIssues' ) : t( 'empty.noChecks' );
+}
+
+/**
+ * The word shown beside a Doctor.
+ *
+ * @param {Object} doctor  Doctor state.
+ * @param {Object} strings Strings.
+ * @return {string} Label.
+ */
+export function doctorStateText( doctor, strings ) {
+	const { t } = strings;
+
+	switch ( doctor.state ) {
+		case DOCTOR_STATE.RUNNING:
+			return t( 'state.checking' );
+		case DOCTOR_STATE.COMPLETE:
+			return t( doctor.findings.length ? 'state.issues' : 'state.noIssues' );
+		case DOCTOR_STATE.PARTIAL:
+			return t( 'state.incomplete' );
+		case DOCTOR_STATE.FAILED:
+			return t( 'state.failed' );
+		case DOCTOR_STATE.SKIPPED:
+			return t( 'state.unavailable' );
+		default:
+			return t( 'state.waiting' );
+	}
+}
+
+/**
+ * What a Doctor looks for, as the symptom a site owner sees, or null for a
+ * Doctor that has none (a test Doctor, a future one). The Doctor's id and
+ * name are unchanged; this is the line read first.
+ *
+ * @param {Object} doctor  Doctor, or its state.
+ * @param {Object} strings Strings.
+ * @return {string|null} Symptom.
+ */
+export function symptomText( doctor, strings ) {
+	return strings.has( 'symptom.' + doctor.id ) ? strings.t( 'symptom.' + doctor.id ) : null;
+}
+
+/**
+ * Technical details as indented plain text: Copy Details, the full report and
+ * Copy Element Report all write sections this one way.
+ *
+ * @param {Array<Object>} sections Sections, in present()'s shape.
+ * @return {Array<string>} Lines.
+ */
+export function sectionLines( sections ) {
+	const lines = [];
+
+	for ( const section of sections ) {
 		lines.push( '' );
 
 		if ( section.title ) {
 			lines.push( section.title );
+		}
+
+		for ( const paragraph of section.intro || [] ) {
+			lines.push( '  ' + paragraph );
 		}
 
 		for ( const row of section.rows || [] ) {
@@ -920,7 +1104,47 @@ export function detailsText( finding, strings, meta ) {
 		}
 	}
 
-	lines.push( '', t( 'panel.adminNote' ) );
+	return lines;
+}
+
+/**
+ * The plain-text details of one finding, for the clipboard.
+ *
+ * `meta.bare` leaves out the header and the closing note, for the full
+ * report, which states both once for every finding.
+ *
+ * @param {Object} finding Finding.
+ * @param {Object} strings Strings.
+ * @param {Object} meta    Plugin version, page URL, Doctor title, superseded findings, bare.
+ * @return {string} Text.
+ */
+export function detailsText( finding, strings, meta ) {
+	const { t } = strings;
+	const view = present( finding, strings, meta.superseded );
+
+	const lines = meta.bare
+		? [ finding.explanation ]
+		: [
+				t( 'copy.product', meta.version || '' ).trim(),
+				t( 'copy.doctor' ) + ': ' + ( meta.doctorTitle || finding.doctor ),
+				t( 'copy.finding' ) + ': ' + finding.title,
+				t( 'copy.severity' ) + ': ' + view.severity,
+				t( 'copy.pageCondition' ) + ': ' + t( 'confidence.' + finding.confidence ),
+				t( 'copy.rule' ) + ': ' + finding.ruleId,
+				t( 'copy.url' ) + ': ' + safeUrl( meta.url ),
+				'',
+				finding.explanation,
+		  ];
+
+	if ( view.primary ) {
+		lines.push( '', view.primaryLabel + ( view.primary.confidence ? ' (' + view.primary.confidence + ')' : '' ) + ': ' + view.primary.label );
+	}
+
+	lines.push( ...sectionLines( view.sections ) );
+
+	if ( ! meta.bare ) {
+		lines.push( '', t( 'panel.adminNote' ) );
+	}
 
 	return lines.join( '\n' );
 }

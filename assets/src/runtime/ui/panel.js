@@ -22,8 +22,7 @@
  */
 
 import { SESSION_STATE } from '../session/scan-session.js';
-import { DOCTOR_STATE } from '../session/registry.js';
-import { present, showAnnouncement, supersededBy } from './present.js';
+import { doctorStateText, present, showAnnouncement, statusText, summarize, supersededBy, symptomText } from './present.js';
 
 /**
  * Creates the panel.
@@ -32,7 +31,7 @@ import { present, showAnnouncement, supersededBy } from './present.js';
  * @return {Object} The panel.
  */
 export function createPanel( options ) {
-	const { host, lifecycle, strings, direction, onClose, onRescan, onShow, onHide, onCopy } = options;
+	const { host, lifecycle, strings, direction, onClose, onRescan, onShow, onHide, onCopy, onCopyReport, onMode, onEscape, onCompare } = options;
 	const { t } = strings;
 
 	let sequence = 0;
@@ -97,8 +96,12 @@ export function createPanel( options ) {
 	panel.setAttribute( 'dir', 'rtl' === direction ? 'rtl' : 'ltr' );
 
 	const head = make( 'div', 'khfd-head' );
-	const title = make( 'h2', 'khfd-title', t( 'panel.title' ) );
+	const title = make( 'h2', 'khfd-title' );
 
+	// The full name, and a short one that the stylesheet swaps in where the
+	// full one would wrap (a 360px phone). Only one is ever displayed, so only
+	// one is in the panel's accessible name.
+	title.append( make( 'span', 'khfd-title__full', t( 'panel.title' ) ), make( 'span', 'khfd-title__short', t( 'panel.titleShort' ) ) );
 	title.id = 'khfd-panel-title';
 	panel.setAttribute( 'aria-labelledby', title.id );
 
@@ -112,12 +115,45 @@ export function createPanel( options ) {
 	const rescan = button( 'khfd-button khfd-rescan', t( 'panel.rescan' ) );
 	const close = button( 'khfd-close', '×' );
 
+	// Move and Minimise, in Inspect element (where Rescan is not shown), clear
+	// the panel off the page without losing anything in it: the inspection,
+	// its answers and what is drawn all stay. Move takes it to the next
+	// corner (desktop); Minimise folds it to this head and back.
+	const move = button( 'khfd-close khfd-move', '⇆' );
+	const min = button( 'khfd-close khfd-min', '–' );
+
 	close.setAttribute( 'aria-label', t( 'panel.close' ) );
+	move.setAttribute( 'aria-label', t( 'mode.move' ) );
+	min.setAttribute( 'aria-label', t( 'panel.minimise' ) );
+	min.setAttribute( 'aria-pressed', 'false' );
+	move.title = t( 'mode.move' );
+	min.title = t( 'panel.minimise' );
 
 	head.appendChild( mark );
 	head.appendChild( title );
 	head.appendChild( rescan );
+	head.appendChild( move );
+	head.appendChild( min );
 	head.appendChild( close );
+
+	// Scan page | Inspect element. A pair of toggle buttons rather than tabs:
+	// each mode keeps its own state, and switching never rescans. Each icon is
+	// the stylesheet's, drawn from data-mode.
+	const modebar = make( 'div', 'khfd-modebar' );
+	const modes = {};
+
+	modebar.setAttribute( 'role', 'group' );
+	modebar.setAttribute( 'aria-label', t( 'mode.label' ) );
+
+	for ( const key of [ 'scan', 'inspect' ] ) {
+		const control = button( 'khfd-mode', t( 'mode.' + key ) );
+
+		control.setAttribute( 'data-mode', key );
+		control.setAttribute( 'aria-pressed', String( 'scan' === key ) );
+		modebar.appendChild( control );
+		modes[ key ] = control;
+		lifecycle.on( control, 'click', () => setMode( key ) );
+	}
 
 	// Progress is announced politely, so a screen reader hears the scan finish
 	// without being interrupted mid-sentence.
@@ -164,16 +200,59 @@ export function createPanel( options ) {
 	doctors.setAttribute( 'aria-label', t( 'panel.checks' ) );
 	findings.setAttribute( 'aria-label', t( 'panel.findings' ) );
 
+	// Where the responsive comparison puts itself once loaded (khfd-compare.js).
+	// Until it is asked for, one control and nothing else: no module, no
+	// listener on the window, no measurement.
+	const compareSlot = make( 'div', 'khfd-compare' );
+	const compareOpen = button( 'khfd-button khfd-compare__open', t( 'compare.open' ) );
+
+	compareSlot.appendChild( compareOpen );
+	lifecycle.on( compareOpen, 'click', () => onCompare && onCompare() );
+
+	body.appendChild( compareSlot );
 	body.appendChild( doctors );
 	body.appendChild( findings );
 	body.appendChild( empty );
 	body.appendChild( note );
 
+	// The foot stays put while the body scrolls: the whole scan, copied in one
+	// action, is the thing to do once the findings have been read, and on a
+	// phone the last card is a long way down. The hint says what the copy is
+	// for and that it goes nowhere on its own.
+	const foot = make( 'div', 'khfd-foot' );
+	const reportManual = document.createElement( 'textarea' );
+	const reportLine = make( 'p', 'khfd-foot__message' );
+	const reportRow = make( 'div', 'khfd-foot__row' );
+	const reportHint = make( 'p', 'khfd-foot__hint', t( 'panel.reportHint' ) );
+	const reportButton = button( 'khfd-button khfd-report', t( 'panel.copyReport' ) );
+
+	reportManual.className = 'khfd-copy-manual khfd-mono';
+	reportManual.readOnly = true;
+	reportManual.hidden = true;
+	reportManual.setAttribute( 'aria-label', t( 'report.field' ) );
+	reportLine.hidden = true;
+	reportHint.id = 'khfd-report-hint';
+	reportButton.setAttribute( 'aria-describedby', reportHint.id );
+	reportButton.setAttribute( 'aria-disabled', 'true' );
+
+	reportRow.appendChild( reportHint );
+	reportRow.appendChild( reportButton );
+	foot.appendChild( reportManual );
+	foot.appendChild( reportLine );
+	foot.appendChild( reportRow );
+
+	// Where Inspect element puts its own interface, once it has loaded.
+	const slot = make( 'div', 'khfd-inspect' );
+
 	panel.appendChild( head );
+	panel.appendChild( modebar );
 	panel.appendChild( statusbar );
 	panel.appendChild( announcer );
 	panel.appendChild( stale );
 	panel.appendChild( body );
+	panel.appendChild( foot );
+	panel.appendChild( slot );
+	panel.setAttribute( 'data-mode', 'scan' );
 
 	host.append( panel );
 
@@ -187,7 +266,71 @@ export function createPanel( options ) {
 	let current = null;
 	let active = null;
 
+	/** Inspect element, while it has the foot (useFoot). */
+	let lender = null;
+
+	/** A report needs a finished scan to describe. */
+	const reportReady = () => !! current && ( SESSION_STATE.COMPLETE === current.state || SESSION_STATE.FAILED === current.state );
+
+	/**
+	 * Keeps the panel on the part of the page that is actually on screen.
+	 *
+	 * A fixed element is placed in the layout viewport. On a phone, a page that
+	 * already overflows sideways makes the layout viewport wider than the
+	 * screen (Chrome: 408px of layout on a 390px screen), so a panel inset 8px
+	 * from its right edge starts 18px past the screen's. The visual viewport is
+	 * the screen, so the insets grow by the gap between the two.
+	 *
+	 * The box the panel is placed in is read off the panel itself - its edges
+	 * plus its used insets - because nothing else reports it: Chrome gives
+	 * documentElement.clientWidth as 390 there, and innerWidth counts a
+	 * desktop's classic scrollbar.
+	 *
+	 * Only at a page scale of 1 or less. A person who has pinched in has asked
+	 * to see part of the page larger, the panel included, and a panel that
+	 * followed them around the zoomed page would cover what they zoomed into.
+	 * Nothing in the page is touched: these are custom properties on our own
+	 * element, read by our own stylesheet.
+	 */
+	function fit() {
+		const visual = window.visualViewport;
+		const gap = { t: 0, r: 0, b: 0, l: 0 };
+
+		if ( visual && visual.scale <= 1.01 ) {
+			const rect = panel.getBoundingClientRect();
+			const used = window.getComputedStyle( panel );
+			const box = {
+				top: rect.top - parseFloat( used.top ),
+				right: rect.right + parseFloat( used.right ),
+				bottom: rect.bottom + parseFloat( used.bottom ),
+				left: rect.left - parseFloat( used.left ),
+			};
+
+			gap.t = visual.offsetTop - box.top;
+			gap.l = visual.offsetLeft - box.left;
+			gap.r = box.right - visual.offsetLeft - visual.width;
+			gap.b = box.bottom - visual.offsetTop - visual.height;
+		}
+
+		for ( const side of Object.keys( gap ) ) {
+			panel.style.setProperty( '--khfd-fit-' + side, Math.max( 0, Math.round( gap[ side ] ) ) + 'px' );
+		}
+	}
+
+	fit();
+
+	// Measured again once the arrival animation (a 6px translate) has ended,
+	// so the vertical gap is not read off a moving panel.
+	lifecycle.on( panel, 'animationend', ( event ) => event.target === panel && fit() );
+
+	if ( window.visualViewport ) {
+		lifecycle.on( window.visualViewport, 'resize', fit, { passive: true } );
+		lifecycle.on( window.visualViewport, 'scroll', fit, { passive: true } );
+	}
+
 	lifecycle.on( close, 'click', () => onClose() );
+	lifecycle.on( move, 'click', () => nudge() );
+	lifecycle.on( min, 'click', () => fold( 'true' !== min.getAttribute( 'aria-pressed' ) ) );
 
 	lifecycle.on( rescan, 'click', () => {
 		if ( 'true' !== rescan.getAttribute( 'aria-disabled' ) ) {
@@ -219,6 +362,15 @@ export function createPanel( options ) {
 				return;
 			}
 
+			// Picking an element is the innermost thing that can be going on,
+			// so Escape stops that first - and that is all it does: the page's
+			// own dialogs and menus do not also take it as theirs to close.
+			if ( onEscape && onEscape() ) {
+				event.preventDefault();
+				event.stopPropagation();
+				return;
+			}
+
 			if ( host.root.activeElement ) {
 				event.stopPropagation();
 			}
@@ -227,6 +379,24 @@ export function createPanel( options ) {
 		},
 		true
 	);
+
+	lifecycle.on( reportButton, 'click', async () => {
+		if ( 'true' === reportButton.getAttribute( 'aria-disabled' ) ) {
+			return;
+		}
+
+		const result = await ( lender ? lender.copy() : onCopyReport() );
+
+		reportButton.focus( { preventScroll: true } );
+
+		const text = t( 'manual' === result.method ? 'report.manual' : 'report.done' );
+
+		reportManual.value = 'manual' === result.method ? result.text : '';
+		reportManual.hidden = 'manual' !== result.method;
+		reportLine.textContent = text;
+		reportLine.hidden = false;
+		announce( text );
+	} );
 
 	lifecycle.on( findings, 'click', ( event ) => {
 		const trigger = event.target.closest( 'button[data-action]' );
@@ -332,6 +502,96 @@ export function createPanel( options ) {
 		}
 
 		panel.removeAttribute( 'data-side' );
+	}
+
+	/**
+	 * Moves the panel to its next corner, when the person asks.
+	 *
+	 * While Inspect element is picking, nothing is drawn yet for avoid() to
+	 * steer by, and a chat launcher or a cookie bar pinned under the panel
+	 * cannot be scrolled out from under it - so Move panel lets the person
+	 * clear it. On a phone the panel spans the width, so there are two places:
+	 * the bottom and, while picking, the top (styles.css).
+	 */
+	function nudge() {
+		const sides = window.matchMedia( '(max-width: 600px)' ).matches ? [ '', 'top' ] : [ '', 'start', 'top', 'top-start' ];
+		const next = sides[ ( sides.indexOf( panel.getAttribute( 'data-side' ) || '' ) + 1 ) % sides.length ];
+
+		if ( next ) {
+			panel.setAttribute( 'data-side', next );
+		} else {
+			panel.removeAttribute( 'data-side' );
+		}
+	}
+
+	/**
+	 * Folds the panel down to its head, or opens it again. Nothing is reset:
+	 * only what is displayed changes, and focus stays on the control.
+	 *
+	 * @param {boolean} folded Whether to fold.
+	 */
+	function fold( folded ) {
+		if ( folded === panel.hasAttribute( 'data-min' ) ) {
+			return;
+		}
+
+		min.setAttribute( 'aria-pressed', String( folded ) );
+		setText( min, folded ? '+' : '–' );
+
+		if ( folded ) {
+			panel.setAttribute( 'data-min', '' );
+		} else {
+			panel.removeAttribute( 'data-min' );
+		}
+
+		announce( t( folded ? 'panel.minimised' : 'panel.restored' ) );
+	}
+
+	/**
+	 * Switches between Scan page and Inspect element.
+	 *
+	 * Only what is shown changes. The scan, its findings and the stale banner
+	 * stay as they are underneath, so coming back is coming back to the same
+	 * scan; whatever either mode has drawn on the page is cleared on the way.
+	 *
+	 * @param {string} next 'scan' or 'inspect'.
+	 */
+	function setMode( next ) {
+		if ( panel.getAttribute( 'data-mode' ) === next ) {
+			return;
+		}
+
+		releaseActive();
+		fold( false );
+		panel.setAttribute( 'data-mode', next );
+
+		for ( const key in modes ) {
+			modes[ key ].setAttribute( 'aria-pressed', String( key === next ) );
+		}
+
+		onMode( next );
+	}
+
+	/**
+	 * Lends the foot - Copy Report, its hint, its message and its fallback -
+	 * to Inspect element, or takes it back (null). The message and fallback
+	 * described the other mode's copy, so they go either way.
+	 *
+	 * @param {Object|null} owner { label, hint, field, copy } where copy() resolves to
+	 *                            { method, text }, or is null while there is
+	 *                            nothing to copy.
+	 */
+	function useFoot( owner ) {
+		lender = owner;
+		setText( reportButton, owner ? owner.label : t( 'panel.copyReport' ) );
+		setText( reportHint, owner ? owner.hint : t( 'panel.reportHint' ) );
+		reportManual.setAttribute( 'aria-label', owner ? owner.field : t( 'report.field' ) );
+		reportLine.hidden = reportManual.hidden = true;
+		reportButton.setAttribute( 'aria-disabled', String( owner ? ! owner.copy : ! reportReady() ) );
+		// Inspect element with nothing inspected - picking, or stopped before
+		// a pick - has no report to offer, so it shows none rather than a
+		// control that does nothing.
+		foot.hidden = !! owner && ! owner.copy;
 	}
 
 	/**
@@ -462,29 +722,6 @@ export function createPanel( options ) {
 	}
 
 	/**
-	 * The word shown beside a Doctor.
-	 *
-	 * @param {Object} doctor Doctor state.
-	 * @return {string} Label.
-	 */
-	function doctorLabel( doctor ) {
-		switch ( doctor.state ) {
-			case DOCTOR_STATE.RUNNING:
-				return t( 'state.checking' );
-			case DOCTOR_STATE.COMPLETE:
-				return t( doctor.findings.length ? 'state.issues' : 'state.noIssues' );
-			case DOCTOR_STATE.PARTIAL:
-				return t( 'state.incomplete' );
-			case DOCTOR_STATE.FAILED:
-				return t( 'state.failed' );
-			case DOCTOR_STATE.SKIPPED:
-				return t( 'state.unavailable' );
-			default:
-				return t( 'state.waiting' );
-		}
-	}
-
-	/**
 	 * Renders one technical section.
 	 *
 	 * @param {Object} finding Finding.
@@ -496,6 +733,10 @@ export function createPanel( options ) {
 
 		if ( section.title ) {
 			node.appendChild( make( 'h4', 'khfd-section__title', section.title ) );
+		}
+
+		for ( const paragraph of section.intro || [] ) {
+			node.appendChild( make( 'p', 'khfd-section__text', paragraph ) );
 		}
 
 		if ( section.rows && section.rows.length ) {
@@ -665,46 +906,6 @@ export function createPanel( options ) {
 	}
 
 	/**
-	 * The scan status line.
-	 *
-	 * @param {Object} state   Session state.
-	 * @param {Object} summary Which Doctors ran and finished.
-	 * @return {string} Text.
-	 */
-	function statusText( state, summary ) {
-		if ( SESSION_STATE.CHECKING === state.state ) {
-			return t( 'status.checking' );
-		}
-
-		if ( SESSION_STATE.FAILED === state.state ) {
-			return t( 'status.failed' );
-		}
-
-		if ( SESSION_STATE.COMPLETE !== state.state ) {
-			return t( 'status.waiting' );
-		}
-
-		if ( state.stale ) {
-			return t( 'stale.viewport' );
-		}
-
-		// A scan that found three things and could not finish two checks has not
-		// completed, whatever the three things were. Saying "Scan complete" over
-		// the top of two failed rows would make the failure look like a detail.
-		if ( state.findings.length ) {
-			return summary.unfinished.length
-				? t( 'status.issuesIncomplete', strings.number( state.findings.length ) )
-				: t( 'status.issues', strings.number( state.findings.length ) );
-		}
-
-		if ( summary.unfinished.length ) {
-			return t( 'status.incomplete' );
-		}
-
-		return summary.ran.length ? t( 'status.noIssues' ) : t( 'empty.noChecks' );
-	}
-
-	/**
 	 * The empty state.
 	 *
 	 * This is the one place a diagnostic can quietly lie. It may only say
@@ -736,6 +937,12 @@ export function createPanel( options ) {
 				if ( summary.skipped.length ) {
 					lines.push( [ 'khfd-empty__text', t( 'empty.notRun', titles( summary.skipped ) ) ] );
 				}
+
+				// What a clean result does not cover, as the two things to do
+				// next: a scan is one width and one state of the page, and the
+				// usual "but it breaks on my phone" is a different width or a
+				// menu that was closed.
+				lines.push( [ 'khfd-empty__next', t( 'empty.nextTitle' ) ], [ 'khfd-empty__tip', t( 'empty.nextWidth' ) ], [ 'khfd-empty__tip', t( 'empty.nextState' ) ] );
 			} else {
 				lines.push( [ 'khfd-empty__text', t( 'empty.noChecks' ) ] );
 			}
@@ -813,6 +1020,51 @@ export function createPanel( options ) {
 		},
 
 		announce,
+		avoid,
+		nudge,
+
+		/** Opens a folded panel: a new inspection is shown, not hidden. */
+		unfold: () => fold( false ),
+		setMode,
+		slot,
+		useFoot,
+
+		compareSlot,
+		compareOpen,
+
+		/**
+		 * Presses a finding card's Show on page, for the comparison: the same
+		 * control, so the same highlight, message and announcement.
+		 *
+		 * @param {string} id Finding id.
+		 * @return {boolean} Whether the card has one.
+		 */
+		showFinding( id ) {
+			const trigger = findings.querySelector( '.khfd-actions [data-action="show"][data-finding="' + id + '"]' );
+
+			if ( trigger ) {
+				trigger.click();
+			}
+
+			return !! trigger;
+		},
+
+		/** The panel's own building blocks, for Inspect element. */
+		ui: { make, button, confidence, toggle: toggleDetails, section: ( view ) => renderSection( null, view ) },
+
+		/**
+		 * Brings one finding's card into view inside the panel and focuses it.
+		 *
+		 * @param {string} id Finding id.
+		 */
+		focusFinding( id ) {
+			const trigger = findings.querySelector( '[data-action="copy"][data-finding="' + id + '"]' );
+
+			if ( trigger ) {
+				body.scrollTop += trigger.closest( '.khfd-finding' ).getBoundingClientRect().top - body.getBoundingClientRect().top;
+				trigger.focus( { preventScroll: true } );
+			}
+		},
 
 		/**
 		 * Renders a session state.
@@ -822,15 +1074,24 @@ export function createPanel( options ) {
 		render( state ) {
 			current = state;
 
-			const summary = {
-				ran: state.doctors.filter( ( doctor ) => DOCTOR_STATE.COMPLETE === doctor.state ),
-				unfinished: state.doctors.filter( ( doctor ) => DOCTOR_STATE.FAILED === doctor.state || DOCTOR_STATE.PARTIAL === doctor.state ),
-				skipped: state.doctors.filter( ( doctor ) => DOCTOR_STATE.SKIPPED === doctor.state ),
-			};
+			const summary = summarize( state );
+			const checking = SESSION_STATE.CHECKING === state.state;
 
-			setText( status, statusText( state, summary ) );
+			setText( status, statusText( state, summary, strings ) );
 			panel.setAttribute( 'data-scan', scanState( state, summary ) );
-			rescan.setAttribute( 'aria-disabled', SESSION_STATE.CHECKING === state.state ? 'true' : 'false' );
+			rescan.setAttribute( 'aria-disabled', checking ? 'true' : 'false' );
+
+			// A report needs a finished scan to describe. A new scan clears the
+			// last copy's message and fallback, which described the last scan.
+			if ( checking && ! lender && 'false' === reportButton.getAttribute( 'aria-disabled' ) ) {
+				reportLine.hidden = true;
+				reportManual.hidden = true;
+				reportManual.value = '';
+			}
+
+			if ( ! lender ) {
+				reportButton.setAttribute( 'aria-disabled', String( ! reportReady() ) );
+			}
 
 			const measured = state.context && state.context.viewport;
 
@@ -841,13 +1102,26 @@ export function createPanel( options ) {
 
 				if ( ! item ) {
 					const spot = make( 'span', 'khfd-doctor__mark' );
+					const symptom = symptomText( doctor, strings );
+					const name = make( 'span', 'khfd-doctor__name' );
 
 					spot.setAttribute( 'aria-hidden', 'true' );
+
+					// Symptom first, in the words a site owner would use, and
+					// the Doctor's name under it: the name is how the docs and
+					// the copied details refer to the check.
+					if ( symptom ) {
+						name.appendChild( make( 'span', 'khfd-doctor__symptom', symptom ) );
+						name.appendChild( document.createTextNode( ' ' ) );
+						name.appendChild( make( 'span', 'khfd-doctor__id', doctor.title ) );
+					} else {
+						name.textContent = doctor.title;
+					}
 
 					item = make( 'li', 'khfd-doctor' );
 					item.setAttribute( 'data-doctor', doctor.id );
 					item.appendChild( spot );
-					item.appendChild( make( 'span', 'khfd-doctor__name', doctor.title ) );
+					item.appendChild( name );
 					item.appendChild( make( 'span', 'khfd-doctor__state' ) );
 					doctors.appendChild( item );
 					doctorItems.set( doctor.id, item );
@@ -858,7 +1132,7 @@ export function createPanel( options ) {
 				// the same state to the session and two different marks here, so
 				// the stylesheet is told which of the two this is.
 				item.setAttribute( 'data-issues', doctor.findings.length ? '1' : '0' );
-				setText( item.querySelector( '.khfd-doctor__state' ), doctorLabel( doctor ) );
+				setText( item.querySelector( '.khfd-doctor__state' ), doctorStateText( doctor, strings ) );
 			}
 
 			if ( state.findings !== renderedFindings ) {

@@ -16,6 +16,13 @@
  * produces confident, wrong answers about precisely the elements a diagnostic
  * tool is asked about most.
  *
+ * The rule holds at every step of the walk, not only for the element itself.
+ * A link inside a fixed navigation overlay inside an `overflow: hidden` Cover
+ * block escapes the Cover's clipping because the *overlay* does: so whenever
+ * the walk reaches a fixed or absolute box, it jumps straight to that box's
+ * containing block and skips everything in between (1.1.0 M4b, CLIP-ESC-01
+ * to 07).
+ *
  * Layout containment is recorded along the way without clipping anything: a
  * layout-contained ancestor paints its overflowing descendants but keeps them
  * out of every scroll extent above it, which is a fact Viewport cannot get from
@@ -34,6 +41,10 @@
  * @return {Object} The service.
  */
 export function createClipChain( styles, geometry, ancestors, scrollContainers, containingBlocks, instruments ) {
+	// Where each out-of-flow box on a walk jumps to, shared by every walk in
+	// this scan: a fixed header is an ancestor of everything in it.
+	const jumps = new Map();
+
 	return {
 		/**
 		 * The clip chain for one element.
@@ -51,38 +62,45 @@ export function createClipChain( styles, geometry, ancestors, scrollContainers, 
 
 			const rectOf = options && options.rectOf ? options.rectOf : ( node ) => geometry.rect( node );
 			const own = rect || geometry.rect( element );
-			const position = styles.of( element ).position;
 			const chain = ancestors.chain( element );
 			const clippers = [];
 			const barriers = [];
 
 			let visible = own;
-			let escaping = false;
-			let boundary = null;
+			// Where the walk resumes after an out-of-flow box: its containing
+			// block, or null for the viewport, above which nothing clips.
+			let resume;
 
-			// A positioned element escapes the clipping of everything below its
-			// containing block. Work out where that is before walking.
-			if ( 'fixed' === position ) {
-				const containingBlock = containingBlocks.forFixed( element );
+			/**
+			 * Starts a jump when a box on the walk is positioned out of flow.
+			 *
+			 * @param {Element} node The element, or an ancestor on the walk.
+			 */
+			const leave = ( node ) => {
+				if ( ! jumps.has( node ) ) {
+					const position = styles.of( node ).position;
 
-				boundary = containingBlock.element;
-				escaping = true;
-			} else if ( 'absolute' === position ) {
-				const containingBlock = containingBlocks.forAbsolute( element );
+					jumps.set( node, 'fixed' === position ? containingBlocks.forFixed( node ).element : 'absolute' === position ? containingBlocks.forAbsolute( node ).element : undefined );
+				}
 
-				boundary = containingBlock.element;
-				escaping = true;
-			}
+				resume = jumps.get( node );
+			};
+
+			leave( element );
 
 			for ( const ancestor of chain ) {
-				if ( escaping ) {
-					if ( ancestor !== boundary ) {
+				if ( null === resume ) {
+					break;
+				}
+
+				if ( resume ) {
+					if ( ancestor !== resume ) {
 						continue;
 					}
 
 					// The containing block itself clips, and so does everything
-					// above it.
-					escaping = false;
+					// on its own walk upwards.
+					resume = undefined;
 				}
 
 				const facts = scrollContainers.facts( ancestor );
@@ -92,6 +110,7 @@ export function createClipChain( styles, geometry, ancestors, scrollContainers, 
 				}
 
 				if ( ! facts.clipsX && ! facts.clipsY ) {
+					leave( ancestor );
 					continue;
 				}
 
@@ -131,6 +150,7 @@ export function createClipChain( styles, geometry, ancestors, scrollContainers, 
 				}
 
 				visible = next;
+				leave( ancestor );
 			}
 
 			const inViewport = visible ? geometry.intersect( visible, geometry.viewportRect() ) : null;
@@ -147,7 +167,6 @@ export function createClipChain( styles, geometry, ancestors, scrollContainers, 
 				barriers,
 				fullyClipped: null === visible,
 				outsideViewport: null === inViewport,
-				escapedClippingOf: boundary,
 			};
 		},
 	};

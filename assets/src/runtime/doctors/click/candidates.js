@@ -110,7 +110,7 @@ export function kindOf( element, tag ) {
  * @param {Element} element The control.
  * @return {string|null} disabled, inert, or null.
  */
-function unavailable( element ) {
+export function unavailable( element ) {
 	// `:disabled` covers the attribute and a disabled fieldset around it.
 	if ( element.matches( ':disabled' ) || element.closest( '[aria-disabled="true"]' ) ) {
 		return 'disabled';
@@ -130,7 +130,7 @@ function unavailable( element ) {
  * @param {Element} element A control that computes pointer-events: none.
  * @return {Element} The element it comes from.
  */
-function pointerSource( scan, element ) {
+export function pointerSource( scan, element ) {
 	let source = element;
 
 	for ( const ancestor of scan.ancestors.chain( element ) ) {
@@ -158,7 +158,7 @@ function pointerSource( scan, element ) {
  * @param {Object} visible The clip-chain rectangle that survives in the viewport.
  * @return {Array<Object>} Surfaces.
  */
-function surfacesOf( scan, entry, visible ) {
+export function surfacesOf( scan, entry, visible ) {
 	const min = threshold( 'clickMinSurfacePx' );
 	let boxes = [ entry.rect ];
 

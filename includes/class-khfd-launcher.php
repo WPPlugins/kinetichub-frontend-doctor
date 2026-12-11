@@ -53,10 +53,14 @@ class KHFD_Launcher {
 			return;
 		}
 
+		// The icon is for WordPress's phone-width admin bar, where every item is
+		// a 52px icon and its label is hidden visually (core's .ab-label) but
+		// still names the link. On a wider screen the icon is hidden and the
+		// item reads as text, as it always has.
 		$bar->add_node(
 			array(
 				'id'    => self::NODE_ID,
-				'title' => esc_html__( 'Scan This Page', 'kinetichub-frontend-doctor' ),
+				'title' => '<span class="ab-icon" aria-hidden="true"></span><span class="ab-label">' . esc_html__( 'Scan This Page', 'kinetichub-frontend-doctor' ) . '</span>',
 				'href'  => admin_url( 'tools.php?page=' . KHFD_MENU_SLUG ),
 				'meta'  => array(
 					'title' => esc_attr__( 'Run KineticHub Frontend Doctor on this page', 'kinetichub-frontend-doctor' ),
@@ -79,5 +83,33 @@ class KHFD_Launcher {
 		}
 
 		$this->assets->enqueue_launcher();
+
+		// Attached to core's own admin-bar stylesheet: printed only where that
+		// is, after it in the cascade, and without a request of its own.
+		wp_add_inline_style( 'admin-bar', self::css() );
+	}
+
+	/**
+	 * The admin-bar rules for the node.
+	 *
+	 * At 782px and below WordPress hides every top-level item it does not know
+	 * (`#wp-toolbar > ul > li { display: none }`), which in 1.0.0 took Scan This
+	 * Page off every phone. This brings the item back as one more 52px icon,
+	 * drawn as a mask in the bar's own text colour so it follows the admin
+	 * colour scheme and the hover state like core's icons do.
+	 *
+	 * @return string CSS.
+	 */
+	public static function css() {
+		$id   = '#wpadminbar #wp-admin-bar-' . self::NODE_ID;
+		$mark = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cmask id='m'%3E%3Crect width='48' height='48' fill='%23fff'/%3E%3Ccircle cx='32' cy='31.5' r='12.7'/%3E%3C/mask%3E%3Cg fill='none' stroke='%23000' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg mask='url(%23m)'%3E%3Crect x='3.5' y='5.5' width='28' height='26' rx='4.8'/%3E%3Cpath d='M1.5 23.5h6.1l2.9-6.8 3.6 13.8 3.1-9.4 2.3 2.4h2.4'/%3E%3C/g%3E%3Ccircle cx='32' cy='31.5' r='10'/%3E%3Cpath d='M32 17v2.7M32 43.3V46M17.5 31.5h2.7M43.8 31.5h2.7'/%3E%3C/g%3E%3Ccircle cx='32' cy='31.5' r='3.4'/%3E%3C/svg%3E\") center/contain no-repeat";
+
+		return $id . ' .ab-icon{display:none}'
+			. '@media screen and (max-width:782px){'
+			. '#wpadminbar li#wp-admin-bar-' . self::NODE_ID . '{display:block}'
+			. $id . '>.ab-item{width:52px;padding:0}'
+			. $id . ' .ab-icon{display:block;width:52px;height:46px;margin:0}'
+			. $id . ' .ab-icon:before{content:"";display:block;width:30px;height:30px;margin:8px auto 0;background-color:currentColor;-webkit-mask:' . $mark . ';mask:' . $mark . '}'
+			. '}';
 	}
 }

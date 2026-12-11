@@ -36,6 +36,7 @@
 import { threshold } from '../../config/thresholds.js';
 import { stickyAnalysis } from './analysis.js';
 import { stickyCss, constraintCss, recommendationFor } from './evidence.js';
+import { stickyAncestor } from './ancestor.js';
 import { px, named, plainItems } from '../../model/evidence.js';
 
 /** How many other sticky elements sharing one constraint are named on a card. A reading limit. */
@@ -169,7 +170,8 @@ function stickyFinding( scan, strings, owner ) {
 	const constraint = constraintOf( candidate );
 	const css = stickyCss( candidate, rule );
 	const constraintItems = constraintCss( candidate );
-	const recommendation = recommendationFor( candidate, rule );
+	const ancestor = 'sticky.no-travel' === rule ? stickyAncestor( scan, candidate ) : null;
+	const recommendation = ancestor ? 'stickyAncestor' : recommendationFor( candidate, rule );
 
 	// Which sentence the reader sees first. It says what is happening, in the
 	// words somebody would use about their own site, and never names a CSS
@@ -265,6 +267,17 @@ function stickyFinding( scan, strings, owner ) {
 			// something else is wrong, knowing there are two scroll contexts in
 			// play is usually the thing that explains it.
 			nested: candidate.nested ? { identity: named( identity.of( candidate.nested.element ) ) } : null,
+			// Measured, offered as something to test: the nearest box above the
+			// element that would have room if it carried the offset instead.
+			ancestor: ancestor
+				? {
+						identity: named( identity.of( ancestor.element ) ),
+						holder: ancestor.holder ? named( identity.of( ancestor.holder ) ) : null,
+						capacity: px( ancestor.capacity ),
+						edge: best.insetEdge,
+						inset: best.inset,
+				  }
+				: null,
 			also: owner.also.slice( 0, MAX_ALSO ).map( ( item ) => ( { label: identity.of( item.element ).label } ) ),
 			adminBar: scan.context.adminBar.present ? { offset: px( scan.context.adminBar.offset ) } : null,
 			viewport: { width: scan.context.viewport.width, height: scan.context.viewport.height },

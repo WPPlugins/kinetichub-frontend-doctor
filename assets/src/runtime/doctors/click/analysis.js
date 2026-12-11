@@ -91,6 +91,29 @@ function intentional( candidate ) {
 }
 
 /**
+ * Why Scan stays silent about a control none of whose sampled points reach
+ * it, if it does: Inspect element asks, so that it never makes a fault out of
+ * something Scan leaves out on purpose (1.1.0 M4b).
+ *
+ * @param {Object} scan      Scan context.
+ * @param {Object} candidate The control: element, entry.rect, clip.visibleRect,
+ *                           noPointer and pointerSource.
+ * @param {Object} result    Its sampling.
+ * @return {string|null} 'intended', 'modal', 'scroll', or null when Scan reports it.
+ */
+export function quietReason( scan, candidate, result ) {
+	if ( candidate.noPointer ) {
+		return intentional( candidate ) ? 'intended' : null;
+	}
+
+	if ( modalScope( scan ).behind( candidate, result ) ) {
+		return 'modal';
+	}
+
+	return coverage( scan, candidate, result, new Map() ).permanent ? null : 'scroll';
+}
+
+/**
  * Does the work.
  *
  * @param {Object} scan Scan context.

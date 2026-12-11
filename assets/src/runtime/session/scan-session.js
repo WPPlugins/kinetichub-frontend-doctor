@@ -76,6 +76,11 @@ export function createScanSession( options ) {
 			findings: outcome ? outcome.findings : [],
 			dropped: outcome ? outcome.dropped : [],
 			context: outcome ? outcome.context : null,
+			// What the scan measured every element at, and the page facts the
+			// Doctors offered: a comparison reads these, never the page as it
+			// is later (khfd-compare.js).
+			snapshot: outcome ? outcome.snapshot || null : null,
+			facts: outcome ? outcome.facts || {} : {},
 			error: outcome ? outcome.error || null : null,
 			stale,
 		};
@@ -163,9 +168,24 @@ export function createScanSession( options ) {
 				}
 
 				const arbitrated = arbiter.arbitrate( findings );
+				const facts = {};
+
+				// Facts are context, never findings: one that throws is left out
+				// and takes nothing else with it.
+				for ( const doctor of registry.all() ) {
+					if ( doctor.facts && false !== doctor.available ) {
+						try {
+							facts[ doctor.id ] = doctor.facts( scanContext );
+						} catch {
+							instruments.note( 'facts failed', { doctor: doctor.id } );
+						}
+					}
+				}
 
 				outcome = {
 					context,
+					snapshot,
+					facts,
 					snapshotCount: snapshot.count,
 					snapshotDuration: snapshot.duration,
 					findings: arbitrated.findings,

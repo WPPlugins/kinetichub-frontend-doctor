@@ -1,0 +1,252 @@
+/*
+ * Inspect element.
+ *
+ * Loaded with its bundle into the same shadow root as the panel, after the
+ * panel's own stylesheet, so it uses the same tokens and adds only what the
+ * mode needs: the picking layer, the element card, and the phone states. The
+ * outline colours on the page are the overlay's own - cyan and solid for the
+ * inspected element, orange and dashed for whatever takes its clicks.
+ */
+
+/*
+ * The picking layer: over the page, under the panel. It takes the pointer so
+ * the page does not; touch-action stays auto so a swipe still scrolls.
+ */
+.khfd-catcher {
+	position: fixed;
+	inset: 0;
+	z-index: 1;
+	pointer-events: auto;
+	cursor: crosshair;
+	touch-action: auto;
+}
+
+/*
+ * Move panel and Done are for picking. On a wider screen the head has Move
+ * already; on a phone, while picking, this bar is all there is of the panel.
+ */
+:not([data-picking]) > .khfd-inspect > .khfd-statusbar > button {
+	display: none;
+}
+
+@media (min-width: 601px) {
+	.khfd-inspect > .khfd-statusbar > [data-do="move"] {
+		display: none;
+	}
+}
+
+/* The hover preview is the overlay's own box, without its entrance. */
+.khfd-layer[data-picking] .khfd-highlight {
+	animation: none;
+}
+
+/*
+ * Its tag: name, selector and size, and a second line when it covers a
+ * control. Lines break only where the tag breaks them: a long selector is cut
+ * short with an ellipsis, never wrapped a letter at a time beside a small box.
+ * It may be wider than a small box, never wider than the screen.
+ */
+.khfd-layer[data-picking] .khfd-highlight__label {
+	max-width: min(440px, 92vw);
+	white-space: pre;
+}
+
+.khfd-more {
+	display: none;
+}
+
+/* ------------------------------------------------------------ the card */
+
+.khfd-element {
+	margin: var(--khfd-space-5) var(--khfd-space-6);
+}
+
+/*
+ * Verdicts and checks are coloured by --khfd-tone, which index.js sets to one
+ * of the panel's colour tokens: warning for the two things Click Doctor also
+ * reports, notice for facts, clean for a confirmed pass, subtle for what was
+ * not measured. The words say the same, so colour is never alone.
+ */
+.khfd-verdict {
+	margin: var(--khfd-space-5) 0;
+	padding: 10px 12px;
+	border-inline-start: 3px solid var(--khfd-tone);
+	border-radius: var(--khfd-radius-md);
+	background: var(--khfd-surface-raised);
+}
+
+.khfd-verdict b {
+	color: var(--khfd-tone);
+}
+
+.khfd-verdict__note {
+	margin: var(--khfd-space-3) 0 0;
+	color: var(--khfd-text-muted);
+}
+
+.khfd-element h3 small {
+	color: var(--khfd-text-subtle);
+	font-size: var(--khfd-size-micro);
+	font-weight: 400;
+}
+
+/*
+ * Why the layer on top paints on top: inferred, so it sits apart from the
+ * verdict, in the neutral surface, with its Likely chip. The ladder is the
+ * stacking tree reduced to the boxes that decide it: indented by depth, the
+ * winning side marked by the accent line, this element's side by the subtle one.
+ */
+.khfd-why {
+	margin: 0 0 var(--khfd-space-5);
+	padding: 10px 12px;
+	border: 1px dashed var(--khfd-border);
+	border-radius: var(--khfd-radius-md);
+	font-size: var(--khfd-size-meta);
+}
+
+.khfd-why p {
+	margin: 0 0 var(--khfd-space-3);
+}
+
+.khfd-why__note {
+	color: var(--khfd-text-subtle);
+	font-size: var(--khfd-size-micro);
+}
+
+.khfd-why .khfd-why__toggle {
+	margin: 0 0 var(--khfd-space-3);
+	font-size: var(--khfd-size-micro);
+}
+
+.khfd-ladder {
+	display: grid;
+	gap: 2px;
+	margin: 0 0 var(--khfd-space-3);
+	padding: 0;
+	list-style: none;
+}
+
+.khfd-ladder__step {
+	padding-inline-start: calc(var(--khfd-depth) * 14px + 6px);
+	border-inline-start: 3px solid var(--khfd-border);
+	line-height: 1.35;
+}
+
+.khfd-ladder__step[data-role="top"] {
+	border-inline-start-color: var(--khfd-warning);
+}
+
+.khfd-ladder__step[data-role="under"] {
+	border-inline-start-color: var(--khfd-accent-line);
+}
+
+.khfd-ladder__step code {
+	margin-inline-end: var(--khfd-space-3);
+	font-size: var(--khfd-size-micro);
+	overflow-wrap: anywhere;
+}
+
+.khfd-ladder__step span {
+	color: var(--khfd-text-muted);
+	font-size: var(--khfd-size-micro);
+}
+
+.khfd-checks {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: var(--khfd-space-3);
+	padding: 0;
+	list-style: none;
+}
+
+.khfd-check {
+	display: flex;
+	align-items: center;
+	gap: var(--khfd-space-4);
+	padding: 7px 9px;
+	border: 1px solid var(--khfd-border);
+	border-radius: 6px;
+	background: var(--khfd-surface-raised);
+	color: var(--khfd-text-muted);
+	font-size: var(--khfd-size-meta);
+	line-height: 1.25;
+}
+
+.khfd-check b {
+	display: block;
+	color: var(--khfd-text);
+	font-size: var(--khfd-size-body);
+}
+
+/* A tick, "!", "i" or a dash (view.js): a shape as well as a colour. */
+.khfd-check i {
+	width: 1em;
+	color: var(--khfd-tone);
+	font-style: normal;
+	font-weight: 800;
+	text-align: center;
+}
+
+.khfd-boxes {
+	display: grid;
+	gap: 3px;
+	margin: var(--khfd-space-5) 0 0;
+}
+
+.khfd-boxes p {
+	margin: 0;
+	color: var(--khfd-text-subtle);
+	font-size: var(--khfd-size-micro);
+}
+
+.khfd-boxes .khfd-button {
+	font: 400 var(--khfd-size-micro) / 1.4 var(--khfd-mono);
+	text-align: start;
+	overflow-wrap: anywhere;
+}
+
+.khfd-boxes [aria-current] {
+	border-color: var(--khfd-accent-line);
+	color: var(--khfd-accent-strong);
+}
+
+/* ---------------------------------------------------------------- phone */
+
+@media (max-width: 600px) {
+	/*
+	 * Picking: the panel gives the screen back, down to its status bar - what
+	 * to do, and Done.
+	 */
+	.khfd-panel[data-picking] > :not(.khfd-inspect),
+	.khfd-panel[data-picking] .khfd-inspect > :not(.khfd-statusbar) {
+		display: none;
+	}
+
+	/*
+	 * After a tap: a short sheet with the verdict and three actions, so Pick
+	 * another is always one tap away. Details opens the rest.
+	 */
+	.khfd-panel[data-mode="inspect"][data-sheet="short"] {
+		max-height: 52%;
+	}
+
+	[data-mode="inspect"][data-sheet="short"] :is(.khfd-checks, .khfd-boxes, .khfd-why, .khfd-sources, .khfd-verdict__note, .khfd-details-toggle, .khfd-details, .khfd-foot, .khfd-statusbar, .khfd-actions .khfd-button--primary) {
+		display: none;
+	}
+
+	[data-sheet="short"] .khfd-more {
+		display: block;
+	}
+}
+
+@media (forced-colors: active) {
+	.khfd-verdict,
+	.khfd-check,
+	.khfd-why {
+		border: 1px solid CanvasText;
+	}
+
+	.khfd-ladder__step {
+		border-inline-start-color: CanvasText;
+	}
+}

@@ -1,5 +1,5 @@
 /*!
- * KineticHub Frontend Doctor 1.0.0 - launcher
+ * KineticHub Frontend Doctor 1.1.0 - launcher
  * https://getkinetichub.com/
  * Licensed GPLv2 or later.
  */

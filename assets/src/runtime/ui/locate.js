@@ -98,7 +98,7 @@ function visibleBand( rect, avoid ) {
  * @param {Element|null} avoid The panel.
  * @return {boolean} Whether a scroll was started.
  */
-function scrollIfNeeded( rect, avoid ) {
+export function scrollIfNeeded( rect, avoid ) {
 	const band = visibleBand( rect, avoid );
 
 	if ( Math.min( rect.bottom, band.bottom ) > Math.max( rect.top, band.top ) ) {
@@ -184,6 +184,34 @@ function showSticky( overlay, strings, element, finding, contributor ) {
 			Math.abs( range( related.scrollHeight, related.clientHeight ) - context.scrollRangeY ) > tolerance )
 		? CHANGED
 		: null;
+}
+
+/**
+ * Draws a scroll lock: the element scrolling is turned off on, labelled, with
+ * how much of the page is out of reach. The page is not scrolled to it - the
+ * element is html or body, and the lock is about the page as it stands.
+ *
+ * A lock that has since been released (each quoted declaration read again on
+ * the element it was quoted from) is the page changing.
+ *
+ * @param {Object}  overlay     The overlay.
+ * @param {Object}  strings     Strings.
+ * @param {Element} element     html or body.
+ * @param {Object}  finding     The finding.
+ * @param {Object}  contributor Its contributor entry.
+ * @return {string|null} A strings key when the page has changed, or null.
+ */
+function showLock( overlay, strings, element, finding, contributor ) {
+	overlay.highlight( element, 'primary', strings.t( 'lock.viz.element' ) );
+	overlay.marker( element, strings.t( 'lock.viz.hidden', strings.px( finding.evidence.hidden ) ) );
+
+	const held = contributor.evidence.items.every( ( item ) => {
+		const node = 'body' === item.note ? document.body : document.documentElement;
+
+		return !! node && window.getComputedStyle( node ).getPropertyValue( item.property ) === item.value;
+	} );
+
+	return held ? null : CHANGED;
 }
 
 /**
@@ -440,9 +468,14 @@ export function createLocator( options ) {
 			// bring it out from under the panel, it can only move the page. A
 			// hidden landing is about where the page is: scrolling would move
 			// the page away from the very state being shown.
-			const pinned = finding && ( 'floating' === finding.doctor || 'anchor.obscured' === finding.ruleId );
+			const lock = !! contributor.evidence && !! contributor.evidence.lock;
+			const pinned = lock || ( finding && ( 'floating' === finding.doctor || 'anchor.obscured' === finding.ruleId ) );
 			const scrolled = pinned ? false : scrollIfNeeded( rect, avoid );
 			const evidence = contributor.evidence;
+
+			if ( lock ) {
+				return { status: 'shown', scrolled, note: showLock( overlay, strings, element, finding, contributor ) };
+			}
 
 			if ( finding && 'anchor' === finding.doctor ) {
 				return { status: 'shown', scrolled, note: showAnchor( overlay, strings, exclusion, element, finding, contributor ) };

@@ -183,13 +183,18 @@ function read( scan, candidate, stack ) {
 /**
  * Samples one control.
  *
- * @param {Object} scan      Scan context.
- * @param {Object} candidate The control.
+ * A scan stops at the first point that reaches the control. Inspect element
+ * asks about one element and wants the whole picture, so it passes `every`
+ * and gets a count of the points that reached it as well.
+ *
+ * @param {Object}  scan      Scan context.
+ * @param {Object}  candidate The control.
+ * @param {boolean} [every]   Sample every point rather than stopping at the first reach.
  * @return {Object} What happened at each point that was not reached.
  */
-export function sample( scan, candidate ) {
+export function sample( scan, candidate, every ) {
 	const { points, pitch } = samplePoints( candidate.surfaces );
-	const result = { sampled: 0, reached: false, blocked: [], passed: [], chrome: 0, pitch };
+	const result = { sampled: 0, reached: false, hits: 0, blocked: [], passed: [], chrome: 0, pitch };
 
 	for ( const point of points ) {
 		result.sampled++;
@@ -202,10 +207,12 @@ export function sample( scan, candidate ) {
 
 		if ( 'reached' === reading.state ) {
 			result.reached = true;
-			break;
-		}
+			result.hits++;
 
-		if ( 'blocked' === reading.state ) {
+			if ( ! every ) {
+				break;
+			}
+		} else if ( 'blocked' === reading.state ) {
 			result.blocked.push( { x: point.x, y: point.y, cover: reading.cover } );
 		} else if ( 'passed' === reading.state && reading.cover.length ) {
 			result.passed.push( { x: point.x, y: point.y, top: reading.cover[ 0 ] } );

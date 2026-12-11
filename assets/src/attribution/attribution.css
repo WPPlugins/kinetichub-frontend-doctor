@@ -1,0 +1,38 @@
+/*
+ * Where the CSS comes from, on an Inspector card.
+ *
+ * Built from the card's own parts: each group is a .khfd-why box with its
+ * note, the evidence is .khfd-details with .khfd-section and .khfd-rows, and
+ * confidence is the panel's read-out (Unknown and Unavailable light no step).
+ * Only the list and its long words need rules of their own.
+ */
+
+.khfd-sources {
+	margin: 0 0 var(--khfd-space-5);
+	font-size: var(--khfd-size-meta);
+	overflow-wrap: anywhere;
+}
+
+.khfd-src__group {
+	font-weight: 600;
+}
+
+.khfd-src__list {
+	display: grid;
+	gap: var(--khfd-space-3);
+	margin: 0 0 var(--khfd-space-3);
+	padding: 0;
+	list-style: none;
+}
+
+.khfd-src__list li {
+	display: grid;
+	gap: 2px;
+}
+
+.khfd-src__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--khfd-space-3);
+}

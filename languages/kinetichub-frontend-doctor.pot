@@ -2,149 +2,174 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: KineticHub Frontend Doctor 1.0.0\n"
+"Project-Id-Version: KineticHub Frontend Doctor 1.1.0\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-09-23 13:46+0000\n"
+"POT-Creation-Date: 2026-12-11 18:12+0000\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: scripts/make-pot.js\n"
 "X-Domain: kinetichub-frontend-doctor\n"
 
-#: includes/class-khfd-admin.php:58
-#: includes/class-khfd-strings.php:30
+#: includes/class-khfd-admin.php:53
+msgid "Get started"
+msgstr ""
+
+#: includes/class-khfd-admin.php:79
+#: includes/class-khfd-strings.php:33
 msgid "KineticHub Frontend Doctor"
 msgstr ""
 
-#: includes/class-khfd-admin.php:59
+#: includes/class-khfd-admin.php:80
+#: includes/class-khfd-strings.php:34
 msgid "Frontend Doctor"
 msgstr ""
 
-#: includes/class-khfd-admin.php:116
+#: includes/class-khfd-admin.php:137
 msgid "Available"
 msgstr ""
 
-#: includes/class-khfd-admin.php:120
-#: includes/class-khfd-strings.php:47
+#: includes/class-khfd-admin.php:141
+#: includes/class-khfd-strings.php:63
 msgid "Viewport Doctor"
 msgstr ""
 
-#: includes/class-khfd-admin.php:122
-msgid "Finds the element that is making the page scroll sideways."
+#: includes/class-khfd-admin.php:142
+msgid "Page scrolls sideways, or will not scroll"
 msgstr ""
 
-#: includes/class-khfd-admin.php:127
-#: includes/class-khfd-strings.php:48
+#: includes/class-khfd-admin.php:144
+msgid "Finds the element that is making the page scroll sideways, and scrolling left turned off when no popup is open."
+msgstr ""
+
+#: includes/class-khfd-admin.php:149
+#: includes/class-khfd-strings.php:64
 msgid "Sticky Doctor"
 msgstr ""
 
-#: includes/class-khfd-admin.php:129
+#: includes/class-khfd-admin.php:150
+msgid "Sticky header or sidebar not sticking"
+msgstr ""
+
+#: includes/class-khfd-admin.php:152
 msgid "Explains why a sticky header or sidebar is not sticking."
 msgstr ""
 
-#: includes/class-khfd-admin.php:134
-#: includes/class-khfd-strings.php:49
+#: includes/class-khfd-admin.php:157
+#: includes/class-khfd-strings.php:65
 msgid "Click Doctor"
 msgstr ""
 
-#: includes/class-khfd-admin.php:136
+#: includes/class-khfd-admin.php:158
+msgid "Button or link cannot be clicked"
+msgstr ""
+
+#: includes/class-khfd-admin.php:160
 msgid "Finds what is sitting on top of a button or link and swallowing the click."
 msgstr ""
 
-#: includes/class-khfd-admin.php:141
-#: includes/class-khfd-strings.php:50
+#: includes/class-khfd-admin.php:165
+#: includes/class-khfd-strings.php:66
 msgid "Floating UI Inspector"
 msgstr ""
 
-#: includes/class-khfd-admin.php:143
+#: includes/class-khfd-admin.php:166
+msgid "Floating widgets covering each other"
+msgstr ""
+
+#: includes/class-khfd-admin.php:168
 msgid "Finds floating buttons, bars and widgets sitting on top of each other."
 msgstr ""
 
-#: includes/class-khfd-admin.php:148
-#: includes/class-khfd-strings.php:51
+#: includes/class-khfd-admin.php:173
+#: includes/class-khfd-strings.php:67
 msgid "Anchor Doctor"
 msgstr ""
 
-#: includes/class-khfd-admin.php:150
-msgid "Checks in-page links and where they actually land."
-msgstr ""
-
-#: includes/class-khfd-admin.php:170
-#: includes/views/dashboard.php:237
-msgid "Detect"
-msgstr ""
-
-#: includes/class-khfd-admin.php:171
-msgid "The five checks measure the page as the browser has actually laid it out."
-msgstr ""
-
-#: includes/class-khfd-admin.php:175
-#: includes/views/dashboard.php:239
-msgid "Explain"
+#: includes/class-khfd-admin.php:174
+msgid "Jump link lands under the header"
 msgstr ""
 
 #: includes/class-khfd-admin.php:176
-msgid "Each finding says what is wrong in plain language, how serious it is, and how sure the evidence is."
+msgid "Checks in-page links and where they actually land."
 msgstr ""
 
-#: includes/class-khfd-admin.php:180
-#: includes/views/dashboard.php:241
-msgid "Highlight"
+#: includes/class-khfd-admin.php:196
+#: includes/views/dashboard.php:248
+msgid "Detect"
 msgstr ""
 
-#: includes/class-khfd-admin.php:181
-msgid "Show Elements draws the element involved, and whatever is acting on it, on the page itself."
-msgstr ""
-
-#: includes/class-khfd-admin.php:200
-msgid "5 Doctors"
+#: includes/class-khfd-admin.php:197
+msgid "The five checks measure the page as the browser has actually laid it out."
 msgstr ""
 
 #: includes/class-khfd-admin.php:201
-msgid "Specialized checks for common issues"
+#: includes/views/dashboard.php:250
+msgid "Explain"
 msgstr ""
 
-#: includes/class-khfd-admin.php:205
-msgid "Scan on demand"
+#: includes/class-khfd-admin.php:202
+msgid "Each finding says what is wrong in plain language, how serious it is, and how sure the evidence is."
 msgstr ""
 
 #: includes/class-khfd-admin.php:206
+#: includes/views/dashboard.php:252
+msgid "Highlight"
+msgstr ""
+
+#: includes/class-khfd-admin.php:207
+msgid "Show Elements draws the element involved, and whatever is acting on it, on the page itself."
+msgstr ""
+
+#: includes/class-khfd-admin.php:226
+msgid "5 Doctors"
+msgstr ""
+
+#: includes/class-khfd-admin.php:227
+msgid "Specialized checks for common issues"
+msgstr ""
+
+#: includes/class-khfd-admin.php:231
+msgid "Scan on demand"
+msgstr ""
+
+#: includes/class-khfd-admin.php:232
 msgid "Check any page, anytime"
 msgstr ""
 
-#: includes/class-khfd-admin.php:210
+#: includes/class-khfd-admin.php:236
 msgid "Read-only diagnostics"
 msgstr ""
 
-#: includes/class-khfd-admin.php:211
+#: includes/class-khfd-admin.php:237
 msgid "Safe and non-destructive"
 msgstr ""
 
-#: includes/class-khfd-admin.php:215
+#: includes/class-khfd-admin.php:241
 msgid "No front-end impact when idle"
 msgstr ""
 
-#: includes/class-khfd-admin.php:216
+#: includes/class-khfd-admin.php:242
 msgid "Runs only when you scan"
 msgstr ""
 
-#: includes/class-khfd-admin.php:237
+#: includes/class-khfd-admin.php:263
 msgid "Documentation"
 msgstr ""
 
-#: includes/class-khfd-admin.php:238
+#: includes/class-khfd-admin.php:264
 msgid "What each check looks for, and what to do about what it finds."
 msgstr ""
 
-#: includes/class-khfd-admin.php:243
+#: includes/class-khfd-admin.php:269
 msgid "View Plugin Page"
 msgstr ""
 
-#: includes/class-khfd-admin.php:244
+#: includes/class-khfd-admin.php:270
 msgid "Frontend Doctor on getkinetichub.com."
 msgstr ""
 
-#: includes/class-khfd-admin.php:268
+#: includes/class-khfd-admin.php:294
 msgid "You do not have permission to view this page."
 msgstr ""
 
@@ -152,1306 +177,3703 @@ msgstr ""
 msgid "Frontend Doctor could not start on this page."
 msgstr ""
 
-#: includes/class-khfd-launcher.php:59
+#: includes/class-khfd-launcher.php:63
 msgid "Scan This Page"
 msgstr ""
 
-#: includes/class-khfd-launcher.php:62
+#: includes/class-khfd-launcher.php:66
 msgid "Run KineticHub Frontend Doctor on this page"
 msgstr ""
 
-#: includes/class-khfd-strings.php:31
-msgid "Close Frontend Doctor"
-msgstr ""
-
-#: includes/class-khfd-strings.php:32
-msgid "Rescan"
-msgstr ""
-
-#: includes/class-khfd-strings.php:33
-#: includes/views/dashboard.php:181
-msgid "Checks"
-msgstr ""
-
-#: includes/class-khfd-strings.php:34
-msgid "Findings"
-msgstr ""
-
 #: includes/class-khfd-strings.php:35
-msgid "You are viewing this page as a logged-in administrator. The rendering can differ from what a visitor sees."
+msgid "Minimise panel"
+msgstr ""
+
+#: includes/class-khfd-strings.php:36
+msgid "Panel minimised. Nothing in it was lost."
 msgstr ""
 
 #: includes/class-khfd-strings.php:37
-msgid "Preparing the scan…"
+msgid "Panel restored."
 msgstr ""
 
 #: includes/class-khfd-strings.php:38
+msgid "Close Frontend Doctor"
+msgstr ""
+
+#: includes/class-khfd-strings.php:39
+msgid "Rescan"
+msgstr ""
+
+#: includes/class-khfd-strings.php:40
+#: includes/class-khfd-strings.php:528
+#: includes/views/dashboard.php:191
+msgid "Checks"
+msgstr ""
+
+#: includes/class-khfd-strings.php:41
+msgid "Findings"
+msgstr ""
+
+#: includes/class-khfd-strings.php:42
+msgid "You are viewing this page as a logged-in administrator. The rendering can differ from what a visitor sees."
+msgstr ""
+
+#: includes/class-khfd-strings.php:43
+msgid "Copy Report"
+msgstr ""
+
+#: includes/class-khfd-strings.php:44
+msgid "The whole scan as Markdown, for a ticket or an AI assistant. Nothing is sent anywhere."
+msgstr ""
+
+#: includes/class-khfd-strings.php:45
+msgid "Mode"
+msgstr ""
+
+#: includes/class-khfd-strings.php:46
+msgid "Scan page"
+msgstr ""
+
+#: includes/class-khfd-strings.php:47
+msgid "Inspect element"
+msgstr ""
+
+#: includes/class-khfd-strings.php:48
+msgid "Inspect element could not load. Scan page still works."
+msgstr ""
+
+#: includes/class-khfd-strings.php:49
+msgid "Move panel"
+msgstr ""
+
+#: includes/class-khfd-strings.php:50
+#: includes/class-khfd-strings.php:958
+msgid "Compare"
+msgstr ""
+
+#: includes/class-khfd-strings.php:51
+msgid "Compare could not load. Scan page still works."
+msgstr ""
+
+#: includes/class-khfd-strings.php:53
+msgid "Preparing the scan…"
+msgstr ""
+
+#: includes/class-khfd-strings.php:54
 msgid "Checking the page…"
 msgstr ""
 
 #. translators: %s: Number of findings in this scan.
-#: includes/class-khfd-strings.php:40
+#: includes/class-khfd-strings.php:56
 msgid "Scan complete. Findings: %s."
 msgstr ""
 
 #. translators: %s: Number of findings in this scan.
-#: includes/class-khfd-strings.php:41
+#: includes/class-khfd-strings.php:57
 msgid "Scan complete. No issues detected in this scan."
 msgstr ""
 
-#: includes/class-khfd-strings.php:42
+#: includes/class-khfd-strings.php:58
 msgid "Scan complete, but some checks could not run."
 msgstr ""
 
 #. translators: %s: Number of findings in this scan.
-#: includes/class-khfd-strings.php:44
+#: includes/class-khfd-strings.php:60
 msgid "Findings: %s. Some checks could not run."
 msgstr ""
 
 #. translators: %s: Number of findings in this scan.
-#: includes/class-khfd-strings.php:45
+#: includes/class-khfd-strings.php:61
 msgid "The scan could not run on this page."
 msgstr ""
 
-#: includes/class-khfd-strings.php:53
+#: includes/class-khfd-strings.php:68
+msgid "Sideways or locked scrolling"
+msgstr ""
+
+#: includes/class-khfd-strings.php:69
+msgid "Sticky elements not sticking"
+msgstr ""
+
+#: includes/class-khfd-strings.php:70
+msgid "Unclickable buttons and links"
+msgstr ""
+
+#: includes/class-khfd-strings.php:71
+msgid "Overlapping floating widgets"
+msgstr ""
+
+#: includes/class-khfd-strings.php:72
+msgid "Jump links that miss"
+msgstr ""
+
+#: includes/class-khfd-strings.php:74
 msgid "Waiting"
 msgstr ""
 
-#: includes/class-khfd-strings.php:54
+#: includes/class-khfd-strings.php:75
 msgid "Checking"
 msgstr ""
 
-#: includes/class-khfd-strings.php:55
+#: includes/class-khfd-strings.php:76
 msgid "Issues"
 msgstr ""
 
-#: includes/class-khfd-strings.php:56
+#: includes/class-khfd-strings.php:77
 msgid "No issues detected"
 msgstr ""
 
-#: includes/class-khfd-strings.php:57
+#: includes/class-khfd-strings.php:78
 msgid "Incomplete"
 msgstr ""
 
-#: includes/class-khfd-strings.php:58
+#: includes/class-khfd-strings.php:79
 msgid "Scan failed"
 msgstr ""
 
-#: includes/class-khfd-strings.php:59
+#: includes/class-khfd-strings.php:80
+#: includes/class-khfd-strings.php:776
 msgid "Not available"
 msgstr ""
 
-#: includes/class-khfd-strings.php:61
+#: includes/class-khfd-strings.php:82
 msgid "No issues detected in this scan."
 msgstr ""
 
-#: includes/class-khfd-strings.php:62
-msgid "Frontend Doctor did not find a reportable issue for the current page and viewport."
+#: includes/class-khfd-strings.php:83
+msgid "Frontend Doctor found nothing to report on this page at the current width."
 msgstr ""
 
 #. translators: %s: A comma-separated list of the checks that ran, for example Viewport Doctor, Sticky Doctor.
-#: includes/class-khfd-strings.php:64
+#: includes/class-khfd-strings.php:85
 msgid "Checks that ran: %s."
 msgstr ""
 
 #. translators: %s: A comma-separated list of the names of checks that did not run because they are not available, for example Click Doctor.
-#: includes/class-khfd-strings.php:66
+#: includes/class-khfd-strings.php:87
 msgid "Not available in this version: %s."
 msgstr ""
 
 #. translators: %s: A comma-separated list of the names of checks that did not run because they are not available, for example Click Doctor.
-#: includes/class-khfd-strings.php:67
+#: includes/class-khfd-strings.php:88
 msgid "Some checks could not run on this page, so this scan cannot say whether the page has issues."
 msgstr ""
 
-#: includes/class-khfd-strings.php:68
+#: includes/class-khfd-strings.php:89
 msgid "The scan could not run on this page. Nothing was checked."
 msgstr ""
 
-#: includes/class-khfd-strings.php:69
+#: includes/class-khfd-strings.php:90
 msgid "No checks are available."
 msgstr ""
 
-#: includes/class-khfd-strings.php:71
+#: includes/class-khfd-strings.php:91
+msgid "A scan measures the page as it is right now:"
+msgstr ""
+
+#: includes/class-khfd-strings.php:92
+msgid "Other screen widths can break differently. Resize the window, or open this page on a phone, and scan again."
+msgstr ""
+
+#: includes/class-khfd-strings.php:93
+msgid "Menus, pop-ups and cart drawers are only checked while open. Open one, then Rescan."
+msgstr ""
+
+#: includes/class-khfd-strings.php:95
 msgid "Viewport changed — Rescan recommended."
 msgstr ""
 
 #. translators: 1: Viewport width when the scan ran, for example 390px. 2: Current viewport width, for example 1024px.
-#: includes/class-khfd-strings.php:73
+#: includes/class-khfd-strings.php:97
 msgid "These results were measured at %1$s wide. The viewport is now %2$s wide."
 msgstr ""
 
-#: includes/class-khfd-strings.php:75
+#: includes/class-khfd-strings.php:99
 msgid "Critical"
 msgstr ""
 
-#: includes/class-khfd-strings.php:76
+#: includes/class-khfd-strings.php:100
 msgid "Warning"
 msgstr ""
 
-#: includes/class-khfd-strings.php:77
+#: includes/class-khfd-strings.php:101
 msgid "Notice"
 msgstr ""
 
-#: includes/class-khfd-strings.php:79
+#: includes/class-khfd-strings.php:103
 msgid "Confirmed"
 msgstr ""
 
-#: includes/class-khfd-strings.php:80
+#: includes/class-khfd-strings.php:104
 msgid "Likely"
 msgstr ""
 
-#: includes/class-khfd-strings.php:81
+#: includes/class-khfd-strings.php:105
 msgid "Context"
 msgstr ""
 
 #. translators: %s: A confidence label, for example Confirmed.
-#: includes/class-khfd-strings.php:84
+#: includes/class-khfd-strings.php:108
 msgid "Page condition: %s"
 msgstr ""
 
 #. translators: %s: A confidence label, for example Confirmed.
-#: includes/class-khfd-strings.php:85
-#: includes/class-khfd-strings.php:206
+#: includes/class-khfd-strings.php:109
+#: includes/class-khfd-strings.php:237
 msgid "Likely contributor"
 msgstr ""
 
-#: includes/class-khfd-strings.php:86
+#: includes/class-khfd-strings.php:110
 msgid "No specific element identified"
 msgstr ""
 
-#: includes/class-khfd-strings.php:87
+#: includes/class-khfd-strings.php:111
 msgid "Show Elements"
 msgstr ""
 
 #. translators: %s: The CSS selector or label of an element on the page. Keep the words of the Show Elements button at the start, so the name contains the visible label.
-#: includes/class-khfd-strings.php:89
+#: includes/class-khfd-strings.php:113
 msgid "Show Elements for %s"
 msgstr ""
 
 #. translators: %s: The CSS selector or label of an element on the page. Keep the words of the Show Elements button at the start, so the name contains the visible label.
-#: includes/class-khfd-strings.php:90
+#: includes/class-khfd-strings.php:114
 msgid "Copy Details"
 msgstr ""
 
-#: includes/class-khfd-strings.php:91
+#: includes/class-khfd-strings.php:115
 msgid "Technical details"
 msgstr ""
 
 #. translators: 1: CSS selector or label of an element on the page. 2: A distance in pixels, for example 38px. 3: A side of the screen, left or right.
-#: includes/class-khfd-strings.php:94
+#: includes/class-khfd-strings.php:118
 msgid "Showing %1$s. It extends %2$s past the %3$s edge of the viewport."
 msgstr ""
 
-#. translators: 1: CSS selector or label of an element on the page. 2: A distance in pixels, for example 38px. 3: A side of the screen, left or right.
-#: includes/class-khfd-strings.php:95
+#. translators: 1: CSS selector. 2: Distance in pixels.
+#: includes/class-khfd-strings.php:120
+msgid "Showing %1$s, where scrolling is turned off. %2$s of the page is below the screen."
+msgstr ""
+
+#. translators: 1: CSS selector. 2: Distance in pixels.
+#: includes/class-khfd-strings.php:121
 msgid "Highlight removed."
 msgstr ""
 
-#: includes/class-khfd-strings.php:96
+#: includes/class-khfd-strings.php:122
 msgid "Element changed since this scan. Rescan recommended."
 msgstr ""
 
-#: includes/class-khfd-strings.php:97
+#: includes/class-khfd-strings.php:123
 msgid "This element is no longer displayed. Rescan recommended."
 msgstr ""
 
-#: includes/class-khfd-strings.php:98
+#: includes/class-khfd-strings.php:124
 msgid "The viewport changed since this scan. Rescan to show current measurements."
 msgstr ""
 
-#: includes/class-khfd-strings.php:99
+#: includes/class-khfd-strings.php:125
 msgid "Page changed since this scan. Rescan recommended."
 msgstr ""
 
-#: includes/class-khfd-strings.php:101
+#: includes/class-khfd-strings.php:127
 msgid "Details copied to the clipboard."
 msgstr ""
 
-#: includes/class-khfd-strings.php:102
+#: includes/class-khfd-strings.php:128
 msgid "Copying is not available here. The details are shown below: select them and copy."
 msgstr ""
 
-#: includes/class-khfd-strings.php:103
+#: includes/class-khfd-strings.php:129
 msgid "Finding details"
 msgstr ""
 
-#: includes/class-khfd-strings.php:105
+#: includes/class-khfd-strings.php:131
 msgid "Viewport edge"
 msgstr ""
 
-#: includes/class-khfd-strings.php:107
-msgid "Horizontal overflow detected"
+#: includes/class-khfd-strings.php:133
+msgid "Page scrolls sideways"
 msgstr ""
 
 #. translators: %s: A distance in pixels, for example 38px.
-#: includes/class-khfd-strings.php:109
+#: includes/class-khfd-strings.php:135
 msgid "Something on this page is wider than the screen, so the page can be scrolled sideways by %s."
 msgstr ""
 
 #. translators: %s: A distance in pixels, for example 38px.
-#: includes/class-khfd-strings.php:110
+#: includes/class-khfd-strings.php:136
 msgid "Content cut off at the edge of the screen"
 msgstr ""
 
-#: includes/class-khfd-strings.php:111
+#: includes/class-khfd-strings.php:137
 msgid "Part of this page extends past the edge of the screen and is cut off, so visitors cannot see or reach it."
 msgstr ""
 
-#: includes/class-khfd-strings.php:112
+#: includes/class-khfd-strings.php:138
 msgid "Some content extends past the edge of the screen and is cut off. This may be intentional."
 msgstr ""
 
-#: includes/class-khfd-strings.php:113
+#: includes/class-khfd-strings.php:139
 msgid "Frontend Doctor found a likely element involved."
 msgstr ""
 
-#: includes/class-khfd-strings.php:114
+#: includes/class-khfd-strings.php:140
 msgid "Frontend Doctor found a likely element involved, but something else may also be adding width."
 msgstr ""
 
-#: includes/class-khfd-strings.php:115
+#: includes/class-khfd-strings.php:141
 msgid "Frontend Doctor could not identify the element involved."
 msgstr ""
 
-#: includes/class-khfd-strings.php:117
-msgid "Sticky element has no sticky offset"
+#: includes/class-khfd-strings.php:142
+msgid "Page cannot be scrolled"
 msgstr ""
 
-#: includes/class-khfd-strings.php:118
+#. translators: %s: How much of the page is below the screen, e.g. 1,240px.
+#: includes/class-khfd-strings.php:144
+msgid "Scrolling is turned off on this page, so %s of it below the screen cannot be reached. No open dialog or menu was found that would explain it."
+msgstr ""
+
+#: includes/class-khfd-strings.php:146
+msgid "Sticky element will not stick: no offset is set"
+msgstr ""
+
+#: includes/class-khfd-strings.php:147
 msgid "This element is set to stick, but no offset tells the browser where to hold it. Without a top, bottom, left or right offset there is no point at which it can stop."
 msgstr ""
 
-#: includes/class-khfd-strings.php:119
-msgid "Sticky element is held by another scrolling area"
+#: includes/class-khfd-strings.php:148
+msgid "Sticky element will not stick: another scrolling area holds it"
 msgstr ""
 
 #. translators: %s: The CSS selector or label of the scrolling ancestor element.
-#: includes/class-khfd-strings.php:121
+#: includes/class-khfd-strings.php:150
 msgid "This element is set to stick, but it follows %s rather than the page. That area does not scroll at the moment, so the element cannot move while the page does."
 msgstr ""
 
 #. translators: %s: The CSS selector or label of the scrolling ancestor element.
-#: includes/class-khfd-strings.php:122
+#: includes/class-khfd-strings.php:151
 msgid "Sticky element has no room to move"
 msgstr ""
 
 #. translators: %s: A distance in pixels, for example 6px.
-#: includes/class-khfd-strings.php:124
+#: includes/class-khfd-strings.php:153
 msgid "This element is set to stick, but the area that holds it only leaves it %s to move, which is too little to notice."
 msgstr ""
 
 #. translators: %s: A distance in pixels, for example 6px.
-#: includes/class-khfd-strings.php:125
+#: includes/class-khfd-strings.php:154
 msgid "This element is set to stick, but the area that holds it leaves no room for it to move at all."
 msgstr ""
 
-#: includes/class-khfd-strings.php:127
-msgid "Button is blocked by another element"
+#: includes/class-khfd-strings.php:156
+msgid "Button cannot be clicked: another element covers it"
 msgstr ""
 
-#: includes/class-khfd-strings.php:128
-msgid "Link is blocked by another element"
+#: includes/class-khfd-strings.php:157
+msgid "Link cannot be clicked: another element covers it"
 msgstr ""
 
-#: includes/class-khfd-strings.php:129
-msgid "Form field is blocked by another element"
+#: includes/class-khfd-strings.php:158
+msgid "Form field cannot be clicked: another element covers it"
 msgstr ""
 
-#: includes/class-khfd-strings.php:130
-msgid "Control is blocked by another element"
+#: includes/class-khfd-strings.php:159
+msgid "Control cannot be clicked: another element covers it"
 msgstr ""
 
 #. translators: %s: The CSS selector or label of an element on the page.
-#: includes/class-khfd-strings.php:132
+#: includes/class-khfd-strings.php:161
 msgid "Another element sits on top of this control, so clicks on it land on %s instead."
 msgstr ""
 
 #. translators: %s: The CSS selector or label of an element on the page.
-#: includes/class-khfd-strings.php:134
+#: includes/class-khfd-strings.php:163
 msgid "An invisible element sits on top of this control, so clicks on it land on %s instead, even though the control looks clickable."
 msgstr ""
 
 #. translators: %s: The CSS selector or label of an element on the page.
-#: includes/class-khfd-strings.php:136
+#: includes/class-khfd-strings.php:165
 msgid "Other elements sit on top of this control, so clicks on it land on them instead, mostly on %s."
 msgstr ""
 
 #. translators: %s: A number, for example 3.
-#: includes/class-khfd-strings.php:138
+#: includes/class-khfd-strings.php:167
 msgid "Other controls blocked the same way: %s."
 msgstr ""
 
 #. translators: %s: A number, for example 3.
-#: includes/class-khfd-strings.php:139
-msgid "Control does not receive clicks"
+#: includes/class-khfd-strings.php:168
+msgid "Clicks pass through this control"
 msgstr ""
 
 #. translators: %s: The CSS selector or label of an element on the page.
-#: includes/class-khfd-strings.php:141
+#: includes/class-khfd-strings.php:170
 msgid "The browser does not send clicks to this control, so they pass through to %s. This may be intentional."
 msgstr ""
 
 #. translators: %s: A number, for example 3.
-#: includes/class-khfd-strings.php:143
+#: includes/class-khfd-strings.php:172
 msgid "Other controls affected the same way: %s."
 msgstr ""
 
-#: includes/class-khfd-strings.php:145
-msgid "Floating elements overlap"
+#: includes/class-khfd-strings.php:174
+msgid "Floating element covered by another one"
 msgstr ""
 
 #. translators: 1: The CSS selector or label of the floating element on top. 2: The CSS selector or label of the floating element it covers. 3: A percentage, for example 72%.
-#: includes/class-khfd-strings.php:147
+#: includes/class-khfd-strings.php:176
 msgid "Two floating elements overlap here. %1$s sits on top of %2$s and takes about %3$s of it, so clicks on that part land on %1$s."
 msgstr ""
 
 #. translators: 1: The CSS selector or label of the floating element on top. 2: The CSS selector or label of the floating element it covers.
-#: includes/class-khfd-strings.php:149
+#: includes/class-khfd-strings.php:178
 msgid "Two floating elements overlap here. %1$s sits on top of %2$s and covers all of it, so no click reaches it."
 msgstr ""
 
 #. translators: 1: The CSS selector or label of the floating element on top. 2: The CSS selector or label of the floating element it covers. 3: A percentage, for example 72%.
-#: includes/class-khfd-strings.php:151
+#: includes/class-khfd-strings.php:180
 msgid "Two floating elements overlap here. An invisible one, %1$s, sits on top of %2$s and takes about %3$s of it, so clicks there land on it even though %2$s looks clickable."
 msgstr ""
 
 #. translators: A number, for example 3.
-#: includes/class-khfd-strings.php:153
+#: includes/class-khfd-strings.php:182
 msgid "In all, %s floating elements share this spot."
 msgstr ""
 
-#: includes/class-khfd-strings.php:155
+#: includes/class-khfd-strings.php:184
 msgid "Linked section opens under the header"
 msgstr ""
 
 #. translators: 1: The element covering the section, for example header.site-header. 2: The part of the address after #, for example pricing. 3: The section, for example h2#pricing.
-#: includes/class-khfd-strings.php:157
+#: includes/class-khfd-strings.php:186
 msgid "This section opens underneath %1$s. Following the link to #%2$s brought %3$s to the top of the screen, but %1$s covers more than half of the first line of text there, so visitors cannot see where they have landed."
 msgstr ""
 
 #. translators: 1: The element covering the section, for example header.site-header. 2: The part of the address after #, for example pricing. 3: The section, for example h2#pricing.
-#: includes/class-khfd-strings.php:158
+#: includes/class-khfd-strings.php:187
 msgid "In-page link has no destination"
 msgstr ""
 
 #. translators: The part of the address after the page, for example #pricing.
-#: includes/class-khfd-strings.php:160
+#: includes/class-khfd-strings.php:189
 msgid "This same-page link goes to %s, but nothing on the page has that name, so following it does not take visitors anywhere. JavaScript may still handle it."
 msgstr ""
 
 #. translators: A number, for example 3.
-#: includes/class-khfd-strings.php:162
+#: includes/class-khfd-strings.php:191
 msgid "Other links in the same list do go to %s places on this page."
 msgstr ""
 
 #. translators: A number, for example 2.
-#: includes/class-khfd-strings.php:164
+#: includes/class-khfd-strings.php:193
 msgid "%s links on the page point here."
 msgstr ""
 
-#: includes/class-khfd-strings.php:166
-msgid "Review the minimum width applied to this element at the current breakpoint."
-msgstr ""
-
-#: includes/class-khfd-strings.php:167
-msgid "Review the width applied to this element at the current breakpoint. It is wider than the space its container provides."
-msgstr ""
-
-#: includes/class-khfd-strings.php:168
-msgid "Check whether this element is sized to the full window width (100vw). That width includes the scrollbar, so it is wider than the page."
-msgstr ""
-
-#: includes/class-khfd-strings.php:169
-msgid "Review why this item is not allowed to shrink inside its row at the current breakpoint."
-msgstr ""
-
-#: includes/class-khfd-strings.php:170
-msgid "Check whether this translated element is intended to extend beyond the viewport."
-msgstr ""
-
-#: includes/class-khfd-strings.php:171
-msgid "Review the horizontal position of this element at the current breakpoint."
-msgstr ""
-
-#: includes/class-khfd-strings.php:172
-msgid "Review the negative horizontal margin on this element."
-msgstr ""
-
-#: includes/class-khfd-strings.php:173
-msgid "Check whether this text is allowed to wrap at the current breakpoint."
-msgstr ""
-
-#: includes/class-khfd-strings.php:174
-msgid "Check whether this element contains a long word, link or piece of code that cannot wrap."
-msgstr ""
-
-#: includes/class-khfd-strings.php:175
-msgid "Review how this table behaves on narrow screens."
-msgstr ""
-
-#: includes/class-khfd-strings.php:176
-msgid "Review the width of this media element at the current breakpoint."
-msgstr ""
-
-#: includes/class-khfd-strings.php:177
-msgid "Inspect what this element contains: something inside it does not shrink to the available width."
-msgstr ""
-
-#: includes/class-khfd-strings.php:178
-msgid "Look for ::before or ::after pseudo-elements, or text that cannot wrap, near the edge of the page."
-msgstr ""
-
-#: includes/class-khfd-strings.php:179
-msgid "Add the offset that matches the direction this element is meant to stick in."
-msgstr ""
-
-#: includes/class-khfd-strings.php:180
-msgid "Review whether this container is meant to be the area this element sticks within."
-msgstr ""
-
-#: includes/class-khfd-strings.php:181
-msgid "Check whether the area that holds this element needs more room for it to move through."
-msgstr ""
-
-#: includes/class-khfd-strings.php:182
-msgid "Check whether this element needs to be this large relative to the area it sticks within."
-msgstr ""
-
-#: includes/class-khfd-strings.php:183
-msgid "Review whether this element is meant to cover the control at the current viewport."
-msgstr ""
-
-#: includes/class-khfd-strings.php:184
-msgid "Check why this element still receives clicks while it is invisible."
-msgstr ""
-
-#: includes/class-khfd-strings.php:185
-msgid "Review whether pointer input is meant to be turned off for this control."
-msgstr ""
-
-#: includes/class-khfd-strings.php:186
-msgid "Review the placement or spacing of these floating elements at this viewport."
-msgstr ""
-
-#: includes/class-khfd-strings.php:187
-msgid "Check why this invisible floating element still takes clicks over the one beneath it."
-msgstr ""
-
-#: includes/class-khfd-strings.php:188
-msgid "Check how much of the screen this embedded frame takes up at this viewport, including parts of it that look empty."
-msgstr ""
-
-#: includes/class-khfd-strings.php:190
-msgid "Review the anchor spacing or the header’s relationship to this section at this viewport."
-msgstr ""
-
-#: includes/class-khfd-strings.php:191
-msgid "Check whether this link is meant to use native in-page navigation or is handled by JavaScript."
-msgstr ""
-
-#: includes/class-khfd-strings.php:193
-msgid "Page"
-msgstr ""
-
-#: includes/class-khfd-strings.php:194
-msgid "Viewport width"
-msgstr ""
-
 #: includes/class-khfd-strings.php:195
-msgid "Document width"
+msgid "This element has a minimum width wider than the space available at this screen width. Find the rule that sets it (browser developer tools, Styles panel) and check whether it needs to apply on small screens."
 msgstr ""
 
 #: includes/class-khfd-strings.php:196
-msgid "Horizontal excess"
+msgid "This element is wider than the container it sits in. Find the rule that sets its width and check whether it should be limited to its container on small screens."
 msgstr ""
 
 #: includes/class-khfd-strings.php:197
-msgid "Overflow behavior"
+msgid "This element is as wide as the browser window (100vw), which includes the scrollbar, so it is wider than the page. Check whether it needs the window width or only the width of its container."
 msgstr ""
 
 #: includes/class-khfd-strings.php:198
+msgid "This item is not allowed to shrink inside its row (flex-shrink: 0). Check whether it must keep this width at this screen size, or whether the row should be allowed to wrap."
+msgstr ""
+
+#: includes/class-khfd-strings.php:199
+msgid "This element is moved past the edge by a transform. If it is a menu or panel that slides in, check that its closed state does not widen the page."
+msgstr ""
+
+#: includes/class-khfd-strings.php:200
+msgid "This element is positioned past the edge. Check its left or right offset at this screen width."
+msgstr ""
+
+#: includes/class-khfd-strings.php:201
+msgid "A negative side margin pulls this element past the edge. Check whether the margin matches the padding of the container it is meant to break out of."
+msgstr ""
+
+#: includes/class-khfd-strings.php:202
+msgid "This text is not allowed to wrap. Check whether it must stay on one line at this screen width."
+msgstr ""
+
+#: includes/class-khfd-strings.php:203
+msgid "A long word, address or piece of code in this element cannot break, so it pushes past the edge. Check whether long words may break, or whether the text can be shorter."
+msgstr ""
+
+#: includes/class-khfd-strings.php:204
+msgid "This table is wider than the screen. Check whether it can scroll inside its own wrapper instead of widening the page, or show fewer columns on small screens."
+msgstr ""
+
+#: includes/class-khfd-strings.php:205
+msgid "This image, video or embed is wider than the screen. Check that it is allowed to shrink to the width available."
+msgstr ""
+
+#: includes/class-khfd-strings.php:206
+msgid "Inspect what this element contains: something inside it does not shrink to the available width."
+msgstr ""
+
+#: includes/class-khfd-strings.php:207
+msgid "Look for ::before or ::after pseudo-elements, or text that cannot wrap, near the edge of the page."
+msgstr ""
+
+#: includes/class-khfd-strings.php:208
+msgid "Add the offset that matches the direction this element is meant to stick in."
+msgstr ""
+
+#: includes/class-khfd-strings.php:209
+msgid "The container named here hides or scrolls its overflow, which makes it the area this element sticks within, and it cannot scroll. Check why it sets overflow, and whether it is meant to."
+msgstr ""
+
+#: includes/class-khfd-strings.php:210
+msgid "Check whether the area that holds this element needs more room for it to move through."
+msgstr ""
+
+#: includes/class-khfd-strings.php:211
+msgid "Check whether this element needs to be this large relative to the area it sticks within."
+msgstr ""
+
+#: includes/class-khfd-strings.php:212
+msgid "Review whether this element is meant to cover the control at the current viewport."
+msgstr ""
+
+#: includes/class-khfd-strings.php:213
+msgid "Check why this element still receives clicks while it is invisible."
+msgstr ""
+
+#: includes/class-khfd-strings.php:214
+msgid "Review whether pointer input is meant to be turned off for this control."
+msgstr ""
+
+#: includes/class-khfd-strings.php:215
+msgid "Review the placement or spacing of these floating elements at this viewport."
+msgstr ""
+
+#: includes/class-khfd-strings.php:216
+msgid "Check why this invisible floating element still takes clicks over the one beneath it."
+msgstr ""
+
+#: includes/class-khfd-strings.php:217
+msgid "Check how much of the screen this embedded frame takes up at this viewport, including parts of it that look empty."
+msgstr ""
+
+#: includes/class-khfd-strings.php:219
+msgid "Review the anchor spacing or the header’s relationship to this section at this viewport."
+msgstr ""
+
+#: includes/class-khfd-strings.php:220
+msgid "Check whether this link is meant to use native in-page navigation or is handled by JavaScript."
+msgstr ""
+
+#: includes/class-khfd-strings.php:221
+msgid "The box holding this element is barely bigger than the element, so it has no room to move. Applying sticky positioning to an ancestor with room to move may resolve this: one was measured, see Something to try."
+msgstr ""
+
+#: includes/class-khfd-strings.php:222
+msgid "Check what turns scrolling off while no popup or menu is open. It is usually a class or inline style that popup, menu or lightbox code added when it opened and did not remove when it closed."
+msgstr ""
+
+#: includes/class-khfd-strings.php:224
+#: includes/class-khfd-strings.php:520
+msgid "Page"
+msgstr ""
+
+#: includes/class-khfd-strings.php:225
+msgid "Viewport width"
+msgstr ""
+
+#: includes/class-khfd-strings.php:226
+msgid "Document width"
+msgstr ""
+
+#: includes/class-khfd-strings.php:227
+msgid "Horizontal excess"
+msgstr ""
+
+#: includes/class-khfd-strings.php:228
+msgid "Overflow behavior"
+msgstr ""
+
+#: includes/class-khfd-strings.php:229
 msgid "Scrollable"
 msgstr ""
 
 #. translators: 1: A CSS overflow-x value, for example hidden. 2: An HTML element name, html or body.
-#: includes/class-khfd-strings.php:200
+#: includes/class-khfd-strings.php:231
 msgid "Hidden by the viewport (overflow-x: %1$s on %2$s)"
 msgstr ""
 
 #. translators: 1: A CSS overflow-x value, for example hidden. 2: An HTML element name, html or body.
-#: includes/class-khfd-strings.php:201
+#: includes/class-khfd-strings.php:232
 msgid "Clipped by the body element"
 msgstr ""
 
-#: includes/class-khfd-strings.php:202
+#: includes/class-khfd-strings.php:233
 msgid "Out of reach: no scrolling can bring it into view"
 msgstr ""
 
-#: includes/class-khfd-strings.php:203
+#: includes/class-khfd-strings.php:234
 msgid "Writing direction"
 msgstr ""
 
-#: includes/class-khfd-strings.php:204
+#: includes/class-khfd-strings.php:235
 msgid "Left to right"
 msgstr ""
 
-#: includes/class-khfd-strings.php:205
+#: includes/class-khfd-strings.php:236
 msgid "Right to left"
 msgstr ""
 
-#: includes/class-khfd-strings.php:207
+#: includes/class-khfd-strings.php:238
+#: includes/class-khfd-strings.php:783
 msgid "Selector"
 msgstr ""
 
-#: includes/class-khfd-strings.php:208
+#: includes/class-khfd-strings.php:239
 msgid "Inside"
 msgstr ""
 
 #. translators: %s: Number of elements.
-#: includes/class-khfd-strings.php:210
+#: includes/class-khfd-strings.php:241
 msgid "Other elements in the same container also extend past the edge: %s"
 msgstr ""
 
 #. translators: %s: Number of elements.
-#: includes/class-khfd-strings.php:211
+#: includes/class-khfd-strings.php:242
 msgid "Geometry"
 msgstr ""
 
 #. translators: 1: A distance in pixels, for example 38px. 2: A side of the screen, left or right. 3: A CSS logical edge name, for example inline-end.
-#: includes/class-khfd-strings.php:213
+#: includes/class-khfd-strings.php:244
 msgid "Extends %1$s past the %2$s edge of the viewport (%3$s)"
 msgstr ""
 
 #. translators: %s: A CSS declaration, for example visibility: hidden.
-#: includes/class-khfd-strings.php:215
+#: includes/class-khfd-strings.php:246
 msgid "Not painted (%s), but it still takes up space."
 msgstr ""
 
 #. translators: %s: A CSS declaration, for example visibility: hidden.
-#: includes/class-khfd-strings.php:216
+#: includes/class-khfd-strings.php:247
 msgid "Relevant computed CSS"
 msgstr ""
 
-#: includes/class-khfd-strings.php:217
+#: includes/class-khfd-strings.php:248
 msgid "No single property explains the width. Something inside this element may not be able to shrink."
 msgstr ""
 
-#: includes/class-khfd-strings.php:218
+#: includes/class-khfd-strings.php:249
 msgid "What is cut off"
 msgstr ""
 
-#: includes/class-khfd-strings.php:219
+#: includes/class-khfd-strings.php:250
 msgid "Text"
 msgstr ""
 
-#: includes/class-khfd-strings.php:220
+#: includes/class-khfd-strings.php:251
 msgid "A link, button or form control"
 msgstr ""
 
-#: includes/class-khfd-strings.php:221
+#: includes/class-khfd-strings.php:252
 msgid "An image or other media"
 msgstr ""
 
-#: includes/class-khfd-strings.php:222
+#: includes/class-khfd-strings.php:253
 msgid "This element is marked up as a carousel or slider, which often extends past the edge on purpose."
 msgstr ""
 
-#: includes/class-khfd-strings.php:223
+#: includes/class-khfd-strings.php:254
 msgid "Also involved"
 msgstr ""
 
-#: includes/class-khfd-strings.php:224
+#: includes/class-khfd-strings.php:255
 msgid "Other likely contributors"
 msgstr ""
 
-#: includes/class-khfd-strings.php:225
+#: includes/class-khfd-strings.php:256
 msgid "Why this matters"
 msgstr ""
 
-#: includes/class-khfd-strings.php:226
+#: includes/class-khfd-strings.php:257
 msgid "A page that scrolls sideways moves content out of place on phones and makes the layout feel broken."
 msgstr ""
 
-#: includes/class-khfd-strings.php:227
+#: includes/class-khfd-strings.php:258
 msgid "Content past the edge of the screen cannot be seen or reached. The overflow is hidden, not fixed: the element is still wider than the page."
 msgstr ""
 
-#: includes/class-khfd-strings.php:228
+#: includes/class-khfd-strings.php:259
+msgid "A page that cannot scroll hides everything below the screen. Popups and menus lock the page while they are open and must release it when they close; with no dialog open, nothing should be holding it."
+msgstr ""
+
+#: includes/class-khfd-strings.php:260
 msgid "Recommended next step"
 msgstr ""
 
+#: includes/class-khfd-strings.php:261
+msgid "Something to try"
+msgstr ""
+
+#: includes/class-khfd-strings.php:262
+msgid "Derived from the measurements above; Frontend Doctor has not tested it."
+msgstr ""
+
+#: includes/class-khfd-strings.php:263
+msgid "Not a verified fix: Frontend Doctor changed nothing. Try it in your browser’s developer tools or on a staging copy first."
+msgstr ""
+
+#: includes/class-khfd-strings.php:264
+msgid "This selector matched only this element on this page. Check that it does not match other elements elsewhere on the site."
+msgstr ""
+
+#: includes/class-khfd-strings.php:265
+msgid "Apply it to the element named above with your theme’s own class for it: its generated selector depends on the page structure."
+msgstr ""
+
+#. translators: %s: The element's computed min-width, e.g. 420px.
+#: includes/class-khfd-strings.php:267
+msgid "If it may be narrower on small screens, keep the minimum (%s) but cap it at the space available:"
+msgstr ""
+
+#. translators: %s: The element's computed min-width, e.g. 420px.
+#: includes/class-khfd-strings.php:268
+msgid "If it should never be wider than its container, cap it:"
+msgstr ""
+
+#. translators: %s: The scrollbar width, e.g. 15px.
+#: includes/class-khfd-strings.php:270
+msgid "100vw includes the scrollbar, %s here. If it is meant to fill its container, 100% does that without the scrollbar. A full-width section may need the theme’s full-width alignment instead:"
+msgstr ""
+
+#. translators: %s: The scrollbar width, e.g. 15px.
+#: includes/class-khfd-strings.php:271
+msgid "If it may shrink at this screen width, allow it to:"
+msgstr ""
+
+#: includes/class-khfd-strings.php:272
+msgid "Let it shrink to the width available and keep its proportions:"
+msgstr ""
+
+#: includes/class-khfd-strings.php:273
+msgid "Let it shrink to the width available:"
+msgstr ""
+
+#: includes/class-khfd-strings.php:274
+msgid "If this text may wrap at this screen width:"
+msgstr ""
+
+#: includes/class-khfd-strings.php:275
+msgid "Preformatted text keeps its own line breaks. Let the block scroll inside itself instead of widening the page:"
+msgstr ""
+
+#: includes/class-khfd-strings.php:276
+msgid "Let long words, addresses and code break when they do not fit:"
+msgstr ""
+
+#. translators: %s: CSS selector of the container.
+#: includes/class-khfd-strings.php:278
+msgid "If it is meant to stay off-screen until it is opened, clip %s sideways. clip, unlike hidden, does not make a scrolling area, so sticky elements inside keep working:"
+msgstr ""
+
+#. translators: %s: CSS selector of the container.
+#: includes/class-khfd-strings.php:279
+msgid "If it is meant to stick to the top of the screen:"
+msgstr ""
+
+#. translators: %s: CSS selector of the container.
+#: includes/class-khfd-strings.php:281
+msgid "%s hides overflow, and that makes it a scrolling area. If it only needs to hide overflow, clip does that without making a scrolling area, so the element can stick to the page. Check that it does not need to scroll at other screen widths:"
+msgstr ""
+
+#. translators: 1: CSS selector of the ancestor. 2: Distance in pixels. 3: CSS selector of the box that holds the ancestor.
+#: includes/class-khfd-strings.php:283
+msgid "Measured: %1$s, which holds this element, would have up to %2$s to move through inside %3$s if it were sticky with the same offset. Moving the sticky positioning to it may resolve this; the inner element’s own position: sticky can then be removed:"
+msgstr ""
+
+#. translators: %s: The measured sticky offset, which equals the admin bar height, e.g. 32px.
+#: includes/class-khfd-strings.php:285
+msgid "%s is also the height of the WordPress admin bar showing now. If the offset is only there to clear the admin bar, visitors, who do not see the bar, would get a gap of that size above the element. Check the page logged out before keeping the value. WordPress sets --wp-admin--admin-bar--height only while the bar shows, so top: var(--wp-admin--admin-bar--height, 0px) follows the bar instead."
+msgstr ""
+
+#. translators: 1: Distance in pixels from the top of the screen. 2: CSS selector of the covering element.
+#: includes/class-khfd-strings.php:287
+msgid "%2$s ends %1$s from the top of the screen at this width. A scroll margin on the target lands it below:"
+msgstr ""
+
+#. translators: 1: Distance in pixels from the top of the screen. 2: CSS selector of the covering element.
+#: includes/class-khfd-strings.php:288
+msgid "Measured while logged in, with the admin bar showing. Check the value with the admin bar hidden as well."
+msgstr ""
+
+#. translators: %s: CSS selector of the element that sets pointer-events: none.
+#: includes/class-khfd-strings.php:290
+msgid "It inherits pointer-events: none from %s. If the container is meant to let clicks through but this control is not, turn pointer input back on for the control:"
+msgstr ""
+
+#. translators: %s: CSS selector of the element that sets pointer-events: none.
+#: includes/class-khfd-strings.php:291
+msgid "The covering element is see-through. If it has nothing clickable of its own, let clicks pass through it. Links inside it would then need pointer-events: auto:"
+msgstr ""
+
+#: includes/class-khfd-strings.php:292
+msgid "While it is invisible it should not take clicks: in the state that sets its opacity to 0, also set visibility: hidden or pointer-events: none."
+msgstr ""
+
+#. translators: 1: A class name. 2: html or body.
+#: includes/class-khfd-strings.php:294
+msgid "In your browser’s developer tools, remove the class %1$s from %2$s. If the page scrolls again, that class holds the lock: find the script that adds it and check that it removes it on close."
+msgstr ""
+
+#. translators: %s: html or body.
+#: includes/class-khfd-strings.php:296
+msgid "The lock is in the style attribute of %s, which is normally written by a script (popup, menu or lightbox code). Find the script and check that it clears the style on close."
+msgstr ""
+
+#. translators: %s: CSS selector of the dialog.
+#: includes/class-khfd-strings.php:298
+msgid "A dialog on this page, %s, is closed. If it locked the page when it opened, it may not have released it when it closed."
+msgstr ""
+
+#. translators: %s: html or body.
+#: includes/class-khfd-strings.php:300
+msgid "The lock comes from a stylesheet rule on %s. In developer tools (Styles panel), find the rule and check which page state it belongs to."
+msgstr ""
+
+#. translators: %s: html or body.
+#: includes/class-khfd-strings.php:301
+msgid "If a popup or menu is meant to be open, mark it as a dialog (role=\"dialog\" with aria-modal=\"true\"). Assistive technology, and Frontend Doctor, then treat the lock as intended."
+msgstr ""
+
 #. translators: 1: Viewport width in pixels. 2: Viewport height in pixels. 3: Device pixel ratio, for example 2.
-#: includes/class-khfd-strings.php:230
+#: includes/class-khfd-strings.php:303
 msgid "Measured at %1$s × %2$s, device pixel ratio %3$s."
 msgstr ""
 
 #. translators: 1: Viewport width in pixels. 2: Viewport height in pixels. 3: Device pixel ratio, for example 2.
-#: includes/class-khfd-strings.php:231
+#: includes/class-khfd-strings.php:304
 msgid "The page is wider than the viewport, but no element’s box reaches that far. The extra width may come from a ::before or ::after pseudo-element, or from text."
 msgstr ""
 
 #. translators: 1: A distance in pixels, for example 12px. 2: A distance in pixels, for example 38px.
-#: includes/class-khfd-strings.php:233
+#: includes/class-khfd-strings.php:306
 msgid "The elements found extend %1$s past the edge, but the page is %2$s wider than the viewport. Something else may also be adding width."
 msgstr ""
 
-#: includes/class-khfd-strings.php:235
-#: includes/class-khfd-strings.php:391
+#: includes/class-khfd-strings.php:308
+#: includes/class-khfd-strings.php:478
 msgid "Sticky element"
 msgstr ""
 
-#: includes/class-khfd-strings.php:236
+#: includes/class-khfd-strings.php:309
 msgid "Position"
 msgstr ""
 
-#: includes/class-khfd-strings.php:237
+#: includes/class-khfd-strings.php:310
 msgid "Sticky offset"
 msgstr ""
 
-#: includes/class-khfd-strings.php:238
+#: includes/class-khfd-strings.php:311
 msgid "None on any edge"
 msgstr ""
 
-#: includes/class-khfd-strings.php:239
-#: includes/class-khfd-strings.php:392
+#: includes/class-khfd-strings.php:312
+#: includes/class-khfd-strings.php:479
 msgid "Scroll context"
 msgstr ""
 
-#: includes/class-khfd-strings.php:240
+#: includes/class-khfd-strings.php:313
 msgid "The page"
 msgstr ""
 
-#: includes/class-khfd-strings.php:241
+#: includes/class-khfd-strings.php:314
 msgid "Available scroll range"
 msgstr ""
 
 #. translators: 1: A horizontal distance in pixels, for example 0px. 2: A vertical distance in pixels, for example 240px.
-#: includes/class-khfd-strings.php:243
+#: includes/class-khfd-strings.php:316
 msgid "%1$s across, %2$s down"
 msgstr ""
 
 #. translators: 1: A horizontal distance in pixels, for example 0px. 2: A vertical distance in pixels, for example 240px.
-#: includes/class-khfd-strings.php:244
+#: includes/class-khfd-strings.php:317
 msgid "Scroll context CSS"
 msgstr ""
 
-#: includes/class-khfd-strings.php:245
-#: includes/class-khfd-strings.php:393
+#: includes/class-khfd-strings.php:318
+#: includes/class-khfd-strings.php:480
 msgid "Held inside"
 msgstr ""
 
-#: includes/class-khfd-strings.php:246
+#: includes/class-khfd-strings.php:319
 msgid "Available sticky travel"
 msgstr ""
 
 #. translators: 1: A distance in pixels, for example 6px. 2: The CSS selector or label of the element holding it. 3: A distance in pixels, for example 240px.
-#: includes/class-khfd-strings.php:248
+#: includes/class-khfd-strings.php:321
 msgid "%1$s of room inside %2$s, and %3$s of scroll to move through. The smaller of the two is what the element can use."
 msgstr ""
 
 #. translators: 1: A distance in pixels, for example 64px. 2: The CSS selector or label of the element holding it.
-#: includes/class-khfd-strings.php:250
+#: includes/class-khfd-strings.php:323
 msgid "The element measures %1$s on this axis inside %2$s."
 msgstr ""
 
 #. translators: %s: An axis name, horizontal or vertical.
-#: includes/class-khfd-strings.php:252
+#: includes/class-khfd-strings.php:325
 msgid "Measured on the %s axis, which is the one the offset is on."
 msgstr ""
 
 #. translators: %s: The CSS selector or label of an outer scrolling element.
-#: includes/class-khfd-strings.php:254
+#: includes/class-khfd-strings.php:327
 msgid "This sits inside another scrolling area, %s. That is normal, and is noted because two scrolling areas are often why movement is not where it is expected."
 msgstr ""
 
 #. translators: %s: A comma-separated list of element labels.
-#: includes/class-khfd-strings.php:256
+#: includes/class-khfd-strings.php:329
 msgid "Also sticky inside the same container: %s"
 msgstr ""
 
 #. translators: %s: A height in pixels, for example 32px.
-#: includes/class-khfd-strings.php:258
+#: includes/class-khfd-strings.php:331
 msgid "The WordPress admin bar adds %s at the top of your view. Visitors do not see it, and it is not counted as a fault."
 msgstr ""
 
 #. translators: %s: A height in pixels, for example 32px.
-#: includes/class-khfd-strings.php:259
+#: includes/class-khfd-strings.php:332
 msgid "A sticky element is held in place against an offset from the edge of the area it scrolls within. With no offset on any edge, there is no line for the browser to hold it at, so it stays where it was laid out."
 msgstr ""
 
-#: includes/class-khfd-strings.php:260
+#: includes/class-khfd-strings.php:333
 msgid "A sticky element is held relative to the nearest ancestor that scrolls, not to the page. When that ancestor has no scroll range, there is nothing for the element to move within, and it travels with the page instead of holding its place."
 msgstr ""
 
-#: includes/class-khfd-strings.php:261
+#: includes/class-khfd-strings.php:334
 msgid "A sticky element is held inside the box it belongs to and stops at its edge. When that box is barely larger than the element, there is almost nothing to move through."
 msgstr ""
 
-#: includes/class-khfd-strings.php:262
+#: includes/class-khfd-strings.php:335
 msgid "Measured at the current viewport and layout. A different screen width may place this element differently."
 msgstr ""
 
-#: includes/class-khfd-strings.php:264
+#: includes/class-khfd-strings.php:336
+msgid "Scrolling turned off on"
+msgstr ""
+
+#: includes/class-khfd-strings.php:337
+msgid "Where scrolling is turned off"
+msgstr ""
+
+#. translators: 1: A CSS property name. 2: html or body.
+#: includes/class-khfd-strings.php:339
+msgid "%1$s is set in the style attribute of %2$s, usually by a script."
+msgstr ""
+
+#. translators: %s: A comma-separated list of class names.
+#: includes/class-khfd-strings.php:341
+msgid "Classes that look like an open popup or menu: %s"
+msgstr ""
+
+#. translators: %s: CSS selector of the dialog.
+#: includes/class-khfd-strings.php:343
+msgid "Closed dialog on this page: %s"
+msgstr ""
+
+#. translators: %s: CSS selector of the dialog.
+#: includes/class-khfd-strings.php:344
+msgid "Below the screen"
+msgstr ""
+
+#: includes/class-khfd-strings.php:345
+msgid "Page length"
+msgstr ""
+
+#: includes/class-khfd-strings.php:346
+msgid "Screen height"
+msgstr ""
+
+#: includes/class-khfd-strings.php:347
+msgid "Open dialog"
+msgstr ""
+
+#: includes/class-khfd-strings.php:348
+msgid "None found"
+msgstr ""
+
+#: includes/class-khfd-strings.php:349
+msgid "Measured at the current viewport and page state. Opening or closing a popup or menu changes this."
+msgstr ""
+
+#: includes/class-khfd-strings.php:351
 msgid "Intended control"
 msgstr ""
 
-#: includes/class-khfd-strings.php:265
-#: includes/class-khfd-strings.php:296
+#: includes/class-khfd-strings.php:352
+#: includes/class-khfd-strings.php:383
 msgid "Receives the click"
 msgstr ""
 
-#: includes/class-khfd-strings.php:266
+#: includes/class-khfd-strings.php:353
 msgid "Reachability"
 msgstr ""
 
 #. translators: 1: How many sample points reached the control, for example 0. 2: How many points were sampled, for example 9.
-#: includes/class-khfd-strings.php:268
+#: includes/class-khfd-strings.php:355
 msgid "%1$s of %2$s sampled points reached the control"
 msgstr ""
 
 #. translators: %s: A distance in pixels, for example 24px.
-#: includes/class-khfd-strings.php:270
+#: includes/class-khfd-strings.php:357
 msgid "Sampled across the visible part of the control, at most %s apart."
 msgstr ""
 
 #. translators: %s: A distance in pixels, for example 24px.
-#: includes/class-khfd-strings.php:271
+#: includes/class-khfd-strings.php:358
 msgid "Blocking evidence"
 msgstr ""
 
 #. translators: 1: How many points this element received, for example 9. 2: How many points on the control were covered, for example 9. 3: The CSS selector or label of an element on the page.
-#: includes/class-khfd-strings.php:273
+#: includes/class-khfd-strings.php:360
 msgid "%1$s of %2$s points on the control hit %3$s"
 msgstr ""
 
 #. translators: 1: How many points this element received, for example 9. 2: How many points on the control were covered, for example 9. 3: The CSS selector or label of an element on the page.
-#: includes/class-khfd-strings.php:274
+#: includes/class-khfd-strings.php:361
 msgid "Blocking element CSS"
 msgstr ""
 
 #. translators: %s: The CSS selector or label of an element on the page.
-#: includes/class-khfd-strings.php:276
+#: includes/class-khfd-strings.php:363
 msgid "The browser returned %s, which is part of it."
 msgstr ""
 
 #. translators: %s: The CSS selector or label of an element on the page.
-#: includes/class-khfd-strings.php:277
+#: includes/class-khfd-strings.php:364
 msgid "It is an embedded frame. Frontend Doctor does not look inside it."
 msgstr ""
 
-#: includes/class-khfd-strings.php:278
+#: includes/class-khfd-strings.php:365
 msgid "It hosts its own shadow tree. Frontend Doctor does not look inside it."
 msgstr ""
 
-#: includes/class-khfd-strings.php:279
+#: includes/class-khfd-strings.php:366
 msgid "It contains the control, so what covers the control is its own content, such as a ::before or ::after pseudo-element."
 msgstr ""
 
-#: includes/class-khfd-strings.php:280
+#: includes/class-khfd-strings.php:367
 msgid "These points are outside its own box, so what covers them is most likely its ::before or ::after pseudo-element, or content overflowing it."
 msgstr ""
 
-#: includes/class-khfd-strings.php:281
+#: includes/class-khfd-strings.php:368
 msgid "It stays in place on screen, and no scroll position moves the control out from under it."
 msgstr ""
 
-#: includes/class-khfd-strings.php:282
+#: includes/class-khfd-strings.php:369
 msgid "The control stays in place on screen while the element covering it scrolls with the page, so this depends on the scroll position."
 msgstr ""
 
 #. translators: %s: A number, for example 3.
-#: includes/class-khfd-strings.php:284
+#: includes/class-khfd-strings.php:371
 msgid "The WordPress admin bar was ignored at %s points, because visitors do not see it."
 msgstr ""
 
 #. translators: %s: A number, for example 3.
-#: includes/class-khfd-strings.php:285
+#: includes/class-khfd-strings.php:372
 msgid "pointer-events: none set on"
 msgstr ""
 
-#: includes/class-khfd-strings.php:286
+#: includes/class-khfd-strings.php:373
 msgid "The control itself"
 msgstr ""
 
-#: includes/class-khfd-strings.php:287
+#: includes/class-khfd-strings.php:374
 msgid "Clicks go to"
 msgstr ""
 
-#: includes/class-khfd-strings.php:288
+#: includes/class-khfd-strings.php:375
 msgid "Other controls affected the same way"
 msgstr ""
 
 #. translators: %s: A number, for example 3.
-#: includes/class-khfd-strings.php:290
+#: includes/class-khfd-strings.php:377
 msgid "And %s more."
 msgstr ""
 
 #. translators: %s: A number, for example 3.
-#: includes/class-khfd-strings.php:291
+#: includes/class-khfd-strings.php:378
 msgid "A click goes to the topmost element under the pointer that accepts pointer input. When another element sits over a control, that element receives the click and the control never does, even if it cannot be seen. Keyboard access may still work: this is about mouse and touch."
 msgstr ""
 
-#: includes/class-khfd-strings.php:292
+#: includes/class-khfd-strings.php:379
 msgid "The browser skips an element with pointer-events: none when it decides where a click lands, so the click goes to whatever is underneath. Keyboard access is not affected."
 msgstr ""
 
-#: includes/class-khfd-strings.php:293
+#: includes/class-khfd-strings.php:380
 msgid "Measured at the current viewport, scroll position and page state. A different screen width, scroll position or open menu can change this."
 msgstr ""
 
-#: includes/class-khfd-strings.php:295
+#: includes/class-khfd-strings.php:382
+#: includes/class-khfd-strings.php:548
 msgid "Control"
 msgstr ""
 
 #. translators: %s: How many points were sampled, for example 9.
-#: includes/class-khfd-strings.php:298
+#: includes/class-khfd-strings.php:385
 msgid "0 of %s points reach it"
 msgstr ""
 
 #. translators: %s: How many points were sampled, for example 9.
-#: includes/class-khfd-strings.php:299
+#: includes/class-khfd-strings.php:386
 msgid "Takes no clicks"
 msgstr ""
 
 #. translators: 1: The CSS selector or label of the control. 2: The CSS selector or label of the element receiving its clicks.
-#: includes/class-khfd-strings.php:302
+#: includes/class-khfd-strings.php:389
 msgid "Showing %1$s and %2$s, which receives its clicks."
 msgstr ""
 
 #. translators: %s: The CSS selector or label of an element on the page.
-#: includes/class-khfd-strings.php:304
+#: includes/class-khfd-strings.php:391
 msgid "Showing %s. It does not receive clicks."
 msgstr ""
 
-#: includes/class-khfd-strings.php:306
+#: includes/class-khfd-strings.php:393
 msgid "Covered element"
 msgstr ""
 
-#: includes/class-khfd-strings.php:307
-#: includes/class-khfd-strings.php:327
+#: includes/class-khfd-strings.php:394
+#: includes/class-khfd-strings.php:414
 msgid "On top"
 msgstr ""
 
-#: includes/class-khfd-strings.php:308
+#: includes/class-khfd-strings.php:395
 msgid "CSS of the element on top"
 msgstr ""
 
-#: includes/class-khfd-strings.php:309
-#: includes/class-khfd-strings.php:328
+#: includes/class-khfd-strings.php:396
+#: includes/class-khfd-strings.php:415
 msgid "Overlap"
 msgstr ""
 
 #. translators: 1: A number of points, for example 34. 2: The number of points sampled, for example 49. 3: The CSS selector or label of an element on the page. 4: A percentage, for example 69%.
-#: includes/class-khfd-strings.php:311
+#: includes/class-khfd-strings.php:398
 msgid "%1$s of %2$s sampled points on it land on %3$s: weighted by the area each point stands for, about %4$s of it."
 msgstr ""
 
 #. translators: A distance in pixels, for example 6px.
-#: includes/class-khfd-strings.php:313
+#: includes/class-khfd-strings.php:400
 msgid "Sampled across the covered element, at most %s apart."
 msgstr ""
 
 #. translators: 1: A width in pixels, for example 44px. 2: A height in pixels, for example 38px.
-#: includes/class-khfd-strings.php:315
+#: includes/class-khfd-strings.php:402
 msgid "Their boxes overlap by %1$s × %2$s."
 msgstr ""
 
 #. translators: The CSS selector or label of an element on the page.
-#: includes/class-khfd-strings.php:317
+#: includes/class-khfd-strings.php:404
 msgid "Measured on %s, the part of it on screen."
 msgstr ""
 
 #. translators: A comma-separated list of CSS selectors or labels of controls on the page.
-#: includes/class-khfd-strings.php:319
+#: includes/class-khfd-strings.php:406
 msgid "Click Doctor measured this too: no click reaches %s. It is reported once, here."
 msgstr ""
 
 #. translators: A comma-separated list of CSS selectors or labels of controls on the page.
-#: includes/class-khfd-strings.php:320
+#: includes/class-khfd-strings.php:407
 msgid "Other floating elements covered in the same spot"
 msgstr ""
 
 #. translators: 1: A percentage, for example 72%. 2: The CSS selector or label of an element on the page.
-#: includes/class-khfd-strings.php:322
+#: includes/class-khfd-strings.php:409
 msgid "%1$s of it taken by %2$s"
 msgstr ""
 
 #. translators: 1: A percentage, for example 72%. 2: The CSS selector or label of an element on the page.
-#: includes/class-khfd-strings.php:323
+#: includes/class-khfd-strings.php:410
 msgid "Floating elements stay in the same place on the screen while the page scrolls, so when two of them share a spot, the one underneath stays covered at every scroll position. Visitors cannot reach the covered part with a mouse or a finger. Keyboard access may still work."
 msgstr ""
 
-#: includes/class-khfd-strings.php:324
+#: includes/class-khfd-strings.php:411
 msgid "Measured at the current viewport, scroll position and page state. A different screen width, or a widget opening or closing, can change this."
 msgstr ""
 
-#: includes/class-khfd-strings.php:326
+#: includes/class-khfd-strings.php:413
 msgid "Covered"
 msgstr ""
 
 #. translators: A percentage, for example 72%.
-#: includes/class-khfd-strings.php:330
+#: includes/class-khfd-strings.php:417
 msgid "%s covered"
 msgstr ""
 
 #. translators: 1: The CSS selector or label of the covered floating element. 2: The CSS selector or label of the floating element on top of it.
-#: includes/class-khfd-strings.php:333
+#: includes/class-khfd-strings.php:420
 msgid "Showing %1$s and %2$s, which sits on top of it."
 msgstr ""
 
-#: includes/class-khfd-strings.php:335
+#: includes/class-khfd-strings.php:422
 msgid "Destination"
 msgstr ""
 
-#: includes/class-khfd-strings.php:336
+#: includes/class-khfd-strings.php:423
 msgid "Fragment"
 msgstr ""
 
 #. translators: The fragment as the address writes it, for example #caf%C3%A9.
-#: includes/class-khfd-strings.php:338
+#: includes/class-khfd-strings.php:425
 msgid "Written %s in the address."
 msgstr ""
 
 #. translators: The fragment as the address writes it, for example #caf%C3%A9.
-#: includes/class-khfd-strings.php:339
+#: includes/class-khfd-strings.php:426
 msgid "Found by its name attribute, as a legacy named anchor: no element has this id."
 msgstr ""
 
 #. translators: A number, for example 2.
-#: includes/class-khfd-strings.php:341
+#: includes/class-khfd-strings.php:428
 msgid "%s elements share this id. The browser goes to the first of them in the page."
 msgstr ""
 
 #. translators: 1: A distance, for example 0px. 2: A width, for example 1024px. 3: A height, for example 40px.
-#: includes/class-khfd-strings.php:343
+#: includes/class-khfd-strings.php:430
 msgid "Its box: top at %1$s on screen, %2$s × %3$s."
 msgstr ""
 
 #. translators: 1: A height, for example 37px. 2: A distance, for example 1px.
-#: includes/class-khfd-strings.php:345
+#: includes/class-khfd-strings.php:432
 msgid "First line of text: %1$s tall, starting %2$s from the top of the screen."
 msgstr ""
 
 #. translators: An element, for example span.title.
-#: includes/class-khfd-strings.php:347
+#: includes/class-khfd-strings.php:434
 msgid "The first line of text is in %s."
 msgstr ""
 
 #. translators: An element, for example h2.
-#: includes/class-khfd-strings.php:349
+#: includes/class-khfd-strings.php:436
 msgid "The destination itself is empty, so what a visitor lands on is the text after it, in %s."
 msgstr ""
 
 #. translators: An element, for example h2.
-#: includes/class-khfd-strings.php:350
+#: includes/class-khfd-strings.php:437
 msgid "Covers the destination"
 msgstr ""
 
 #. translators: An element, for example div.header-wrap.
-#: includes/class-khfd-strings.php:352
+#: includes/class-khfd-strings.php:439
 msgid "It is part of %s, the fixed or sticky element that holds it in place."
 msgstr ""
 
 #. translators: A comma-separated list of elements.
-#: includes/class-khfd-strings.php:354
+#: includes/class-khfd-strings.php:441
 msgid "Also over the line: %s"
 msgstr ""
 
 #. translators: A comma-separated list of elements.
-#: includes/class-khfd-strings.php:355
+#: includes/class-khfd-strings.php:442
 msgid "What is hidden"
 msgstr ""
 
 #. translators: 1: A height, for example 30px. 2: A height, for example 37px. 3: A distance, for example 80px.
-#: includes/class-khfd-strings.php:357
+#: includes/class-khfd-strings.php:444
 msgid "%1$s of the first line’s %2$s is underneath it: it reaches %3$s down the screen."
 msgstr ""
 
 #. translators: A number, for example 8.
-#: includes/class-khfd-strings.php:359
+#: includes/class-khfd-strings.php:446
 msgid "Every one of %s points along the middle of the line landed on it."
 msgstr ""
 
 #. translators: A number, for example 8.
-#: includes/class-khfd-strings.php:360
+#: includes/class-khfd-strings.php:447
 msgid "Where the page is"
 msgstr ""
 
 #. translators: A distance, for example 1400px.
-#: includes/class-khfd-strings.php:362
+#: includes/class-khfd-strings.php:449
 msgid "Scrolled %s down."
 msgstr ""
 
 #. translators: A distance, for example 1400px.
-#: includes/class-khfd-strings.php:363
+#: includes/class-khfd-strings.php:450
 msgid "This is where the browser put the destination: its top on the scroll-padding line, allowing for its own scroll-margin."
 msgstr ""
 
-#: includes/class-khfd-strings.php:364
+#: includes/class-khfd-strings.php:451
 msgid "The page could not scroll any further, so the destination sits lower than the top of the screen."
 msgstr ""
 
 #. translators: 1: An element, for example div.panel. 2: A distance, for example 600px. 3: A CSS value, for example auto.
-#: includes/class-khfd-strings.php:366
+#: includes/class-khfd-strings.php:453
 msgid "Inside %1$s, a scrolling area the browser scrolled too: %2$s down, scroll-padding-top %3$s."
 msgstr ""
 
 #. translators: 1: An element, for example div.panel. 2: A distance, for example 600px. 3: A CSS value, for example auto.
-#: includes/class-khfd-strings.php:367
+#: includes/class-khfd-strings.php:454
 msgid "on the destination"
 msgstr ""
 
-#: includes/class-khfd-strings.php:368
+#: includes/class-khfd-strings.php:455
 msgid "on the page"
 msgstr ""
 
-#: includes/class-khfd-strings.php:369
+#: includes/class-khfd-strings.php:456
 msgid "Following a same-page link, the browser scrolls the destination to the top of the screen. A header that stays fixed or sticky there is drawn over that spot, so the start of the section ends up underneath it unless the page leaves room for the header."
 msgstr ""
 
-#: includes/class-khfd-strings.php:370
+#: includes/class-khfd-strings.php:457
 msgid "Measured at the address, viewport and scroll position of this scan. Following another link, scrolling or resizing changes it."
 msgstr ""
 
-#: includes/class-khfd-strings.php:371
-#: includes/class-khfd-strings.php:384
+#: includes/class-khfd-strings.php:458
+#: includes/class-khfd-strings.php:471
+#: includes/class-khfd-strings.php:545
 msgid "Link"
 msgstr ""
 
 #. translators: The part of the address after #, for example pricing.
-#: includes/class-khfd-strings.php:373
+#: includes/class-khfd-strings.php:460
 msgid "None. No element has the id %s, and no a element has it as its name."
 msgstr ""
 
 #. translators: 1: A number, for example 3. 2: The list, for example nav.toc. 3: A comma-separated list of fragments, for example #intro, #faq.
-#: includes/class-khfd-strings.php:375
+#: includes/class-khfd-strings.php:462
 msgid "%1$s other links in %2$s go to elements on this page, such as %3$s."
 msgstr ""
 
 #. translators: 1: A number, for example 3. 2: The list, for example nav.toc. 3: A comma-separated list of fragments, for example #intro, #faq.
-#: includes/class-khfd-strings.php:376
+#: includes/class-khfd-strings.php:463
 msgid "A script can take a link like this over, and Frontend Doctor cannot see scripts, so this is context rather than a confirmed fault."
 msgstr ""
 
-#: includes/class-khfd-strings.php:377
+#: includes/class-khfd-strings.php:464
 msgid "The browser follows a same-page link by looking for the element whose id matches the part after #, or an a element with that name. When there is none, the address changes and the page stays where it is."
 msgstr ""
 
-#: includes/class-khfd-strings.php:378
+#: includes/class-khfd-strings.php:465
 msgid "Other links to the same place"
 msgstr ""
 
-#: includes/class-khfd-strings.php:379
+#: includes/class-khfd-strings.php:466
 msgid "Anchor target"
 msgstr ""
 
-#: includes/class-khfd-strings.php:380
+#: includes/class-khfd-strings.php:467
 msgid "Covers destination"
 msgstr ""
 
-#: includes/class-khfd-strings.php:381
+#: includes/class-khfd-strings.php:468
 msgid "Hidden start"
 msgstr ""
 
 #. translators: A height, for example 30px.
-#: includes/class-khfd-strings.php:383
+#: includes/class-khfd-strings.php:470
 msgid "%s hidden"
 msgstr ""
 
-#: includes/class-khfd-strings.php:385
+#: includes/class-khfd-strings.php:472
 msgid "No destination"
 msgstr ""
 
 #. translators: 1: The section, for example h2#pricing. 2: The element covering it, for example header.site-header.
-#: includes/class-khfd-strings.php:387
+#: includes/class-khfd-strings.php:474
 msgid "Showing %1$s and %2$s, which covers the start of it."
 msgstr ""
 
 #. translators: A link, for example a.toc-link.
-#: includes/class-khfd-strings.php:389
+#: includes/class-khfd-strings.php:476
 msgid "Showing %s. It has no destination on this page."
 msgstr ""
 
 #. translators: %s: A distance in pixels, for example 6px.
-#: includes/class-khfd-strings.php:395
+#: includes/class-khfd-strings.php:482
 msgid "%s travel"
 msgstr ""
 
 #. translators: %s: A distance in pixels, for example 6px.
-#: includes/class-khfd-strings.php:396
+#: includes/class-khfd-strings.php:483
 msgid "no travel"
 msgstr ""
 
+#: includes/class-khfd-strings.php:484
+msgid "Scrolling turned off"
+msgstr ""
+
+#. translators: %s: Distance in pixels.
+#: includes/class-khfd-strings.php:486
+msgid "%s below the screen"
+msgstr ""
+
 #. translators: 1: CSS selector or label of an element on the page. 2: A sentence describing how much room it has to move.
-#: includes/class-khfd-strings.php:399
+#: includes/class-khfd-strings.php:489
 msgid "Showing %1$s. %2$s"
 msgstr ""
 
 #. translators: %s: A distance in pixels, for example 6px.
-#: includes/class-khfd-strings.php:401
+#: includes/class-khfd-strings.php:491
 msgid "It has %s of room to move."
 msgstr ""
 
 #. translators: %s: A distance in pixels, for example 6px.
-#: includes/class-khfd-strings.php:402
+#: includes/class-khfd-strings.php:492
 msgid "It has no room to move."
 msgstr ""
 
-#: includes/class-khfd-strings.php:403
+#: includes/class-khfd-strings.php:493
 msgid "It has no sticky offset set."
 msgstr ""
 
-#: includes/class-khfd-strings.php:405
+#: includes/class-khfd-strings.php:495
 msgid "horizontal"
 msgstr ""
 
-#: includes/class-khfd-strings.php:406
+#: includes/class-khfd-strings.php:496
 msgid "vertical"
 msgstr ""
 
-#: includes/class-khfd-strings.php:408
+#: includes/class-khfd-strings.php:498
 msgid "left"
 msgstr ""
 
-#: includes/class-khfd-strings.php:409
+#: includes/class-khfd-strings.php:499
 msgid "right"
 msgstr ""
 
-#: includes/class-khfd-strings.php:410
+#: includes/class-khfd-strings.php:500
 msgid "top"
 msgstr ""
 
-#: includes/class-khfd-strings.php:411
+#: includes/class-khfd-strings.php:501
 msgid "bottom"
 msgstr ""
 
-#: includes/class-khfd-strings.php:413
+#: includes/class-khfd-strings.php:503
 msgid "inline-start"
 msgstr ""
 
-#: includes/class-khfd-strings.php:414
+#: includes/class-khfd-strings.php:504
 msgid "inline-end"
 msgstr ""
 
-#: includes/class-khfd-strings.php:415
+#: includes/class-khfd-strings.php:505
 msgid "block-start"
 msgstr ""
 
-#: includes/class-khfd-strings.php:416
+#: includes/class-khfd-strings.php:506
 msgid "block-end"
 msgstr ""
 
 #. translators: %s: Plugin version number.
-#: includes/class-khfd-strings.php:419
+#: includes/class-khfd-strings.php:509
 msgid "KineticHub Frontend Doctor %s"
 msgstr ""
 
 #. translators: %s: Plugin version number.
-#: includes/class-khfd-strings.php:420
+#: includes/class-khfd-strings.php:510
 msgid "Finding"
 msgstr ""
 
-#: includes/class-khfd-strings.php:421
+#: includes/class-khfd-strings.php:511
 msgid "Severity"
 msgstr ""
 
-#: includes/class-khfd-strings.php:422
+#: includes/class-khfd-strings.php:512
 msgid "Page condition"
 msgstr ""
 
-#: includes/class-khfd-strings.php:423
+#: includes/class-khfd-strings.php:513
 msgid "Rule"
 msgstr ""
 
-#: includes/class-khfd-strings.php:424
+#: includes/class-khfd-strings.php:514
 msgid "URL"
 msgstr ""
 
-#: includes/class-khfd-strings.php:425
+#: includes/class-khfd-strings.php:515
+#: includes/class-khfd-strings.php:529
 msgid "Check"
 msgstr ""
 
+#: includes/class-khfd-strings.php:516
+msgid "Report copied to the clipboard. Read it before you share it."
+msgstr ""
+
+#: includes/class-khfd-strings.php:517
+msgid "Copying is not available here. The report is shown below: select it and copy."
+msgstr ""
+
+#: includes/class-khfd-strings.php:518
+msgid "Full report"
+msgstr ""
+
+#: includes/class-khfd-strings.php:519
+msgid "Frontend Doctor report"
+msgstr ""
+
+#: includes/class-khfd-strings.php:521
+msgid "Result"
+msgstr ""
+
+#: includes/class-khfd-strings.php:522
+msgid "How to read this report"
+msgstr ""
+
+#: includes/class-khfd-strings.php:523
+msgid "Severity is how much the problem affects visitors: Critical, Warning or Notice."
+msgstr ""
+
+#: includes/class-khfd-strings.php:524
+msgid "Page condition is how strong the evidence is. Confirmed: measured directly in the browser. Likely: measured, with one step inferred. Context: measured, but it may be intentional or handled by a script, so review it before treating it as a fault."
+msgstr ""
+
+#: includes/class-khfd-strings.php:525
+msgid "The element named as the cause has its own rating: a problem can be Confirmed while the element behind it is only Likely."
+msgstr ""
+
+#: includes/class-khfd-strings.php:526
+msgid "Sizes are CSS pixels at the viewport above. Elements are named by a CSS selector generated during the scan: the element’s id, otherwise its tag with up to three of its classes, otherwise its position in the page structure (tag:nth-of-type). An id or class selector is used only when it matched that one element on this page."
+msgstr ""
+
+#: includes/class-khfd-strings.php:527
+msgid "Frontend Doctor only measured the page and changed nothing. Recommended next steps are things to check. Something to try is derived from the measurements, but it has not been applied or tested."
+msgstr ""
+
+#: includes/class-khfd-strings.php:530
+msgid "Looks for"
+msgstr ""
+
+#. translators: Number of findings in the report.
+#: includes/class-khfd-strings.php:532
+msgid "Findings (%s)"
+msgstr ""
+
+#. translators: Number of findings in the report.
+#: includes/class-khfd-strings.php:533
+msgid "No findings."
+msgstr ""
+
+#: includes/class-khfd-strings.php:534
+msgid "Privacy: credentials, sensitive query values and token-like address fragments were removed. The report holds measurements, CSS values and selectors, not page text, form input or cookies."
+msgstr ""
+
+#: includes/class-khfd-strings.php:535
+msgid "Read the report before sharing it outside your team: the page address, selectors and class names describe how your site is built."
+msgstr ""
+
+#: includes/class-khfd-strings.php:538
+msgid "Click or tap an element to inspect it."
+msgstr ""
+
+#: includes/class-khfd-strings.php:539
+msgid "See whether it can be seen and clicked, and what limits it."
+msgstr ""
+
+#: includes/class-khfd-strings.php:540
+msgid "Links and buttons are not pressed while you pick."
+msgstr ""
+
+#: includes/class-khfd-strings.php:541
+msgid "Esc stops. Keyboard: Tab to an element, then Enter."
+msgstr ""
+
+#: includes/class-khfd-strings.php:542
+msgid "Done"
+msgstr ""
+
+#: includes/class-khfd-strings.php:543
+msgid "Picking stopped."
+msgstr ""
+
+#: includes/class-khfd-strings.php:544
+msgid "No name found"
+msgstr ""
+
+#: includes/class-khfd-strings.php:546
+msgid "Button"
+msgstr ""
+
+#: includes/class-khfd-strings.php:547
+msgid "Form field"
+msgstr ""
+
+#: includes/class-khfd-strings.php:549
+msgid "Show on page"
+msgstr ""
+
+#: includes/class-khfd-strings.php:550
+msgid "Pick another"
+msgstr ""
+
+#: includes/class-khfd-strings.php:551
+msgid "Select parent"
+msgstr ""
+
+#: includes/class-khfd-strings.php:552
+msgid "Details"
+msgstr ""
+
+#: includes/class-khfd-strings.php:553
+msgid "Measure again"
+msgstr ""
+
+#: includes/class-khfd-strings.php:554
+msgid "The page has moved or resized since this snapshot."
+msgstr ""
+
+#: includes/class-khfd-strings.php:555
+msgid "Under the point, top first (hit-test order):"
+msgstr ""
+
+#: includes/class-khfd-strings.php:556
+msgid "Copy Element Report"
+msgstr ""
+
+#: includes/class-khfd-strings.php:557
+msgid "As Markdown, for a ticket or an AI assistant. Nothing is sent."
+msgstr ""
+
+#: includes/class-khfd-strings.php:558
+msgid "Element report"
+msgstr ""
+
+#: includes/class-khfd-strings.php:559
+msgid "In the current scan"
+msgstr ""
+
+#: includes/class-khfd-strings.php:560
+msgid "Where a click lands, not whether a script answers it."
+msgstr ""
+
+#: includes/class-khfd-strings.php:561
+msgid "Where is this CSS set?"
+msgstr ""
+
+#: includes/class-khfd-strings.php:562
+msgid "Where the CSS comes from could not be loaded on this page."
+msgstr ""
+
+#: includes/class-khfd-strings.php:563
+msgid "How do components interact here?"
+msgstr ""
+
+#: includes/class-khfd-strings.php:564
+msgid "How components interact could not be loaded on this page."
+msgstr ""
+
+#: includes/class-khfd-strings.php:565
+msgid "No longer on the page."
+msgstr ""
+
+#: includes/class-khfd-strings.php:566
+msgid "It was removed or replaced. Pick it again."
+msgstr ""
+
+#: includes/class-khfd-strings.php:567
+msgid "Not shown."
+msgstr ""
+
+#. translators: 1: a CSS declaration such as "display: none". 2: the element it is on.
+#: includes/class-khfd-strings.php:569
+msgid "%1$s on %2$s. Often intentional, as in a closed menu."
+msgstr ""
+
+#. translators: 1: a CSS declaration such as "display: none". 2: the element it is on.
+#: includes/class-khfd-strings.php:570
+msgid "No area of its own."
+msgstr ""
+
+#. translators: %s: its size, such as "0 × 0px".
+#: includes/class-khfd-strings.php:572
+msgid "%s: nothing of its own to see or click."
+msgstr ""
+
+#. translators: %s: its size, such as "0 × 0px".
+#: includes/class-khfd-strings.php:573
+msgid "Invisible."
+msgstr ""
+
+#. translators: %s: the element with opacity: 0.
+#: includes/class-khfd-strings.php:575
+msgid "opacity: 0 on %s. It still takes clicks."
+msgstr ""
+
+#. translators: %s: the element with opacity: 0.
+#: includes/class-khfd-strings.php:576
+msgid "Fully cut off."
+msgstr ""
+
+#. translators: %s: the element that clips it.
+#: includes/class-khfd-strings.php:578
+msgid "%s clips it away completely."
+msgstr ""
+
+#. translators: %s: the element that clips it.
+#: includes/class-khfd-strings.php:579
+msgid "Off screen."
+msgstr ""
+
+#: includes/class-khfd-strings.php:580
+msgid "None of it is in the viewport. Show on page scrolls to it."
+msgstr ""
+
+#: includes/class-khfd-strings.php:581
+#: includes/class-khfd-strings.php:657
+msgid "Behind an open dialog."
+msgstr ""
+
+#: includes/class-khfd-strings.php:582
+msgid "An open modal dialog makes the rest of the page inert."
+msgstr ""
+
+#: includes/class-khfd-strings.php:583
+msgid "Disabled."
+msgstr ""
+
+#. translators: %s: "disabled" or "inert".
+#: includes/class-khfd-strings.php:585
+msgid "The page marks it %s."
+msgstr ""
+
+#. translators: %s: "disabled" or "inert".
+#: includes/class-khfd-strings.php:586
+msgid "Can be seen, but does not take the pointer."
+msgstr ""
+
+#. translators: 1: where pointer-events: none is set. 2: where clicks go instead.
+#: includes/class-khfd-strings.php:588
+msgid "pointer-events: none on %1$s; clicks go to %2$s."
+msgstr ""
+
+#. translators: 1: where pointer-events: none is set. 2: where clicks go instead.
+#: includes/class-khfd-strings.php:589
+msgid "Can be seen, but the pointer cannot reach it."
+msgstr ""
+
+#. translators: 1: number of points. 2: number of points. 3: the element that takes the clicks.
+#: includes/class-khfd-strings.php:591
+msgid "At %1$s of %2$s sampled points a click lands on %3$s instead."
+msgstr ""
+
+#. translators: 1: number of points. 2: number of points. 3: the element that takes the clicks.
+#: includes/class-khfd-strings.php:592
+msgid "Covered."
+msgstr ""
+
+#. translators: 1: number of sampled points. 2: the element that takes the clicks.
+#: includes/class-khfd-strings.php:594
+msgid "None of the %1$s sampled points reach it; clicks land on %2$s."
+msgstr ""
+
+#. translators: 1: number of sampled points. 2: the element that takes the clicks.
+#: includes/class-khfd-strings.php:595
+msgid "Partly covered."
+msgstr ""
+
+#. translators: 1: points that reach it. 2: points sampled. 3: what the others land on.
+#: includes/class-khfd-strings.php:597
+msgid "Reached at %1$s of %2$s sampled points; the rest land on %3$s."
+msgstr ""
+
+#. translators: 1: points that reach it. 2: points sampled. 3: what the others land on.
+#: includes/class-khfd-strings.php:598
+msgid "Partly cut off."
+msgstr ""
+
+#. translators: 1: the element that clips it. 2: a percentage.
+#: includes/class-khfd-strings.php:600
+msgid "%1$s hides %2$s of it."
+msgstr ""
+
+#. translators: 1: the element that clips it. 2: a percentage.
+#: includes/class-khfd-strings.php:601
+msgid "Too small to sample."
+msgstr ""
+
+#: includes/class-khfd-strings.php:602
+msgid "Too little of it is on screen to sample."
+msgstr ""
+
+#: includes/class-khfd-strings.php:603
+msgid "Can be seen and reached."
+msgstr ""
+
+#. translators: %s: number of sampled points.
+#: includes/class-khfd-strings.php:605
+msgid "A click lands on it at all %s sampled points."
+msgstr ""
+
+#. translators: %s: number of sampled points.
+#: includes/class-khfd-strings.php:606
+msgid "Can be seen."
+msgstr ""
+
+#: includes/class-khfd-strings.php:607
+msgid "On screen and not cut off."
+msgstr ""
+
+#: includes/class-khfd-strings.php:608
+msgid "Visible"
+msgstr ""
+
+#: includes/class-khfd-strings.php:609
+msgid "Not visible"
+msgstr ""
+
+#: includes/class-khfd-strings.php:610
+msgid "Off screen"
+msgstr ""
+
+#. translators: %s: a percentage.
+#: includes/class-khfd-strings.php:612
+msgid "%s on screen"
+msgstr ""
+
+#. translators: %s: a percentage.
+#: includes/class-khfd-strings.php:613
+msgid "Clickable"
+msgstr ""
+
+#: includes/class-khfd-strings.php:614
+msgid "Not clickable"
+msgstr ""
+
+#: includes/class-khfd-strings.php:615
+msgid "Partly covered"
+msgstr ""
+
+#: includes/class-khfd-strings.php:616
+msgid "Not a control"
+msgstr ""
+
+#: includes/class-khfd-strings.php:617
+msgid "Disabled"
+msgstr ""
+
+#: includes/class-khfd-strings.php:618
+msgid "Not checked"
+msgstr ""
+
+#. translators: 1: points that reach it. 2: points sampled.
+#: includes/class-khfd-strings.php:620
+msgid "Reached at %1$s of %2$s points"
+msgstr ""
+
+#. translators: 1: points that reach it. 2: points sampled.
+#: includes/class-khfd-strings.php:621
+msgid "Nothing on screen to sample"
+msgstr ""
+
+#: includes/class-khfd-strings.php:622
+msgid "Not cut off"
+msgstr ""
+
+#: includes/class-khfd-strings.php:623
+msgid "Partly cut off"
+msgstr ""
+
+#: includes/class-khfd-strings.php:624
+msgid "Fully cut off"
+msgstr ""
+
+#. translators: %s: the element that clips it.
+#: includes/class-khfd-strings.php:626
+msgid "By %s"
+msgstr ""
+
+#. translators: %s: the element that clips it.
+#: includes/class-khfd-strings.php:627
+msgid "Scrolls with page"
+msgstr ""
+
+#: includes/class-khfd-strings.php:628
+msgid "In a scroll area"
+msgstr ""
+
+#: includes/class-khfd-strings.php:629
+msgid "Fixed to the screen"
+msgstr ""
+
+#: includes/class-khfd-strings.php:630
+msgid "Sticky"
+msgstr ""
+
+#: includes/class-khfd-strings.php:631
+msgid "Reached"
+msgstr ""
+
+#. translators: 1: points that reach it. 2: points sampled.
+#: includes/class-khfd-strings.php:633
+msgid "%1$s of %2$s points"
+msgstr ""
+
+#. translators: 1: points that reach it. 2: points sampled.
+#: includes/class-khfd-strings.php:634
+msgid "Size"
+msgstr ""
+
+#: includes/class-khfd-strings.php:635
+msgid "Positioned against"
+msgstr ""
+
+#: includes/class-khfd-strings.php:636
+msgid "The viewport"
+msgstr ""
+
+#: includes/class-khfd-strings.php:637
+msgid "Inspected"
+msgstr ""
+
+#: includes/class-khfd-strings.php:638
+msgid "Takes the clicks"
+msgstr ""
+
+#: includes/class-khfd-strings.php:639
+msgid "Cuts it off"
+msgstr ""
+
+#: includes/class-khfd-strings.php:640
+msgid "Frontend Doctor element report"
+msgstr ""
+
+#: includes/class-khfd-strings.php:641
+msgid "approximate name"
+msgstr ""
+
+#. translators: %s: the control under the hovered element.
+#: includes/class-khfd-strings.php:643
+msgid "Covered here: %s. A click lands on this instead."
+msgstr ""
+
+#. translators: %s: the control under the hovered element.
+#: includes/class-khfd-strings.php:644
+msgid "The page has changed since this snapshot."
+msgstr ""
+
+#: includes/class-khfd-strings.php:645
+msgid "The element has been removed from the page since this snapshot."
+msgstr ""
+
+#: includes/class-khfd-strings.php:646
+msgid "Frame"
+msgstr ""
+
+#: includes/class-khfd-strings.php:647
+msgid "Component"
+msgstr ""
+
+#: includes/class-khfd-strings.php:648
+msgid "Inside a frame."
+msgstr ""
+
+#. translators: %s: the frame element.
+#: includes/class-khfd-strings.php:650
+msgid "%s shows another document. What is inside it cannot be inspected from this page; the checks below describe the frame’s own box."
+msgstr ""
+
+#. translators: %s: the frame element.
+#: includes/class-khfd-strings.php:651
+msgid "Inside a component that cannot be inspected."
+msgstr ""
+
+#. translators: %s: the custom element.
+#: includes/class-khfd-strings.php:653
+msgid "%s is a custom element with no open shadow root and no child elements. Whether it draws anything of its own, and how, cannot be established from the page; the checks below describe its own box."
+msgstr ""
+
+#. translators: %s: the custom element.
+#: includes/class-khfd-strings.php:654
+msgid "Covered at this scroll position."
+msgstr ""
+
+#. translators: %s: the fixed or sticky layer that takes the clicks.
+#: includes/class-khfd-strings.php:656
+msgid "Clicks land on %s here. It stays in place while the page scrolls, and scrolling uncovers this control, so Scan does not report it."
+msgstr ""
+
+#. translators: %s: the element that takes the clicks.
+#: includes/class-khfd-strings.php:659
+msgid "Clicks land on %s, part of an open dialog marked aria-modal. Scan does not report controls behind an open dialog."
+msgstr ""
+
+#. translators: %s: the element that takes the clicks.
+#: includes/class-khfd-strings.php:660
+msgid "Does not take the pointer, as marked."
+msgstr ""
+
+#. translators: 1: where pointer-events: none is set. 2: where clicks go instead.
+#: includes/class-khfd-strings.php:662
+msgid "pointer-events: none on %1$s; clicks go to %2$s. It is marked as the current page or as disabled, so Scan does not report it."
+msgstr ""
+
+#. translators: %s: the titles of the scan findings about this element.
+#: includes/class-khfd-strings.php:664
+msgid "Scan page reports: %s."
+msgstr ""
+
+#. translators: 1: the element that cuts it off. 2: the ancestor it is positioned against, with the CSS that makes it so.
+#: includes/class-khfd-strings.php:666
+msgid "%1$s is position: fixed, but positioned against %2$s, not the viewport."
+msgstr ""
+
+#. translators: 1: the element that cuts it off. 2: the ancestor it is positioned against, with the CSS that makes it so.
+#: includes/class-khfd-strings.php:667
+msgid "Covered here"
+msgstr ""
+
+#: includes/class-khfd-strings.php:668
+msgid "Behind a dialog"
+msgstr ""
+
+#: includes/class-khfd-strings.php:669
+msgid "No pointer, as marked"
+msgstr ""
+
+#: includes/class-khfd-strings.php:670
+msgid "Not fixed to the screen"
+msgstr ""
+
+#. translators: %s: the ancestor a fixed element is positioned against, with the CSS that makes it so.
+#: includes/class-khfd-strings.php:672
+msgid "Fixed to %s, not to the viewport"
+msgstr ""
+
+#. translators: %s: a length in px.
+#: includes/class-khfd-strings.php:674
+msgid "%s from the top"
+msgstr ""
+
+#. translators: %s: a length in px.
+#: includes/class-khfd-strings.php:676
+msgid "%s from the bottom"
+msgstr ""
+
+#. translators: %s: a length in px.
+#: includes/class-khfd-strings.php:678
+msgid "%s from the left"
+msgstr ""
+
+#. translators: %s: a length in px.
+#: includes/class-khfd-strings.php:680
+msgid "%s from the right"
+msgstr ""
+
+#. translators: %s: a length in px.
+#: includes/class-khfd-strings.php:682
+msgid "all of it %s above its top edge"
+msgstr ""
+
+#. translators: %s: a length in px.
+#: includes/class-khfd-strings.php:684
+msgid "all of it %s below its bottom edge"
+msgstr ""
+
+#. translators: %s: a length in px.
+#: includes/class-khfd-strings.php:686
+msgid "all of it %s left of its left edge"
+msgstr ""
+
+#. translators: %s: a length in px.
+#: includes/class-khfd-strings.php:688
+msgid "all of it %s right of its right edge"
+msgstr ""
+
+#. translators: %s: a length in px.
+#: includes/class-khfd-strings.php:689
+msgid "Why it is on top"
+msgstr ""
+
+#: includes/class-khfd-strings.php:690
+msgid "The boxes that decide it"
+msgstr ""
+
+#: includes/class-khfd-strings.php:691
+msgid "Inferred from computed CSS (stacking contexts) and consistent with where the browser’s hit test lands the clicks. The hit test is the observation; this is an explanation of it, not a fix."
+msgstr ""
+
+#. translators: 1: the box on top. 2: its stacking level. 3: the box holding this element. 4: its level. 5: the stacking context both are compared in.
+#: includes/class-khfd-strings.php:693
+msgid "Inside %5$s, %1$s is at %2$s and %3$s at %4$s, so %1$s and everything in it paints above."
+msgstr ""
+
+#. translators: 1: the box on top. 2: their stacking level. 3: the box holding this element. 5: the stacking context both are compared in.
+#: includes/class-khfd-strings.php:695
+msgid "Inside %5$s, %1$s and %3$s are both at %2$s, so %1$s, later in the page, paints above."
+msgstr ""
+
+#. translators: %1$s: the stacking context that holds the inspected element.
+#: includes/class-khfd-strings.php:697
+msgid "This element is inside the stacking context of %1$s, so a z-index on this element only orders it within %1$s."
+msgstr ""
+
+#. translators: %s: a stacking level: a z-index value, or "normal flow".
+#: includes/class-khfd-strings.php:699
+msgid "level %s"
+msgstr ""
+
+#. translators: %s: a stacking level: a z-index value, or "normal flow".
+#: includes/class-khfd-strings.php:700
+msgid "the normal-flow level, below level 0"
+msgstr ""
+
+#: includes/class-khfd-strings.php:701
+msgid "positioned, z-index: auto"
+msgstr ""
+
+#: includes/class-khfd-strings.php:702
+msgid "both are compared here"
+msgstr ""
+
+#: includes/class-khfd-strings.php:703
+#: includes/class-khfd-strings.php:922
+msgid "paints on top"
+msgstr ""
+
+#: includes/class-khfd-strings.php:704
+msgid "this element"
+msgstr ""
+
+#: includes/class-khfd-strings.php:705
+msgid "the hit test lands here"
+msgstr ""
+
+#. translators: %s: a stacking level.
+#: includes/class-khfd-strings.php:707
+msgid "Compared for stacking · %s"
+msgstr ""
+
+#. translators: %s: a stacking level.
+#: includes/class-khfd-strings.php:708
+msgid "Clipping"
+msgstr ""
+
+#: includes/class-khfd-strings.php:709
+msgid "Cutting box positioned against"
+msgstr ""
+
+#: includes/class-khfd-strings.php:710
+msgid "Scrolling"
+msgstr ""
+
+#: includes/class-khfd-strings.php:711
+msgid "Overflow"
+msgstr ""
+
+#: includes/class-khfd-strings.php:712
+msgid "Vertical scroll range"
+msgstr ""
+
+#: includes/class-khfd-strings.php:713
+msgid "Horizontal scroll range"
+msgstr ""
+
+#. translators: 1: how far it can scroll. 2: where it is scrolled to.
+#: includes/class-khfd-strings.php:715
+msgid "%1$s, now at %2$s"
+msgstr ""
+
+#. translators: 1: how far it can scroll. 2: where it is scrolled to.
+#: includes/class-khfd-strings.php:716
+msgid "Ancestors that bear on it"
+msgstr ""
+
+#. translators: %s: overflow values.
+#: includes/class-khfd-strings.php:718
+msgid "clips it (overflow: %s)"
+msgstr ""
+
+#. translators: %s: the CSS that makes it the containing block.
+#: includes/class-khfd-strings.php:720
+msgid "positions it (%s)"
+msgstr ""
+
+#. translators: %s: the CSS that makes it the containing block.
+#: includes/class-khfd-strings.php:721
+msgid "its scroll area"
+msgstr ""
+
+#. translators: %s: the CSS that makes it a stacking context.
+#: includes/class-khfd-strings.php:723
+msgid "stacking context (%s)"
+msgstr ""
+
+#: includes/class-khfd-strings.php:726
+msgid "Where the CSS comes from"
+msgstr ""
+
+#: includes/class-khfd-strings.php:727
+msgid "Reading stylesheets…"
+msgstr ""
+
+#: includes/class-khfd-strings.php:728
+msgid "Stop"
+msgstr ""
+
+#: includes/class-khfd-strings.php:729
+msgid "Stopped."
+msgstr ""
+
+#: includes/class-khfd-strings.php:730
+msgid "The stylesheets could not be read here."
+msgstr ""
+
+#: includes/class-khfd-strings.php:731
+msgid "Try again"
+msgstr ""
+
+#: includes/class-khfd-strings.php:732
+msgid "The stylesheets changed while they were read."
+msgstr ""
+
+#: includes/class-khfd-strings.php:733
+msgid "This card measured no CSS to trace."
+msgstr ""
+
+#: includes/class-khfd-strings.php:734
+msgid "Evidence"
+msgstr ""
+
+#: includes/class-khfd-strings.php:735
+msgid "Where the CSS was found: not proof that a plugin or theme is at fault, or of a conflict."
+msgstr ""
+
+#. translators: 1: how many rules were read. 2: how long it took, such as "120 ms".
+#: includes/class-khfd-strings.php:737
+msgid "Read %1$s rules in %2$s, as this administrator sees the page, at this width and in this state."
+msgstr ""
+
+#. translators: %s: how many CSS properties.
+#: includes/class-khfd-strings.php:739
+msgid "This element’s Relevant CSS (%s)"
+msgstr ""
+
+#. translators: %s: the element that takes the clicks.
+#: includes/class-khfd-strings.php:741
+msgid "Takes the clicks: %s"
+msgstr ""
+
+#. translators: %s: a box the stacking explanation compares.
+#: includes/class-khfd-strings.php:743
+msgid "Why it is on top: %s"
+msgstr ""
+
+#. translators: %s: the element whose CSS hides it.
+#: includes/class-khfd-strings.php:745
+msgid "Not shown: %s"
+msgstr ""
+
+#. translators: %s: the element with opacity: 0.
+#: includes/class-khfd-strings.php:747
+msgid "Invisible: %s"
+msgstr ""
+
+#. translators: %s: the element that clips it.
+#: includes/class-khfd-strings.php:749
+msgid "Cuts it off: %s"
+msgstr ""
+
+#. translators: %s: the inspected element.
+#: includes/class-khfd-strings.php:751
+msgid "This element: %s"
+msgstr ""
+
+#. translators: %s: the inspected element.
+#: includes/class-khfd-strings.php:752
+msgid "Sets the value the card reports."
+msgstr ""
+
+#: includes/class-khfd-strings.php:753
+msgid "Part of the stacking explanation, which is inferred: Likely at most."
+msgstr ""
+
+#. translators: %s: who ships the CSS, such as "plugin elementor".
+#: includes/class-khfd-strings.php:755
+msgid "Set by %s"
+msgstr ""
+
+#. translators: %s: who ships the CSS.
+#: includes/class-khfd-strings.php:757
+msgid "Strongest readable candidate: %s"
+msgstr ""
+
+#. translators: 1: the ancestor it inherits from. 2: who ships the CSS.
+#: includes/class-khfd-strings.php:759
+msgid "Inherited from %1$s, set there by %2$s"
+msgstr ""
+
+#. translators: 1: the ancestor it inherits from. 2: who ships the CSS.
+#: includes/class-khfd-strings.php:761
+msgid "Inherited from %1$s; strongest readable candidate there: %2$s"
+msgstr ""
+
+#. translators: %s: the ancestor it inherits from.
+#: includes/class-khfd-strings.php:763
+msgid "Inherited from %s"
+msgstr ""
+
+#. translators: %s: the ancestor it inherits from.
+#: includes/class-khfd-strings.php:764
+msgid "No readable declaration sets it: the initial value, an inherited default, the browser’s own stylesheet, or the browser adjusting it for other properties."
+msgstr ""
+
+#. translators: %s: the initial value.
+#: includes/class-khfd-strings.php:766
+msgid "The initial value %s, registered with @property"
+msgstr ""
+
+#. translators: %s: the animation's name.
+#: includes/class-khfd-strings.php:768
+msgid "The animation “%s”, running or filling now"
+msgstr ""
+
+#. translators: %s: the property being transitioned.
+#: includes/class-khfd-strings.php:770
+msgid "A transition of %s, running now"
+msgstr ""
+
+#. translators: %s: the property being transitioned.
+#: includes/class-khfd-strings.php:771
+msgid "An animation started by a script, running now"
+msgstr ""
+
+#: includes/class-khfd-strings.php:772
+msgid "The hidden attribute, through the browser’s own stylesheet"
+msgstr ""
+
+#. translators: %s: width or height.
+#: includes/class-khfd-strings.php:774
+msgid "The %s attribute on the element (a presentational hint)"
+msgstr ""
+
+#. translators: %s: width or height.
+#: includes/class-khfd-strings.php:775
+msgid "Not established"
+msgstr ""
+
+#: includes/class-khfd-strings.php:777
+msgid "Unknown"
+msgstr ""
+
+#: includes/class-khfd-strings.php:778
+msgid "Unavailable"
+msgstr ""
+
+#: includes/class-khfd-strings.php:779
+msgid "Every stylesheet was read and ranked; the browser’s value agrees."
+msgstr ""
+
+#: includes/class-khfd-strings.php:780
+msgid "Browser value (computed)"
+msgstr ""
+
+#: includes/class-khfd-strings.php:781
+msgid "Browser value (used, after layout)"
+msgstr ""
+
+#: includes/class-khfd-strings.php:782
+msgid "Declaration"
+msgstr ""
+
+#. translators: %s: how many selectors the rule lists.
+#: includes/class-khfd-strings.php:785
+msgid "One of %s selectors in the rule; this one matches."
+msgstr ""
+
+#. translators: %s: how many selectors the rule lists.
+#: includes/class-khfd-strings.php:786
+msgid "Applies here"
+msgstr ""
+
+#: includes/class-khfd-strings.php:787
+msgid "Source"
+msgstr ""
+
+#: includes/class-khfd-strings.php:788
+msgid "Found by"
+msgstr ""
+
+#: includes/class-khfd-strings.php:789
+msgid "Associated file"
+msgstr ""
+
+#: includes/class-khfd-strings.php:790
+msgid "Wins over"
+msgstr ""
+
+#. translators: %s: how many more declarations lose.
+#: includes/class-khfd-strings.php:792
+msgid "and %s more"
+msgstr ""
+
+#. translators: %s: how many more declarations lose.
+#: includes/class-khfd-strings.php:793
+msgid "Not active now"
+msgstr ""
+
+#: includes/class-khfd-strings.php:794
+msgid "Variable"
+msgstr ""
+
+#: includes/class-khfd-strings.php:795
+msgid "Limits"
+msgstr ""
+
+#: includes/class-khfd-strings.php:796
+msgid "Cascade layer"
+msgstr ""
+
+#: includes/class-khfd-strings.php:797
+msgid "The style attribute"
+msgstr ""
+
+#: includes/class-khfd-strings.php:798
+msgid "!important"
+msgstr ""
+
+#: includes/class-khfd-strings.php:799
+msgid "style attribute"
+msgstr ""
+
+#: includes/class-khfd-strings.php:800
+msgid "cascade layer order"
+msgstr ""
+
+#. translators: 1: the winner's specificity, such as "0,2,1". 2: the loser's.
+#: includes/class-khfd-strings.php:802
+msgid "specificity %1$s > %2$s"
+msgstr ""
+
+#. translators: 1: the winner's specificity, such as "0,2,1". 2: the loser's.
+#: includes/class-khfd-strings.php:803
+msgid "later in the page"
+msgstr ""
+
+#: includes/class-khfd-strings.php:804
+msgid "file location"
+msgstr ""
+
+#: includes/class-khfd-strings.php:805
+msgid "WordPress style id"
+msgstr ""
+
+#: includes/class-khfd-strings.php:806
+msgid "WordPress style handle"
+msgstr ""
+
+#: includes/class-khfd-strings.php:807
+msgid "folder name only"
+msgstr ""
+
+#: includes/class-khfd-strings.php:808
+msgid "not identifiable"
+msgstr ""
+
+#. translators: %s: a plugin's folder name.
+#: includes/class-khfd-strings.php:810
+msgid "plugin %s"
+msgstr ""
+
+#. translators: %s: a theme's folder name.
+#: includes/class-khfd-strings.php:812
+msgid "theme %s"
+msgstr ""
+
+#. translators: %s: a theme's folder name.
+#: includes/class-khfd-strings.php:814
+msgid "parent theme %s"
+msgstr ""
+
+#. translators: %s: a theme's folder name.
+#: includes/class-khfd-strings.php:816
+msgid "child theme %s"
+msgstr ""
+
+#. translators: %s: a theme's folder name.
+#: includes/class-khfd-strings.php:817
+msgid "WordPress"
+msgstr ""
+
+#: includes/class-khfd-strings.php:818
+msgid "WordPress block styles"
+msgstr ""
+
+#: includes/class-khfd-strings.php:819
+msgid "WordPress block supports, generated per block"
+msgstr ""
+
+#: includes/class-khfd-strings.php:820
+msgid "Global Styles: theme.json and Site Editor styles, merged by WordPress"
+msgstr ""
+
+#: includes/class-khfd-strings.php:821
+msgid "Global Styles: theme.json, Site Editor styles and Additional CSS, merged by WordPress"
+msgstr ""
+
+#: includes/class-khfd-strings.php:822
+msgid "Additional CSS (Customizer)"
+msgstr ""
+
+#. translators: %s: a page builder, such as "Elementor".
+#: includes/class-khfd-strings.php:824
+msgid "CSS generated by %s"
+msgstr ""
+
+#. translators: 1: a page builder. 2: a post id.
+#: includes/class-khfd-strings.php:826
+msgid "CSS generated by %1$s for post %2$s"
+msgstr ""
+
+#. translators: %s: a folder under uploads.
+#: includes/class-khfd-strings.php:828
+msgid "a file in uploads/%s"
+msgstr ""
+
+#. translators: %s: an optimizer, such as "Autoptimize".
+#: includes/class-khfd-strings.php:830
+msgid "an optimized file (%s)"
+msgstr ""
+
+#. translators: %s: an optimizer, such as "Autoptimize".
+#: includes/class-khfd-strings.php:831
+msgid "an optimized or cached file"
+msgstr ""
+
+#: includes/class-khfd-strings.php:832
+msgid "It combines CSS from several sources, so the original plugin or theme cannot be told from it."
+msgstr ""
+
+#: includes/class-khfd-strings.php:833
+msgid "Autoptimize can show this page unoptimized: add ?ao_noptimize=1 to the address, then inspect again."
+msgstr ""
+
+#. translators: %s: another site's host name.
+#: includes/class-khfd-strings.php:835
+msgid "a stylesheet from %s"
+msgstr ""
+
+#. translators: %s: a font service, such as "Google Fonts".
+#: includes/class-khfd-strings.php:837
+msgid "%s (font service)"
+msgstr ""
+
+#. translators: %s: a WordPress style handle.
+#: includes/class-khfd-strings.php:839
+msgid "inline CSS added to the handle “%s”"
+msgstr ""
+
+#. translators: %s: a WordPress style handle.
+#: includes/class-khfd-strings.php:840
+msgid "WordPress core registers this handle."
+msgstr ""
+
+#: includes/class-khfd-strings.php:841
+msgid "No stylesheet file uses this handle on this page."
+msgstr ""
+
+#: includes/class-khfd-strings.php:842
+msgid "WordPress does not record which plugin or theme added inline CSS to a handle."
+msgstr ""
+
+#. translators: %s: a style element's id.
+#: includes/class-khfd-strings.php:844
+msgid "a <style> element with the id “%s”"
+msgstr ""
+
+#. translators: %s: a style element's id.
+#: includes/class-khfd-strings.php:845
+msgid "a <style> element without an id"
+msgstr ""
+
+#: includes/class-khfd-strings.php:846
+msgid "a stylesheet created by a script"
+msgstr ""
+
+#: includes/class-khfd-strings.php:847
+msgid "the element’s style attribute, from the markup or a script"
+msgstr ""
+
+#: includes/class-khfd-strings.php:848
+msgid "a file on this site"
+msgstr ""
+
+#. translators: %s: how many stylesheets.
+#: includes/class-khfd-strings.php:850
+msgid "Stylesheets the page cannot read (another site, no CORS): %s. One of them could override this, even with the same value."
+msgstr ""
+
+#. translators: 1: how many of them. 2: the font services.
+#: includes/class-khfd-strings.php:852
+msgid "%1$s of them from %2$s, a font service: usually font definitions only, but the page cannot check, so they still limit the confidence."
+msgstr ""
+
+#. translators: %s: how many declarations.
+#: includes/class-khfd-strings.php:854
+msgid "Declarations under @container or @scope, not evaluated: %s."
+msgstr ""
+
+#. translators: %s: the declared value.
+#: includes/class-khfd-strings.php:856
+msgid "Declared %s. The browser reports the used value after layout; the difference alone does not say which layout constraint changed it."
+msgstr ""
+
+#. translators: %s: the declared value.
+#: includes/class-khfd-strings.php:857
+msgid "The browser’s value differs: something not visible here sets it, such as unreadable CSS, a script or a CSS feature not evaluated."
+msgstr ""
+
+#: includes/class-khfd-strings.php:858
+msgid "The declared value cannot be compared with the browser’s (relative units, calc(), keywords)."
+msgstr ""
+
+#. translators: %s: a state selector, such as ":hover".
+#: includes/class-khfd-strings.php:860
+msgid "The selector depends on the state %s, as it is at this moment."
+msgstr ""
+
+#. translators: %s: a state selector, such as ":hover".
+#: includes/class-khfd-strings.php:861
+msgid "Vertical writing modes are not modelled."
+msgstr ""
+
+#: includes/class-khfd-strings.php:862
+msgid "Inside a component (shadow root): its styles are not traced."
+msgstr ""
+
+#: includes/class-khfd-strings.php:863
+msgid "In another document (a frame)."
+msgstr ""
+
+#: includes/class-khfd-strings.php:866
+msgid "How components interact"
+msgstr ""
+
+#: includes/class-khfd-strings.php:867
+msgid "Possible conflict between components"
+msgstr ""
+
+#: includes/class-khfd-strings.php:868
+msgid "Component interaction, not a conflict"
+msgstr ""
+
+#: includes/class-khfd-strings.php:869
+msgid "One component’s CSS decides this"
+msgstr ""
+
+#: includes/class-khfd-strings.php:870
+msgid "Your site’s own CSS decides this"
+msgstr ""
+
+#: includes/class-khfd-strings.php:871
+msgid "Which components take part cannot be established"
+msgstr ""
+
+#: includes/class-khfd-strings.php:872
+msgid "Measured during an animation"
+msgstr ""
+
+#: includes/class-khfd-strings.php:873
+msgid "This layer appears intended"
+msgstr ""
+
+#: includes/class-khfd-strings.php:874
+msgid "Hidden by one declaration, with nothing competing"
+msgstr ""
+
+#: includes/class-khfd-strings.php:875
+msgid "No component interaction to explain here"
+msgstr ""
+
+#: includes/class-khfd-strings.php:876
+msgid "One component declares how this box should behave, and CSS from another component keeps that from taking effect."
+msgstr ""
+
+#: includes/class-khfd-strings.php:877
+msgid "CSS from more than one component decides what you see here. That is how CSS is meant to combine; it does not mean anything is wrong."
+msgstr ""
+
+#. translators: %s: a component, such as "plugin elementor".
+#: includes/class-khfd-strings.php:879
+msgid "Every declaration involved comes from %s."
+msgstr ""
+
+#. translators: %s: a component, such as "plugin elementor".
+#: includes/class-khfd-strings.php:880
+msgid "The deciding declaration is your site’s own CSS, so this is a design choice made on this site."
+msgstr ""
+
+#: includes/class-khfd-strings.php:881
+msgid "At least one declaration involved cannot be tied to a component, so no component is named as taking part."
+msgstr ""
+
+#: includes/class-khfd-strings.php:882
+msgid "An animation is running on this element or around it, so what is measured now may not last. Check again when it has finished."
+msgstr ""
+
+#: includes/class-khfd-strings.php:883
+msgid "The layer on top is an open dialog, which covers the page on purpose."
+msgstr ""
+
+#: includes/class-khfd-strings.php:884
+msgid "One declaration hides it, and no other component’s declaration competes with it."
+msgstr ""
+
+#: includes/class-khfd-strings.php:885
+msgid "Checked here: stacking order, fixed and sticky positioning, a rule that hides it at this width, clipping, and a scroll lock or overflow that Scan reports on this element."
+msgstr ""
+
+#: includes/class-khfd-strings.php:886
+msgid "The stacking model does not cover this arrangement (3D, the top layer or boxes in normal flow), so nothing is inferred."
+msgstr ""
+
+#: includes/class-khfd-strings.php:887
+msgid "Measured"
+msgstr ""
+
+#: includes/class-khfd-strings.php:888
+msgid "Inferred from the CSS"
+msgstr ""
+
+#. translators: 1: the box that declares the z-index. 2: its z-index. 3: the stacking context that holds it. 4: that context’s level. 5: the box on top. 6: its level.
+#: includes/class-khfd-strings.php:890
+msgid "%1$s declares z-index %2$s, but it is inside %3$s, a stacking context at level %4$s, so it cannot rise above %5$s (level %6$s)."
+msgstr ""
+
+#. translators: 1: the box on top. 2: its stacking level. 3: the box under it. 4: its level.
+#: includes/class-khfd-strings.php:892
+msgid "%1$s (level %2$s) paints above %3$s (level %4$s)."
+msgstr ""
+
+#. translators: 1: the box on top. 2: the box under it.
+#: includes/class-khfd-strings.php:894
+msgid "%1$s and %2$s are on the same level; %1$s comes later in the page, so it paints on top."
+msgstr ""
+
+#. translators: %s: the box on top.
+#: includes/class-khfd-strings.php:896
+msgid "Without its z-index, %s would still paint on top, because it comes later in the page. The z-index is not what decides this."
+msgstr ""
+
+#. translators: %s: the box on top.
+#: includes/class-khfd-strings.php:898
+msgid "Without its z-index, %s would still paint on top, because a positioned box paints above boxes in normal flow. The z-index is not what decides this."
+msgstr ""
+
+#. translators: %s: the box on top.
+#: includes/class-khfd-strings.php:900
+msgid "Without its z-index, %s would still paint on top, above a negative level. The z-index is not what decides this."
+msgstr ""
+
+#. translators: 1: the fixed element. 2: CSS properties, such as transform. 3: the box that holds it.
+#: includes/class-khfd-strings.php:902
+msgid "%1$s is position: fixed, but %2$s on %3$s makes that box its containing block, so it is fixed to %3$s, not to the screen."
+msgstr ""
+
+#. translators: 1: the sticky element. 2: the box it sticks in.
+#: includes/class-khfd-strings.php:904
+msgid "%1$s is position: sticky, but %2$s is a scroll container that does not scroll, so it has nowhere to stick."
+msgstr ""
+
+#. translators: 1: the scroll container. 2: a component. 3: a declaration, such as html { overflow-x: hidden }.
+#: includes/class-khfd-strings.php:906
+msgid "%1$s is a scroll container only because %2$s also sets %3$s."
+msgstr ""
+
+#. translators: 1: the rule that hides it. 2: the rule that shows it.
+#: includes/class-khfd-strings.php:908
+msgid "A rule that hides this at this width (%1$s) loses to %2$s."
+msgstr ""
+
+#. translators: %s: a declaration, such as nav { display: none }.
+#: includes/class-khfd-strings.php:910
+msgid "%s hides it."
+msgstr ""
+
+#. translators: 1: the element. 2: the box that clips it.
+#: includes/class-khfd-strings.php:912
+msgid "%1$s is cut off by the overflow of %2$s."
+msgstr ""
+
+#. translators: %s: the declarations that stop the page scrolling.
+#: includes/class-khfd-strings.php:914
+msgid "The page cannot scroll: %s."
+msgstr ""
+
+#. translators: %s: the element.
+#: includes/class-khfd-strings.php:916
+msgid "Scan reports %s wider than the screen; these are the declarations it measured."
+msgstr ""
+
+#. translators: 1: a declaration. 2: the element. 3: the other component.
+#: includes/class-khfd-strings.php:918
+msgid "%1$s on %2$s is also set, with the same value, by %3$s. On this page as measured, removing either one alone would likely change nothing; that was not tested."
+msgstr ""
+
+#. translators: 1: a declaration. 2: the element. 3: the other component.
+#: includes/class-khfd-strings.php:919
+msgid "declares the intended behaviour"
+msgstr ""
+
+#: includes/class-khfd-strings.php:920
+msgid "works against it"
+msgstr ""
+
+#: includes/class-khfd-strings.php:921
+msgid "makes that possible"
+msgstr ""
+
+#: includes/class-khfd-strings.php:923
+msgid "wins at this width"
+msgstr ""
+
+#: includes/class-khfd-strings.php:924
+msgid "loses"
+msgstr ""
+
+#: includes/class-khfd-strings.php:925
+msgid "paints below"
+msgstr ""
+
+#: includes/class-khfd-strings.php:926
+msgid "holds it in a lower stacking context"
+msgstr ""
+
+#: includes/class-khfd-strings.php:927
+msgid "asks for a higher level"
+msgstr ""
+
+#: includes/class-khfd-strings.php:928
+msgid "becomes what it is fixed to"
+msgstr ""
+
+#: includes/class-khfd-strings.php:929
+msgid "leaves it nowhere to stick"
+msgstr ""
+
+#: includes/class-khfd-strings.php:930
+msgid "hides it"
+msgstr ""
+
+#: includes/class-khfd-strings.php:931
+msgid "cuts it off"
+msgstr ""
+
+#: includes/class-khfd-strings.php:932
+msgid "stops the page scrolling"
+msgstr ""
+
+#: includes/class-khfd-strings.php:933
+msgid "sets what Scan measured"
+msgstr ""
+
+#: includes/class-khfd-strings.php:934
+msgid "Components taking part"
+msgstr ""
+
+#. translators: %s: a confidence word, such as "Confirmed".
+#: includes/class-khfd-strings.php:936
+msgid "Source: %s"
+msgstr ""
+
+#. translators: %s: a confidence word, such as "Confirmed".
+#: includes/class-khfd-strings.php:937
+msgid "Role"
+msgstr ""
+
+#: includes/class-khfd-strings.php:938
+msgid "Confidence"
+msgstr ""
+
+#: includes/class-khfd-strings.php:939
+msgid "WordPress core, not a plugin or a theme"
+msgstr ""
+
+#: includes/class-khfd-strings.php:940
+msgid "your site’s own CSS"
+msgstr ""
+
+#. translators: 1: a declaration. 2: where it comes from, such as an optimized file.
+#: includes/class-khfd-strings.php:942
+msgid "%1$s comes from %2$s: the original plugin or theme cannot be told."
+msgstr ""
+
+#. translators: 1: a declaration. 2: where it comes from, such as inline CSS added to a handle.
+#: includes/class-khfd-strings.php:944
+msgid "%1$s is %2$s. WordPress does not record which plugin or theme added it."
+msgstr ""
+
+#. translators: 1: a declaration. 2: where it comes from.
+#: includes/class-khfd-strings.php:946
+msgid "%1$s comes from %2$s, which cannot be tied to a component."
+msgstr ""
+
+#. translators: %s: an element and a CSS property.
+#: includes/class-khfd-strings.php:948
+msgid "%1$s is a CSS default: nothing on the page declares it."
+msgstr ""
+
+#. translators: 1: a declaration. 2: a confidence level, such as Unknown.
+#: includes/class-khfd-strings.php:950
+msgid "%1$s cannot be traced with confidence (%2$s)."
+msgstr ""
+
+#. translators: 1: a declaration. 2: a confidence level, such as Unknown.
+#: includes/class-khfd-strings.php:951
+msgid "Frontend Doctor changed nothing on this page and tested nothing. Removing a declaration may fix this, or break something else."
+msgstr ""
+
+#: includes/class-khfd-strings.php:952
+msgid "Taking part is not being at fault. Which side should change is a design decision."
+msgstr ""
+
+#: includes/class-khfd-strings.php:953
+msgid "These declarations make the mechanism; they may not be all that is involved."
+msgstr ""
+
+#: includes/class-khfd-strings.php:954
+msgid "Whether this is intended cannot be told from the page."
+msgstr ""
+
+#: includes/class-khfd-strings.php:955
+msgid "Measured at this moment, as this administrator sees the page: hover, open menus and animations can change it."
+msgstr ""
+
+#: includes/class-khfd-strings.php:959
+msgid "End comparison"
+msgstr ""
+
+#: includes/class-khfd-strings.php:960
+msgid "Compare this scan with one at another width, in this tab. Nothing is loaded again or stored: the reference stays in memory until you clear it, close Frontend Doctor or leave the page."
+msgstr ""
+
+#: includes/class-khfd-strings.php:961
+msgid "Resizing can make the site’s own scripts rebuild menus, sliders and other parts of the page. Frontend Doctor only compares; it changes nothing."
+msgstr ""
+
+#: includes/class-khfd-strings.php:962
+msgid "A narrower window is a narrower CSS width, not a phone: touch, the user agent and the pixel ratio stay as they are unless device mode changes them."
+msgstr ""
+
+#: includes/class-khfd-strings.php:963
+msgid "This scan"
+msgstr ""
+
+#: includes/class-khfd-strings.php:964
+msgid "Reference"
+msgstr ""
+
+#. translators: 1: width. 2: height, both numbers of CSS pixels.
+#: includes/class-khfd-strings.php:966
+msgid "%1$s × %2$s CSS px"
+msgstr ""
+
+#. translators: %s: a number such as 2.
+#: includes/class-khfd-strings.php:968
+msgid "pixel ratio %s"
+msgstr ""
+
+#. translators: %s: a number such as 2.
+#: includes/class-khfd-strings.php:969
+msgid "coarse pointer (touch)"
+msgstr ""
+
+#: includes/class-khfd-strings.php:970
+msgid "fine pointer"
+msgstr ""
+
+#: includes/class-khfd-strings.php:971
+msgid "hover"
+msgstr ""
+
+#: includes/class-khfd-strings.php:972
+msgid "no hover"
+msgstr ""
+
+#. translators: 1: a distance such as 100px. 2: html or body.
+#: includes/class-khfd-strings.php:974
+msgid "Content reaches %1$s past the edge, and the page hides sideways overflow (set on %2$s). Viewport Doctor reports it only when text or a control is cut."
+msgstr ""
+
+#. translators: 1: a distance such as 100px. 2: html or body.
+#: includes/class-khfd-strings.php:975
+msgid "Use this scan as the reference"
+msgstr ""
+
+#: includes/class-khfd-strings.php:976
+msgid "Replace the reference with this scan"
+msgstr ""
+
+#: includes/class-khfd-strings.php:977
+msgid "Clear the reference"
+msgstr ""
+
+#: includes/class-khfd-strings.php:978
+msgid "Copy Comparison Report"
+msgstr ""
+
+#: includes/class-khfd-strings.php:979
+msgid "Comparison report"
+msgstr ""
+
+#. translators: %s: a size such as 1280 × 900 CSS px.
+#: includes/class-khfd-strings.php:981
+msgid "Reference captured at %s."
+msgstr ""
+
+#. translators: %s: a size such as 1280 × 900 CSS px.
+#: includes/class-khfd-strings.php:982
+msgid "Reference cleared."
+msgstr ""
+
+#: includes/class-khfd-strings.php:983
+msgid "Comparison report copied to the clipboard. Read it before you share it."
+msgstr ""
+
+#: includes/class-khfd-strings.php:984
+msgid "Use this scan as the reference, then change the width: resize the window, turn on device mode in the browser’s developer tools, or rotate a phone or tablet. Then Rescan."
+msgstr ""
+
+#: includes/class-khfd-strings.php:985
+msgid "Reference kept. Now change the width and Rescan. At the same width, a rescan compares two states of the page."
+msgstr ""
+
+#. translators: 1: the window width now. 2: the reference width.
+#: includes/class-khfd-strings.php:987
+msgid "The window is now %1$s wide; the reference is %2$s. Rescan to compare."
+msgstr ""
+
+#. translators: 1: the window width now. 2: the reference width.
+#: includes/class-khfd-strings.php:988
+msgid "Scanning. The comparison follows when the scan finishes."
+msgstr ""
+
+#: includes/class-khfd-strings.php:989
+msgid "Only a complete scan can be the reference."
+msgstr ""
+
+#: includes/class-khfd-strings.php:990
+msgid "The window changed since this scan. Rescan first, then use it as the reference."
+msgstr ""
+
+#: includes/class-khfd-strings.php:991
+msgid "This scan could not run, so there is nothing to compare."
+msgstr ""
+
+#: includes/class-khfd-strings.php:992
+msgid "The page address changed since the reference was captured, so the two scans are not comparable."
+msgstr ""
+
+#: includes/class-khfd-strings.php:993
+msgid "Neither scan has a finding."
+msgstr ""
+
+#: includes/class-khfd-strings.php:994
+msgid "Detected at both widths"
+msgstr ""
+
+#: includes/class-khfd-strings.php:995
+msgid "Only detected at the current width"
+msgstr ""
+
+#: includes/class-khfd-strings.php:996
+msgid "Not detected at the current width"
+msgstr ""
+
+#: includes/class-khfd-strings.php:997
+msgid "Element not rendered"
+msgstr ""
+
+#: includes/class-khfd-strings.php:998
+msgid "Cannot be matched"
+msgstr ""
+
+#: includes/class-khfd-strings.php:999
+msgid "Not comparable"
+msgstr ""
+
+#. translators: %s: a check, such as Click Doctor.
+#: includes/class-khfd-strings.php:1001
+msgid "%s finished in this scan without this finding. Not detected is not fixed."
+msgstr ""
+
+#. translators: %s: a check, such as Click Doctor.
+#: includes/class-khfd-strings.php:1003
+msgid "The element is rendered in this scan and %s finished without this finding. Not detected is not fixed."
+msgstr ""
+
+#. translators: %s: a check, such as Click Doctor.
+#: includes/class-khfd-strings.php:1005
+msgid "The element is on screen in this scan and %s finished without this finding. Not detected is not fixed."
+msgstr ""
+
+#. translators: %s: a check, such as Click Doctor.
+#: includes/class-khfd-strings.php:1007
+msgid "In the reference, %s finished without this finding."
+msgstr ""
+
+#. translators: %s: a check, such as Click Doctor.
+#: includes/class-khfd-strings.php:1009
+msgid "In the reference, the element was rendered and %s finished without this finding."
+msgstr ""
+
+#. translators: %s: a check, such as Click Doctor.
+#: includes/class-khfd-strings.php:1011
+msgid "In the reference, the element was on screen and %s finished without this finding."
+msgstr ""
+
+#. translators: %s: a check, such as Click Doctor.
+#: includes/class-khfd-strings.php:1012
+msgid "No layout box in this scan (display: none here or on a parent), so nothing was measured on it. Not rendered is not fixed."
+msgstr ""
+
+#: includes/class-khfd-strings.php:1013
+msgid "No layout box in the reference, so nothing was measured on it there."
+msgstr ""
+
+#: includes/class-khfd-strings.php:1014
+msgid "Hidden in this scan (visibility), so nothing was measured on it. Hidden is not fixed."
+msgstr ""
+
+#: includes/class-khfd-strings.php:1015
+msgid "Hidden in the reference (visibility), so nothing was measured on it there."
+msgstr ""
+
+#: includes/class-khfd-strings.php:1016
+msgid "Several findings share this identity, so they are not paired by guesswork."
+msgstr ""
+
+#: includes/class-khfd-strings.php:1017
+msgid "Its selector matches more than one element, so it cannot be identified in the other scan."
+msgstr ""
+
+#: includes/class-khfd-strings.php:1018
+msgid "No element with this identity is in this scan: it was removed, or rebuilt by a script."
+msgstr ""
+
+#: includes/class-khfd-strings.php:1019
+msgid "This element cannot be tied to one the reference measured."
+msgstr ""
+
+#: includes/class-khfd-strings.php:1020
+msgid "A different element may occupy this position in the other scan."
+msgstr ""
+
+#. translators: %s: a check, such as Click Doctor.
+#: includes/class-khfd-strings.php:1022
+msgid "%s did not finish in the other scan, so its silence there means nothing."
+msgstr ""
+
+#. translators: %s: a check, such as Click Doctor.
+#: includes/class-khfd-strings.php:1024
+msgid "%s checks only what is on screen, and the element was off screen in the other scan."
+msgstr ""
+
+#. translators: %s: a check, such as Click Doctor.
+#: includes/class-khfd-strings.php:1025
+msgid "A jump-link landing is checked where the page landed, and neither a width change nor a reload reliably lands again. Open the link again to check it."
+msgstr ""
+
+#. translators: %s: the title of another finding.
+#: includes/class-khfd-strings.php:1027
+msgid "The other scan found this too, and reported it as part of another finding there: %s."
+msgstr ""
+
+#. translators: %s: the title of another finding.
+#: includes/class-khfd-strings.php:1028
+msgid "This check is not compared when only one scan has it."
+msgstr ""
+
+#: includes/class-khfd-strings.php:1029
+msgid "The pointer, hover or pixel ratio changed between the scans, and that can change any layout: its absence in one scan proves nothing."
+msgstr ""
+
+#: includes/class-khfd-strings.php:1030
+msgid "The window height changed between the scans, so this check saw a different area: its absence in one scan proves nothing."
+msgstr ""
+
+#: includes/class-khfd-strings.php:1031
+msgid "The page was scrolled differently in the two scans, so this check saw a different area. Scroll back and Rescan."
+msgstr ""
+
+#: includes/class-khfd-strings.php:1032
+msgid "Same element"
+msgstr ""
+
+#: includes/class-khfd-strings.php:1033
+msgid "Matched by id or class"
+msgstr ""
+
+#: includes/class-khfd-strings.php:1034
+msgid "Matched by position and attributes: a weaker match"
+msgstr ""
+
+#: includes/class-khfd-strings.php:1035
+msgid "Matched by position only: a weaker match"
+msgstr ""
+
+#. translators: 1: severity at the reference. 2: severity now.
+#: includes/class-khfd-strings.php:1037
+msgid "Severity: %1$s → %2$s"
+msgstr ""
+
+#. translators: 1: page condition at the reference. 2: page condition now.
+#: includes/class-khfd-strings.php:1039
+msgid "Page condition: %1$s → %2$s"
+msgstr ""
+
+#. translators: 1: an element at the reference. 2: an element now.
+#: includes/class-khfd-strings.php:1041
+msgid "Element involved: %1$s → %2$s"
+msgstr ""
+
+#. translators: 1: a distance at the reference. 2: a distance now.
+#: includes/class-khfd-strings.php:1043
+msgid "Past the edge: %1$s → %2$s"
+msgstr ""
+
+#. translators: 1: a covered share in the reference, such as 100%. 2: the same now.
+#: includes/class-khfd-strings.php:1045
+msgid "Covered share: %1$s → %2$s"
+msgstr ""
+
+#. translators: 1: a distance in the reference, such as 120px. 2: the same now.
+#: includes/class-khfd-strings.php:1047
+msgid "Content out of reach: %1$s → %2$s"
+msgstr ""
+
+#. translators: 1: a distance in the reference, such as 40px. 2: the same now.
+#: includes/class-khfd-strings.php:1049
+msgid "Target hidden: %1$s → %2$s"
+msgstr ""
+
+#. translators: %s: a list of elements.
+#: includes/class-khfd-strings.php:1051
+msgid "In both scans: %s"
+msgstr ""
+
+#. translators: %s: a list of elements.
+#: includes/class-khfd-strings.php:1053
+msgid "Only in the reference: %s"
+msgstr ""
+
+#. translators: %s: a list of elements.
+#: includes/class-khfd-strings.php:1055
+msgid "Only in this scan: %s"
+msgstr ""
+
+#. translators: %s: a number of elements.
+#: includes/class-khfd-strings.php:1057
+msgid "%s kept without names"
+msgstr ""
+
+#. translators: %s: a number of elements.
+#: includes/class-khfd-strings.php:1058
+msgid "no finding"
+msgstr ""
+
+#. translators: 1: Reference or This scan. 2: what it found.
+#: includes/class-khfd-strings.php:1060
+msgid "%1$s: %2$s"
+msgstr ""
+
+#. translators: %s: a width such as 1280px.
+#: includes/class-khfd-strings.php:1062
+msgid "Both scans are %s wide: any difference comes from the page’s state, not its width."
+msgstr ""
+
+#. translators: %s: class names, each marked + or -.
+#: includes/class-khfd-strings.php:1064
+msgid "Classes changed on html or body, often a sign of an open menu or another page state: %s."
+msgstr ""
+
+#. translators: 1: a number at the reference. 2: a number now.
+#: includes/class-khfd-strings.php:1066
+msgid "Open dialogs: %1$s at the reference, %2$s now."
+msgstr ""
+
+#. translators: %s: a percentage.
+#: includes/class-khfd-strings.php:1068
+msgid "%s of this page’s elements were not there when the reference was captured: a script may have rebuilt parts of it."
+msgstr ""
+
+#. translators: %s: a list of checks.
+#: includes/class-khfd-strings.php:1070
+msgid "Did not finish at the reference: %s."
+msgstr ""
+
+#. translators: %s: a list of checks.
+#: includes/class-khfd-strings.php:1072
+msgid "Did not finish in this scan: %s."
+msgstr ""
+
+#. translators: %s: a list of checks.
+#: includes/class-khfd-strings.php:1073
+msgid "Responsive comparison report"
+msgstr ""
+
+#: includes/class-khfd-strings.php:1074
+msgid "How to read this comparison"
+msgstr ""
+
+#. translators: %s: a list of statuses.
+#: includes/class-khfd-strings.php:1076
+msgid "Each finding of either scan has one status: %s. None of them means fixed."
+msgstr ""
+
+#. translators: %s: a list of statuses.
+#: includes/class-khfd-strings.php:1077
+msgid "Findings are matched by the same element, then by a unique id or class, then by position in the page structure, a weaker match that is labelled so. A page-level finding is matched by its check, and the elements behind it are compared as evidence."
+msgstr ""
+
+#: includes/class-khfd-strings.php:1078
+msgid "Page state"
+msgstr ""
+
+#: includes/class-khfd-strings.php:1079
+msgid "No difference in the address, the page classes or open dialogs was measured."
+msgstr ""
+
+#. translators: %s: a number of findings.
+#: includes/class-khfd-strings.php:1081
+msgid "Comparison (%s)"
+msgstr ""
+
+#. translators: %s: a number of findings.
+#: includes/class-khfd-strings.php:1082
+msgid "What to compare"
+msgstr ""
+
+#: includes/class-khfd-strings.php:1083
+msgid "Screen widths"
+msgstr ""
+
+#: includes/class-khfd-strings.php:1084
+msgid "Verify a fix"
+msgstr ""
+
+#: includes/class-khfd-strings.php:1085
+msgid "Verify a fix could not load. Screen widths still works."
+msgstr ""
+
+#: includes/class-khfd-strings.php:1086
+msgid "Save this scan as Before, make your change in WordPress (settings, Additional CSS), then Rescan, or reload this page. Frontend Doctor only compares: it changes nothing."
+msgstr ""
+
+#: includes/class-khfd-strings.php:1087
+msgid "A reload starts the page’s scripts over: sliders, popups and cookie bars begin again. Open or close them as they were for Before."
+msgstr ""
+
+#: includes/class-khfd-strings.php:1088
+msgid "This shows what was measured on this page, at this width, in this state. It does not show that your change caused a difference, or that other pages, widths or devices are fine."
+msgstr ""
+
+#: includes/class-khfd-strings.php:1089
+msgid "After"
+msgstr ""
+
+#: includes/class-khfd-strings.php:1090
+msgid "Before"
+msgstr ""
+
+#. translators: %s: a time of day, such as 14:05.
+#: includes/class-khfd-strings.php:1092
+msgid "saved at %s"
+msgstr ""
+
+#. translators: %s: a time of day, such as 14:05.
+#: includes/class-khfd-strings.php:1093
+msgid "Save this scan as Before"
+msgstr ""
+
+#: includes/class-khfd-strings.php:1094
+msgid "Save this scan as Before instead"
+msgstr ""
+
+#: includes/class-khfd-strings.php:1095
+msgid "Clear Before"
+msgstr ""
+
+#: includes/class-khfd-strings.php:1096
+msgid "Copy Verification Report"
+msgstr ""
+
+#: includes/class-khfd-strings.php:1097
+msgid "Verification report"
+msgstr ""
+
+#: includes/class-khfd-strings.php:1098
+msgid "Keep Before if this page reloads"
+msgstr ""
+
+#. translators: %s: a time of day, such as 14:05.
+#: includes/class-khfd-strings.php:1100
+msgid "Before saved at %s."
+msgstr ""
+
+#. translators: %s: a time of day, such as 14:05.
+#: includes/class-khfd-strings.php:1101
+msgid "Before cleared, here and in this tab’s storage."
+msgstr ""
+
+#: includes/class-khfd-strings.php:1102
+msgid "Verification report copied to the clipboard. Read it before you share it."
+msgstr ""
+
+#. translators: %s: a time of day, such as 15:05.
+#: includes/class-khfd-strings.php:1104
+msgid "Kept in this tab until %s, for a reload: findings and measurements, with element names only as hashes, no page text or address. Scripts of this site can read it. Clear Before removes it."
+msgstr ""
+
+#. translators: %s: a time of day, such as 15:05.
+#: includes/class-khfd-strings.php:1106
+msgid "Kept in this tab until %s, without its index of page elements (a very large page, or Keep was ticked after a Rescan): after a reload, fewer findings can be matched."
+msgstr ""
+
+#. translators: %s: a time of day, such as 15:05.
+#: includes/class-khfd-strings.php:1107
+msgid "Keeping Before in this tab…"
+msgstr ""
+
+#: includes/class-khfd-strings.php:1108
+msgid "In memory only: a reload or leaving the page loses it."
+msgstr ""
+
+#: includes/class-khfd-strings.php:1109
+msgid "Too large to keep through a reload, so Before stays in memory only."
+msgstr ""
+
+#: includes/class-khfd-strings.php:1110
+msgid "This site’s storage in this tab is full, so Before stays in memory only."
+msgstr ""
+
+#: includes/class-khfd-strings.php:1111
+msgid "This browser refuses storage for this site, so Before stays in memory only."
+msgstr ""
+
+#: includes/class-khfd-strings.php:1112
+msgid "This sign-in session cannot be recognised, so Before is not kept through a reload: it stays in memory only."
+msgstr ""
+
+#: includes/class-khfd-strings.php:1113
+msgid "The kept Before was more than 60 minutes old and was removed."
+msgstr ""
+
+#: includes/class-khfd-strings.php:1114
+msgid "The kept Before was made by another version of Frontend Doctor and was removed."
+msgstr ""
+
+#: includes/class-khfd-strings.php:1115
+msgid "The kept Before could not be read and was removed."
+msgstr ""
+
+#: includes/class-khfd-strings.php:1116
+msgid "The kept Before was saved in another sign-in session and was removed without being shown."
+msgstr ""
+
+#. translators: %s: a time of day, such as 14:05.
+#: includes/class-khfd-strings.php:1118
+msgid "A Before kept in this tab (saved at %s) belongs to another page of this site. It stays for that page; keeping a new Before here replaces it."
+msgstr ""
+
+#. translators: %s: a time of day, such as 14:05.
+#: includes/class-khfd-strings.php:1119
+msgid "Save this scan as Before. Then make your change, and Rescan or reload this page."
+msgstr ""
+
+#: includes/class-khfd-strings.php:1120
+msgid "Before saved. Make your change, then Rescan here, or reload the page and open Frontend Doctor again."
+msgstr ""
+
+#. translators: 1: the window width now. 2: the width of Before.
+#: includes/class-khfd-strings.php:1122
+msgid "The window is now %1$s wide; Before is %2$s. Return to %2$s and Rescan: a verification compares the same width."
+msgstr ""
+
+#. translators: 1: the window width now. 2: the width of Before.
+#: includes/class-khfd-strings.php:1123
+msgid "This scan is at another window width than Before, so nothing is verified. Return to the same width and Rescan, or compare Screen widths."
+msgstr ""
+
+#: includes/class-khfd-strings.php:1124
+msgid "Comparing with Before…"
+msgstr ""
+
+#: includes/class-khfd-strings.php:1125
+msgid "Still detected"
+msgstr ""
+
+#: includes/class-khfd-strings.php:1126
+msgid "Changed measurement"
+msgstr ""
+
+#: includes/class-khfd-strings.php:1127
+msgid "Changed contributor"
+msgstr ""
+
+#: includes/class-khfd-strings.php:1128
+msgid "No longer detected"
+msgstr ""
+
+#: includes/class-khfd-strings.php:1129
+msgid "Newly detected"
+msgstr ""
+
+#: includes/class-khfd-strings.php:1130
+msgid "Detected in both scans, with the same measurements and elements."
+msgstr ""
+
+#. translators: %s: what changed, such as Covered share: 100% → 79%.
+#: includes/class-khfd-strings.php:1132
+msgid "Still detected, and what it measures changed: %s."
+msgstr ""
+
+#. translators: %s: what changed, such as Severity: Warning → Notice.
+#: includes/class-khfd-strings.php:1134
+msgid "Still detected, rated differently: %s. The values this comparison reads did not change."
+msgstr ""
+
+#. translators: %s: what changed, such as Severity: Warning → Notice.
+#: includes/class-khfd-strings.php:1135
+msgid "Still detected. Only the elements involved changed; what it measures did not."
+msgstr ""
+
+#. translators: %s: a time of day, such as 14:05.
+#: includes/class-khfd-strings.php:1137
+msgid "Before was saved at %s and restored from this tab’s storage: findings are matched by a unique id or class found again on the page, then by position and attributes, never as the same element."
+msgstr ""
+
+#. translators: 1: a height of Before, such as 844px. 2: the height now.
+#: includes/class-khfd-strings.php:1139
+msgid "The window height changed: %1$s → %2$s. Checks of what is on screen saw a different area."
+msgstr ""
+
+#. translators: 1: a distance of Before, such as 0px. 2: the distance now.
+#: includes/class-khfd-strings.php:1141
+msgid "The page was scrolled differently: %1$s → %2$s from the top. Checks of what is on screen saw a different area."
+msgstr ""
+
+#. translators: 1: the pointer, hover and pixel ratio of Before. 2: the same now.
+#: includes/class-khfd-strings.php:1143
+msgid "The input changed: %1$s → %2$s."
+msgstr ""
+
+#. translators: 1: a width of Before, such as 1265px. 2: the width now.
+#: includes/class-khfd-strings.php:1145
+msgid "The window is the same width, but the layout is %1$s → %2$s wide: a scrollbar appeared or went."
+msgstr ""
+
+#. translators: %s: a number.
+#: includes/class-khfd-strings.php:1147
+msgid "Classes removed from html or body since Before: %s."
+msgstr ""
+
+#. translators: %s: a number.
+#: includes/class-khfd-strings.php:1148
+msgid "Fix verification report"
+msgstr ""
+
+#: includes/class-khfd-strings.php:1149
+msgid "Before is the reference and After is this scan. In the same page, findings are matched by the same element; after a reload, by a unique id or class, then by position and attributes in the page structure, a weaker match that is labelled so. A page-level finding is matched by its check."
+msgstr ""
+
 #: includes/views/dashboard.php:57
-msgid "Find what is breaking your WordPress frontend - and see the exact element involved."
+msgid "A page that scrolls sideways on mobile, a sticky header that will not stick, a button nobody can click: find the exact element behind it, on the page itself."
 msgstr ""
 
 #: includes/views/dashboard.php:63
 msgid "Scan Homepage"
 msgstr ""
 
-#: includes/views/dashboard.php:69
-msgid "To check any other page, open it on the frontend and choose Scan This Page in the admin bar."
+#: includes/views/dashboard.php:75
+msgid "To check any other page:"
 msgstr ""
 
-#: includes/views/dashboard.php:87
+#: includes/views/dashboard.php:77
+msgid "Open the page on your site while signed in."
+msgstr ""
+
+#: includes/views/dashboard.php:78
+msgid "Choose Scan This Page in the admin bar. On a phone it is the Frontend Doctor icon."
+msgstr ""
+
+#: includes/views/dashboard.php:79
+msgid "Use Show Elements to see a problem on the page, and Copy Report to share the whole scan."
+msgstr ""
+
+#: includes/views/dashboard.php:97
 msgid "An illustration of a page being inspected: one element outlined as a possible problem, and another outlined as the floating element sitting on top of it."
 msgstr ""
 
-#: includes/views/dashboard.php:106
+#: includes/views/dashboard.php:116
 msgid "Your Website"
 msgstr ""
 
-#: includes/views/dashboard.php:140
+#: includes/views/dashboard.php:150
 msgid "Potential issue"
 msgstr ""
 
-#: includes/views/dashboard.php:141
+#: includes/views/dashboard.php:151
 msgid "Sticky element may"
 msgstr ""
 
-#: includes/views/dashboard.php:142
+#: includes/views/dashboard.php:152
 msgid "be overlapping content."
 msgstr ""
 
-#: includes/views/dashboard.php:152
+#: includes/views/dashboard.php:162
 msgid "Element detected"
 msgstr ""
 
-#: includes/views/dashboard.php:153
+#: includes/views/dashboard.php:163
 msgid "Floating UI element"
 msgstr ""
 
-#: includes/views/dashboard.php:154
+#: includes/views/dashboard.php:164
 msgid "on top of content."
 msgstr ""
 
-#: includes/views/dashboard.php:182
+#: includes/views/dashboard.php:192
 msgid "Frontend Checks"
 msgstr ""
 
-#: includes/views/dashboard.php:183
-msgid "Five targeted diagnostics. Each one names the element involved and says what is acting on it."
+#: includes/views/dashboard.php:193
+msgid "Start from what you see. Each check names the element involved and says what is acting on it."
 msgstr ""
 
-#: includes/views/dashboard.php:227
+#: includes/views/dashboard.php:238
 msgid "A smoother web for everyone."
 msgstr ""
 
-#: includes/views/dashboard.php:235
+#: includes/views/dashboard.php:246
 msgid "How it works"
 msgstr ""
 
-#: includes/views/dashboard.php:243
+#: includes/views/dashboard.php:254
 msgid "One scan, in your own browser, and the three things it gives you."
 msgstr ""
 
-#: includes/views/dashboard.php:270
+#: includes/views/dashboard.php:281
 msgid "Resources"
 msgstr ""
 
-#: includes/views/dashboard.php:281
+#: includes/views/dashboard.php:292
 msgid "(opens in a new tab)"
 msgstr ""
 
-#: includes/views/dashboard.php:290
+#: includes/views/dashboard.php:301
 msgid "Not published yet"
 msgstr ""
 
-#: includes/views/dashboard.php:300
+#: includes/views/dashboard.php:311
 msgid "A scan runs entirely in your browser, on demand. Nothing is uploaded, stored or sent anywhere, and the page is only measured - never changed."
 msgstr ""
 
-#: includes/views/dashboard.php:304
+#: includes/views/dashboard.php:315
 msgid "A scan looks at the page as it is rendered for you, signed in as an administrator. Some things - an admin bar, a caching layer, or content that only appears for logged-in users - can make that differ from what a visitor sees."
 msgstr ""

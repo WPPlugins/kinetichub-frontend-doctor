@@ -183,6 +183,25 @@ export const THRESHOLDS = define( {
 	},
 
 	/**
+	 * How much of a locked page must lie past the screen to be reported.
+	 *
+	 * A page whose own scrolling is turned off is only a problem if there is
+	 * something past the screen to scroll to. Full-height layouts that scroll
+	 * inside an app shell measure zero; the same layout with body's default
+	 * 8px margins, or a 100vh child rounded up, measures up to 16px of slack
+	 * that nobody is kept from. 32px is past that slack and under one line of
+	 * body text with its spacing, so real content below the screen is never
+	 * excused by it.
+	 */
+	scrollLockRangePx: {
+		value: 32,
+		unit: 'px',
+		status: 'calibrated',
+		why: 'Layout slack under a lock (body margins, rounded 100vh children) measures at most 16px and is not reported; one line of content below the screen is more than 32px and is.',
+		fixtures: [ 'VP-LOCK-SLACK', 'VP-LOCK-01' ],
+	},
+
+	/**
 	 * How far inside a control's visible edge a sample point sits.
 	 *
 	 * A point hit test is not a mathematical point. Chrome resolves it as the
